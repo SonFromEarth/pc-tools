@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "updated": "2026-12-28T18:43:59+00:00",
+ "source": "wildberries",
+ "prices": {
+  "DeepCool PK550D": {
+   "price": 4600,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "DeepCool PK650D": {
+   "price": 5300,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "DeepCool PK750D": {
+   "price": 6100,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "1STPLAYER NGDP 750W Gold": {
+   "price": 9200,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Montech Century G5 750W": {
+   "price": 9800,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "be quiet! Pure Power 12 M 750W": {
+   "price": 10600,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "1STPLAYER NGDP 850W Gold": {
+   "price": 10900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "MSI MAG A850GL PCIE5": {
+   "price": 12807,
+   "card": "Блок Питания MSI MAGA850GL PCIE5 850 Вт НастольНый Полностью",
+   "id": "проверено 28.12.2026",
+   "ts": "2026-12-28T19:10:00+00:00"
+  },
+  "Corsair RM750x (2021)": {
+   "price": 18359,
+   "card": "Блок питания Corsair RM750x 2024 750 Вт",
+   "id": "проверено 28.12.2026",
+   "ts": "2026-12-28T19:10:00+00:00"
+  },
+  "Seasonic Focus GX-750": {
+   "price": 21489,
+   "card": "Seasonic FOCUS GX-750 белый, ATX 3.0 Gold",
+   "id": "проверено 28.12.2026",
+   "ts": "2026-12-28T19:10:00+00:00"
+  },
+  "Super Flower Leadex VII XG 1000W": {
+   "price": 16900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Cooler Master V650 SFX Gold": {
+   "price": 11200,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Cooler Master V850 SFX Gold": {
+   "price": 14900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Corsair SF750 (2024)": {
+   "price": 17500,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Corsair SF850 (2024)": {
+   "price": 19900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "SilverStone SX700-LPT": {
+   "price": 15800,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "ASUS ROG Loki SFX-L 850W Platinum": {
+   "price": 22900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "be quiet! TFX Power 3 300W Gold": {
+   "price": 6400,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "SilverStone TX500 Gold": {
+   "price": 10900,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  },
+  "Enhance ENP-7660B 600W": {
+   "price": 14717,
+   "card": "Блок питания Enhance ENP 7660B 600 Вт и ENP 7650B 500 Вт",
+   "id": "проверено 28.12.2026",
+   "ts": "2026-12-28T19:10:00+00:00"
+  },
+  "FSP FX500G 500W": {
+   "price": 9600,
+   "card": "",
+   "id": "",
+   "ts": "2026-12-28T18:43:59+00:00",
+   "stale": true
+  }
+ }
+}
