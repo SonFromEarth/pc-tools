@@ -104,6 +104,25 @@
         font-family: inherit;
         font-size: 14px;
       }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        z-index: 100;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--panel2, var(--panel, #1d222e));
+        color: var(--text, #eef1f6);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .skip-link:focus {
+        left: 8px;
+      }
+      @media print {
+        .site-header { position: static; }
+        .skip-link { display: none; }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -115,6 +134,16 @@
     const current = getCurrentPage();
     const header = document.createElement('header');
     header.className = 'site-header';
+
+    const target = document.querySelector('main, section, article');
+    if (target) {
+      if (!target.id) target.id = 'site-content';
+      const skip = document.createElement('a');
+      skip.className = 'skip-link';
+      skip.href = '#' + target.id;
+      skip.textContent = 'Перейти к содержимому';
+      mount.parentNode.insertBefore(skip, mount);
+    }
 
     const brand = document.createElement('a');
     brand.className = 'site-brand';
@@ -161,6 +190,11 @@
 
   // Тему ставим сразу при загрузке скрипта, чтобы не было мигания цветов
   applyTheme(readSavedTheme());
+
+  // Синхронизация темы между открытыми вкладками (в file:// и приватном режиме не срабатывает)
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue);
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     injectBaseStyles();

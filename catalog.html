@@ -180,6 +180,7 @@ button:focus-visible, .card:focus-visible, a:focus-visible{outline:2px solid var
 .psumatch button{background:none; border:1px solid var(--line); color:var(--accent); border-radius:8px;
   padding:6px 12px; font-size:13px; cursor:pointer}
 @media print{.psumatch{display:none}
+.fsum{font-size:13px; color:var(--dim); margin-top:6px}
 .empty{grid-column:1/-1; padding:30px 18px; color:var(--dim); text-align:center; border:1px dashed var(--line); border-radius:14px}
 .empty p{margin:0 0 12px; font-size:14px}
 .empty button{background:none; border:1px solid var(--line); color:var(--accent); border-radius:8px; padding:8px 16px; font-size:13px; cursor:pointer; transition:border-color .2s}
@@ -209,6 +210,7 @@ button:focus-visible, .card:focus-visible, a:focus-visible{outline:2px solid var
   <div class="psumatch" id="psumatch" aria-live="polite" hidden></div>
   <div class="row2">
     <div class="found" id="found"></div>
+    <div class="fsum" id="fsum" aria-live="polite" hidden></div>
     <select id="sort" aria-label="Сортировка">
       <option value="pop">По умолчанию</option>
       <option value="asc">Цена: сначала дешевле</option>
@@ -317,7 +319,7 @@ function init(){
   for (const [k,v] of Object.entries(CATS())) mk(k,v);
 }
 
-function clearPsuMatch(){ state.psuMin = null; state.psuStd = false; try { history.replaceState(null, '', location.pathname); } catch (e) {} const pm = document.getElementById('psumatch'); if (pm) pm.hidden = true; render(); }
+function clearPsuMatch(){ state.psuMin = null; state.psuStd = false; try { history.replaceState(null, '', location.pathname); } catch (e) {} const pm = document.getElementById('psumatch'); if (pm) pm.hidden = true; render(); const qf = document.getElementById('q'); if (qf) qf.focus(); }
 function render(){
   let list = ITEMS().filter(it => {
     if (state.cat !== 'all' && it.category !== state.cat) return false;
@@ -340,6 +342,16 @@ function render(){
   if (state.sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
 
   foundEl.textContent = 'Найдено: ' + list.length;
+  {
+    const parts = [];
+    if (state.q) parts.push('поиск «' + state.q + '»');
+    if (state.cat !== 'all' && (CATS()[state.cat] || '')) parts.push(CATS()[state.cat]);
+    if (state.pmin !== null) parts.push('от ' + state.pmin + ' ₽');
+    if (state.pmax !== null) parts.push('до ' + state.pmax + ' ₽');
+    if (state.psuMin !== null) parts.push('БП от ' + state.psuMin + ' Вт' + (state.psuStd ? ' (ATX 3)' : ''));
+    const fs = document.getElementById('fsum');
+    if (fs) { fs.textContent = parts.length ? 'Условия: ' + parts.join(', ') : ''; fs.hidden = !parts.length; }
+  }
   gridEl.innerHTML = '';
   if (!list.length) {
     const empty = document.createElement('div');

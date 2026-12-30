@@ -633,6 +633,15 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
     return items.map((line) => '• ' + line).join('\n');
   }
 
+  function sectionTitle(list) {
+    let el = list.previousElementSibling;
+    while (el) {
+      if (el.tagName === 'H3') return el.textContent.trim();
+      el = el.previousElementSibling;
+    }
+    return '';
+  }
+
   function findTipsLists() {
     const explicit = Array.from(document.querySelectorAll('ul.tips, .tips ul'));
     if (explicit.length) return explicit;
@@ -653,7 +662,8 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   function initTipsCopy() {
     findTipsLists().forEach((list) => {
       if (list.dataset.copyReady === '1') return;
-      const text = formatList(list);
+      const title = sectionTitle(list);
+      const text = (title ? title + ':' + '\n' : '') + formatList(list);
       if (!text) return;
 
       list.dataset.copyReady = '1';
@@ -661,6 +671,7 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
       btn.type = 'button';
       btn.className = 'tips-copy-btn';
       btn.textContent = 'Копировать советы';
+      if (title) btn.setAttribute('aria-label', 'Копировать советы: ' + title);
       btn.setAttribute('aria-live', 'polite');
 
       let timer = null;
