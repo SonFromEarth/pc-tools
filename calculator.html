@@ -199,6 +199,7 @@ td b{color:var(--accent)}
 <label class="chk"><input type="checkbox" data-w="2" checked>Мышь</label>
 <label class="chk"><input type="checkbox" data-w="2">Гарнитура</label>
 <label class="chk"><input type="checkbox" data-w="3">Веб-камера</label>
+<label class="chk"><input type="checkbox" data-w="3">Стримерский микрофон</label>
 <label class="chk"><input type="checkbox" data-w="12">Внешний HDD</label>
 <label class="chk"><input type="checkbox" data-w="10">Док-станция</label>
 <label class="chk"><input type="checkbox" data-w="2">Картридер</label>
@@ -248,6 +249,10 @@ td b{color:var(--accent)}
 <tr><td>Наушники / гарнитура</td><td>1–3 Вт</td><td>USB-гарнитуры с ЦАП — до 3</td></tr>
 <tr><td>Веб-камера</td><td>2–5 Вт</td><td>Модели 4K — ближе к 5</td></tr>
 <tr><td>Стримерский микрофон</td><td>2–5 Вт</td><td>Фантомное питание</td></tr>
+<tr><td>Внешний HDD 2,5"</td><td>5–12 Вт</td><td>Питание по USB, без адаптера</td></tr>
+<tr><td>Док-станция</td><td>8–12 Вт</td><td>Несколько портов + диск</td></tr>
+<tr><td>Картридер</td><td>1–2 Вт</td><td>Короткая нагрузка</td></tr>
+<tr><td>Кольцевая лампа</td><td>8–12 Вт</td><td>Компактная USB-модель</td></tr>
 </tbody></table></div>
 <p class="sub" style="margin:14px 0 4px">От розетки — в расчёт БП не входят:</p>
 <div class="tblwrap"><table>
@@ -274,8 +279,10 @@ td b{color:var(--accent)}
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать расчёт</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
+<button class="btn ghost" type="button" id="savelink">Сохранить ссылку на расчёт</button>
 </div>
-<p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию.</p>
+<p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию.
+Кнопка «Сохранить ссылку на расчёт» кладёт в буфер ссылку с вашими параметрами: откройте её на любом устройстве — калькулятор восстановит выбор сам.</p>
 </aside>
 </div>
 
@@ -289,7 +296,7 @@ td b{color:var(--accent)}
 
 <footer><div class="container">
 <b>ПК-Инструменты</b> · офлайн-first · данные не покидают браузер<br>
-Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html" target="_blank" rel="noopener">Открыть каталог</a> · <a href="index.html" target="_blank" rel="noopener">Главная</a>
+Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html" target="_blank" rel="noopener">Открыть каталог</a> · <a href="guides.html" target="_blank" rel="noopener">Гайды</a> · <a href="index.html" target="_blank" rel="noopener">Главная</a>
 </div></footer>
 <div class="toast" id="toast">Расчёт скопирован</div>
 
@@ -389,7 +396,15 @@ $('fans').value=p.fans;$('cooling').value=p.cooling;$('conn').value=p.conn;$('cu
 segSet($('segoc'),p.oc);segSet($('segage'),p.age);segSet($('segres'),p.res);
 $('rgb').checked=p.rgb;calc();
 }));
-$('reset2').addEventListener('click',()=>{const g=GPUS[5];$('gpu').value=5;$('conn').value=g.conn;calc()});
+$('reset2').addEventListener('click',()=>{
+$('cpu').value=0;$('gpu').value=5;$('conn').value=GPUS[5].conn;$('customw').value=200;
+$('board').value=40;$('mtype').value=5;$('dimms').value=2;$('nvme').value=1;$('sata').value=0;
+$('hdd').value=0;$('fans').value=3;$('cooling').value=10;$('psuff').value='atx';
+segSet($('segoc'),0);segSet($('segage'),0);segSet($('segres'),0.20);
+$('rgb').checked=false;
+[...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=i<2);
+try{history.replaceState(null,'',location.pathname)}catch(e){}
+calc()});
 function toast(){const t=$('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 $('copy').addEventListener('click',()=>{
 const txt=['Расчёт БП — ПК-Инструменты',
@@ -417,12 +432,54 @@ const bak={cpu:cpu.value,gpu:gpu.value};
 cpu.value=0;gpu.value=0;$('customw').value=200;$('board').value=40;$('mtype').value=5;$('dimms').value=2;
 $('nvme').value=1;$('sata').value=1;$('hdd').value=1;$('fans').value=3;$('cooling').value=10;
 segSet($('segoc'),0);segSet($('segage'),0);segSet($('segres'),0.10);$('rgb').checked=false;
-const kb=document.querySelector('#periph input');const kbw=kb.checked;calc();
-const load=Math.round(65*0.75+0*0.85+40+10+7+4+8+3*1.8+10+5);
-const peak=Math.round(65+40+10+7+4+8+15+3*1.8+10+5);
+const ps=[...document.querySelectorAll('#periph input')].map(x=>x.checked);
+document.querySelectorAll('#periph input').forEach(x=>x.checked=false);calc();
+const load=Math.round(65*0.75+0*0.85+40+10+7+4+8+3*1.8+10);
+const peak=Math.round(65+40+10+7+4+8+15+3*1.8+10);
 const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rrec').textContent==='450 Вт';
+[...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=ps[i]);
 cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
 return ok}
+
+/* ссылка на расчёт */
+function segApply(box,v){const btn=[...box.querySelectorAll('button')].find(b=>+b.dataset.v===+v);if(btn){box.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');return true}return false}
+function selValid(sel,v){return [...sel.options].some(o=>o.value===v)?v:null}
+function fieldsState(){return{
+c:cpu.value,g:gpu.value,n:$('conn').value,cw:$('customw').value,
+b:$('board').value,mt:$('mtype').value,d:$('dimms').value,nv:$('nvme').value,sa:$('sata').value,hd:$('hdd').value,f:$('fans').value,cl:$('cooling').value,ff:$('psuff').value,
+oc:segGet($('segoc')),ag:segGet($('segage')),rs:segGet($('segres')),
+rgb:$('rgb').checked?1:0,
+p:[...document.querySelectorAll('#periph input')].map(x=>x.checked?1:0).join('')}}
+function buildLink(){const s=fieldsState(),q=[];for(const k in s)if(s[k]!==''&&s[k]!==undefined)q.push(k+'='+encodeURIComponent(s[k]));return location.href.split('#')[0].split('?')[0]+'?'+q.join('&')}
+function applyState(g){
+const num=(v,min,max)=>{const x=+v;return Number.isFinite(x)&&x>=min&&x<=max?x:null};
+if('c'in g&&num(g.c,0,CPUS.length-1)!==null)cpu.value=num(g.c,0,CPUS.length-1);
+if('g'in g&&num(g.g,0,GPUS.length-1)!==null)gpu.value=num(g.g,0,GPUS.length-1);
+if('n'in g&&selValid($('conn'),g.n))$('conn').value=g.n;
+if('b'in g&&selValid($('board'),g.b))$('board').value=g.b;
+if('mt'in g&&selValid($('mtype'),g.mt))$('mtype').value=g.mt;
+if('cl'in g&&selValid($('cooling'),g.cl))$('cooling').value=g.cl;
+if('ff'in g&&selValid($('psuff'),g.ff))$('psuff').value=g.ff;
+if('cw'in g&&num(g.cw,50,800)!==null)$('customw').value=num(g.cw,50,800);
+if('d'in g&&num(g.d,0,8)!==null)$('dimms').value=num(g.d,0,8);
+if('nv'in g&&num(g.nv,0,8)!==null)$('nvme').value=num(g.nv,0,8);
+if('sa'in g&&num(g.sa,0,8)!==null)$('sata').value=num(g.sa,0,8);
+if('hd'in g&&num(g.hd,0,8)!==null)$('hdd').value=num(g.hd,0,8);
+if('f'in g&&num(g.f,0,12)!==null)$('fans').value=num(g.f,0,12);
+if('oc'in g)segApply($('segoc'),g.oc);
+if('ag'in g)segApply($('segage'),g.ag);
+if('rs'in g)segApply($('segres'),g.rs);
+if('rgb'in g&&+g.rgb===1)$('rgb').checked=true;
+if('p'in g){const boxes=document.querySelectorAll('#periph input');const str=String(g.p).replace(/[^01]/g,'');if(str.length<=boxes.length)boxes.forEach((x,i)=>x.checked=str[i]==='1')}
+calc()}
+function loadFromUrl(){const q=new URLSearchParams(location.search);if(!q.has('c')&&!q.has('g'))return false;const g={};for(const[k,v]of q)g[k]=v;applyState(g);return true}
+function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
+function showToast(msg){const t=$('toast');const old=t.textContent;if(msg)t.textContent=msg;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent=old},1800)}
+$('savelink').addEventListener('click',()=>{
+const url=buildLink();
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(url);showToast('Ссылка на расчёт скопирована')});
+else{fallbackCopy(url);showToast('Ссылка на расчёт скопирована')}});
+if(!loadFromUrl())calc();
 </script>
 <script src="layout.js"></script>
 </body>
