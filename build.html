@@ -138,8 +138,13 @@ td b{color:var(--accent)}
 <div class="row"><label for="cpu">Процессор</label><select id="cpu"></select><a class="catlink" id="linkcpu" target="_blank" rel="noopener">В каталоге →</a></div>
 <div class="row"><label for="gpu">Видеокарта</label><select id="gpu"></select><a class="catlink" id="linkgpu" target="_blank" rel="noopener">В каталоге →</a></div>
 <div class="row"><label for="psu">Блок питания</label><select id="psu"></select><a class="catlink" id="linkpsu" target="_blank" rel="noopener">В каталоге →</a></div>
+<div class="row"><label for="mb">Материнская плата</label><select id="mb"></select></div>
+<div class="row"><label for="ram">Оперативная память</label><select id="ram"></select></div>
+<div class="row"><label for="drive">Накопитель</label><select id="drive"></select></div>
+<div class="row"><label for="chass">Корпус</label><select id="chass"></select></div>
+<div class="row"><label for="cooler">Кулер процессора</label><select id="cooler"></select></div>
 </fieldset>
-<p class="mini" style="margin:10px 0 0;color:var(--muted)">Допущения как в калькуляторе по умолчанию: ATX-плата, 2 планки DDR5, один M.2, 3 корпусных вентилятора, воздушная башня, клавиатура и мышь по USB. Запас на старение — 0%, на апгрейд — 20%.</p>
+<p class="mini" style="margin:10px 0 0;color:var(--muted)">Расчёт ведётся как в калькуляторе БП. Если плата, память, накопитель или кулер не выбраны, берутся допущения по умолчанию: ATX-плата, 2 планки DDR5, один M.2, 3 корпусных вентилятора, воздушная башня. Запас на старение — 0%, на апгрейд — 20%. Цены ориентировочные — финальную сверяйте в магазине.</p>
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать сборку</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
@@ -167,6 +172,7 @@ td b{color:var(--accent)}
 </div></footer>
 <div class="toast" id="toast">Сборка скопирована</div>
 
+<script src="config-data.js"></script>
 <script>
 const CPUS=[{n:"AMD Ryzen 5 7600",w:65,id:"r5-7600"},{n:"AMD Ryzen 5 7600X",w:105,id:"r5-7600x"},{n:"AMD Ryzen 7 7800X3D",w:120,id:"r7-7800x3d"},{n:"AMD Ryzen 5 9600X",w:65,id:"r5-9600x"},{n:"AMD Ryzen 7 9700X",w:65,id:"r7-9700x"},{n:"AMD Ryzen 7 9800X3D",w:120,id:"r7-9800x3d"},{n:"AMD Ryzen 9 9950X",w:170,id:"r9-9950x"},{n:"Intel Core i5-12400F",w:65,id:"i5-12400f"},{n:"Intel Core i5-14600K",w:125,id:"i5-14600k"},{n:"Intel Core i7-13700K",w:125,id:"i7-13700k"},{n:"Intel Core i9-14900K",w:125,id:"i9-14900k"},{n:"Intel Core Ultra 7 265K",w:125,id:"ultra7-265k"}];
 const GPUS=[{n:"Без отдельной видеокарты (встроенная графика)",w:0,rec:0,conn:null,id:null},{n:"Palit GeForce RTX 4060 Dual",w:115,rec:550,conn:"8pin",id:"rtx4060-dual"},{n:"Palit GeForce RTX 4060 Ti Dual",w:160,rec:550,conn:"8pin",id:"rtx4060ti-dual"},{n:"Sapphire Pulse Radeon RX 7600",w:165,rec:550,conn:"8pin",id:"rx7600"},{n:"ASUS Dual GeForce RTX 5060",w:145,rec:550,conn:"8pin",id:"rtx5060-dual"},{n:"MSI GeForce RTX 4070 Super Ventus",w:220,rec:650,conn:"12vhpwr",id:"rtx4070s"},{n:"Gigabyte GeForce RTX 5070 Windforce",w:250,rec:650,conn:"12v2x6",id:"rtx5070-windforce"},{n:"ASRock Radeon RX 7700 XT Phantom Gaming",w:245,rec:750,conn:"8pin",id:"rx7700xt-asrock"},{n:"XFX Radeon RX 7800 XT SWFT 210",w:263,rec:750,conn:"8pin",id:"rx7800xt-xfx"},{n:"Sapphire PURE Radeon RX 9070 XT",w:304,rec:750,conn:"12v2x6",id:"rx9070xt-pure"},{n:"MSI GeForce RTX 5080 Ventus",w:360,rec:850,conn:"12v2x6",id:"rtx5080-ventus"},{n:"ASUS TUF GeForce RTX 4090",w:450,rec:850,conn:"12vhpwr",id:"rtx4090"}];
@@ -186,6 +192,14 @@ fillSel(gpu,GPUS,(g,i)=>g.w?g.n+' — '+g.w+' Вт':g.n);
 psu.append(psuFirst);
 PSUS.forEach((p,i)=>{const o=el('option',null,p.n+' — '+p.w+' Вт');o.value=i;psu.append(o)});
 cpu.value='0';gpu.value='0';psu.value='-1';
+const mbEl=$('mb'),ramEl=$('ram'),driveEl=$('drive'),chassEl=$('chass'),coolEl=$('cooler');
+const optN=(t,v)=>{const o=el('option',null,t);o.value=v;return o};
+[mbEl,ramEl,driveEl,chassEl,coolEl].forEach(s=>{s.append(optN('Не выбран','-1'));s.value='-1'});
+MB.forEach((m,i)=>mbEl.append(optN(m.n+' — '+m.soc+', '+m.ddr+', '+m.form,i)));
+RAM.forEach((r,i)=>ramEl.append(optN(r.n+' — '+r.price+' ₽',i)));
+STOR.forEach((d,i)=>driveEl.append(optN(d.n+' — '+d.price+' ₽',i)));
+CASES.forEach((cf,i)=>chassEl.append(optN(cf.n+' — '+cf.price+' ₽',i)));
+COOL.forEach((cl,i)=>coolEl.append(optN(cl.n+' — '+cl.tdp+' Вт',i)));
 
 const is16=c=>c==='12v2x6'||c==='12vhpwr';
 const is16pin=g=>is16(g&&g.conn);
@@ -195,6 +209,57 @@ function psuFit(rec,conn){
     .sort((a,b)=>a.p.w-b.p.w).slice(0,2);
 }
 function catLink(id){return id?'catalog.html?item='+id:'catalog.html'}
+
+function compatChecks(c){
+  const box=$('checks');
+  const row=(ok,msg)=>{const d=el('div','bcheck '+(ok===true?'ok':ok===false?'bad':''));d.append(el('span','st',ok===true?'✓':ok===false?'✗':'—'));d.append(el('span',null,msg));box.append(d)};
+  const mb=(+mbEl.value>=0)?MB[+mbEl.value]:null;
+  const r=(+ramEl.value>=0)?RAM[+ramEl.value]:null;
+  const drv=(+driveEl.value>=0)?STOR[+driveEl.value]:null;
+  const cf=(+chassEl.value>=0)?CASES[+chassEl.value]:null;
+  const cl=(+coolEl.value>=0)?COOL[+coolEl.value]:null;
+  const cs=CPU_SOC[c.id]||'?';
+  if(!mb){row(null,'Материнская плата не выбрана — совместимость сокета и памяти не проверяется.');}
+  else{
+    row(cs===mb.soc,cs===mb.soc
+      ?('Сокет: '+cs+' процессора совпадает с сокетом платы.')
+      :('Сокет: процессор '+c.n+' ('+cs+') не встанет в плату '+mb.n+' ('+mb.soc+') — нужна плата под '+cs+'.'));
+    if(!r){row(null,'Память не выбрана.');}
+    else{
+      row(r.type===mb.ddr,r.type===mb.ddr
+        ?('Память: '+r.n+' ('+r.type+') совместима с платой.')
+        :('Тип памяти: '+r.type+' не встанет в плату '+mb.n+' — она под '+mb.ddr+'.'));
+      row(r.mod<=mb.slots,r.mod<=mb.slots
+        ?('Слоты памяти: комплект из '+r.mod+' модулей умещается в '+mb.slots+' слот(а) платы.')
+        :('Слотов не хватает: у платы '+mb.slots+', в комплекте '+r.mod+' модулей.'));
+    }
+    if(mb.bio)row(null,'BIOS: '+mb.bio);
+  }
+  if(!cf){row(null,'Корпус не выбран.');}
+  else if(mb){
+    const okF=!(mb.form==='ATX'&&cf.form==='mATX');
+    row(okF,okF
+      ?('Корпус: '+cf.n+' принимает платы до '+cf.form+' — '+mb.form+' встаёт.')
+      :('Корпус: '+cf.n+' принимает максимум '+cf.form+' — полноразмерная ATX-плата не встанет.'));
+  }else{row(null,'Форм-фактор корпуса проверяется, когда выбрана материнская плата.');}
+  if(!cl){row(null,'Кулер не выбран — берётся допущение «воздушная башня».');}
+  else{
+    const sOk=cl.soc.indexOf(cs)>=0;
+    row(sOk,sOk
+      ?('Крепление кулера поддерживает сокет '+cs+'.')
+      :('Кулер не поддерживает сокет '+cs+' — крепёж не подойдёт.'));
+    const tOk=cl.tdp>=c.w;
+    row(tOk,tOk
+      ?('Охлаждение: запас '+Math.round(cl.tdp-c.w)+' Вт к тепловому пакету '+c.w+' Вт.')
+      :('Охлаждение: кулер на '+cl.tdp+' Вт слабоват для '+c.n+' ('+c.w+' Вт) — возьмите мощнее.'));
+  }
+  if(!drv){row(null,'Накопитель не выбран.');}
+  else if(mb){
+    if(drv.kind==='m2'){row(mb.m2>0,mb.m2>0?('Накопитель M.2: в плате '+mb.m2+' слот(а) M.2.'):('Накопитель M.2: в плате нет слотов M.2.'));}
+    else if(mb.sata==='?'){row(null,'Число SATA-портов платы не сверено — уточните в карточке платы.');}
+    else{row(mb.sata>0,'SATA-порты на плате есть ('+mb.sata+' шт.).');}
+  }else{row(null,'Накопитель проверяется вместе с материнской платой.');}
+}
 
 function calc(){
   const c=CPUS[+cpu.value]||CPUS[0];
@@ -252,6 +317,7 @@ function calc(){
       hint.textContent='Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.';
     }
   }
+  compatChecks(c);
   $('linkcpu').href=catLink(c.id);
   $('linkgpu').href=catLink(g.id);
   $('linkpsu').href=catLink(chosen?chosen.id:null);
@@ -262,7 +328,11 @@ function calc(){
 function buildLink(){
   try{
     const u=new URL(location.href);
-    u.search='?cpu='+cpu.value+'&gpu='+gpu.value+(+psu.value>=0?'&psu='+psu.value:'');
+    const IDS={cpu:'cpu',gpu:'gpu',psu:'psu',mb:'mb',ram:'ram',drive:'drive',chass:'chass',cooler:'cooler'};
+    const parts=['cpu','gpu','psu','mb','ram','drive','chass','cooler']
+      .filter(k=>k==='cpu'||k==='gpu'||+$(IDS[k]).value>=0)
+      .map(k=>k+'='+$(IDS[k]).value);
+    u.search='?'+parts.join('&');
     history.replaceState(null,'',u.pathname+u.search);
     return u.pathname+u.search;
   }catch(e){return ''}
@@ -296,6 +366,11 @@ function buildText(){
     '• Видеокарта: '+g.n+(g.w?' ('+g.w+' Вт, разъём '+(g.conn==='12v2x6'?'12V-2x6':g.conn==='12vhpwr'?'12VHPWR':'8-pin')+')':' (встроенная графика)')];
   if(p)lines.push('• Блок питания: '+p.n+' ('+p.w+' Вт)');
   else lines.push('• Блок питания: не выбран — ориентир от '+$('rrec').textContent);
+  if(+mbEl.value>=0)lines.push('• Материнская плата: '+MB[+mbEl.value].n);
+  if(+ramEl.value>=0)lines.push('• Память: '+RAM[+ramEl.value].n);
+  if(+driveEl.value>=0)lines.push('• Накопитель: '+STOR[+driveEl.value].n);
+  if(+chassEl.value>=0)lines.push('• Корпус: '+CASES[+chassEl.value].n);
+  if(+coolEl.value>=0)lines.push('• Кулер: '+COOL[+coolEl.value].n);
   lines.push('Потребление: '+$('rload').textContent+' под нагрузкой, '+$('rpeak').textContent+' пик, '+$('rtotal').textContent+' с запасом и старением.');
   lines.push('Рекомендуемая мощность БП: от '+$('rrec').textContent+'.');
   lines.push('Ссылка на сборку: '+location.origin+buildLink());
@@ -310,24 +385,21 @@ $('savelink').addEventListener('click',()=>{
   copyText(full,ok=>{showToast(ok?'Ссылка на сборку скопирована':'Не удалось скопировать')});
 });
 $('reset2').addEventListener('click',()=>{
-  cpu.value='0';gpu.value='0';psu.value='-1';
+  cpu.value='0';gpu.value='0';psu.value='-1';[mbEl,ramEl,driveEl,chassEl,coolEl].forEach(s=>s.value='-1');
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   calc();
 });
 function loadFromUrl(){
   try{
     const u=new URL(location.href);
-    const ci=+u.searchParams.get('cpu'),gi=+u.searchParams.get('gpu'),pi=u.searchParams.get('psu');
     let changed=false;
-    if(u.searchParams.has('cpu')&&CPUS[ci]){cpu.value=String(ci);changed=true}
-    if(u.searchParams.has('gpu')&&GPUS[gi]){gpu.value=String(gi);changed=true}
-    if(pi!==null&&PSUS[+pi]){psu.value=pi;changed=true}
+    const set=(k,arr,sel)=>{const v=u.searchParams.get(k);if(v!==null&&arr[+v]){sel.value=v;changed=true}};
+    set('cpu',CPUS,cpu);set('gpu',GPUS,gpu);set('psu',PSUS,psu);
+    set('mb',MB,mbEl);set('ram',RAM,ramEl);set('drive',STOR,driveEl);set('chass',CASES,chassEl);set('cooler',COOL,coolEl);
     return changed;
   }catch(e){return false}
 }
-cpu.addEventListener('change',calc);
-gpu.addEventListener('change',calc);
-psu.addEventListener('change',calc);
+[cpu,gpu,psu,mbEl,ramEl,driveEl,chassEl,coolEl].forEach(s=>s.addEventListener('change',calc));
 loadFromUrl();
 calc();
 </script>
