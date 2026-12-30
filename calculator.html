@@ -112,16 +112,7 @@ td b{color:var(--accent)}
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Основная навигация">
-  <div class="wrap">
-    <a class="brand" href="index.html" target="_blank" rel="noopener">⚡<b>ПК-<span>Инструменты</span></b></a>
-    <a href="index.html" target="_blank" rel="noopener">Главная</a>
-    <a href="calculator.html" target="_blank" rel="noopener" aria-current="page">Калькулятор БП</a>
-    <a href="catalog.html" target="_blank" rel="noopener">Каталог</a>
-    <a href="guides.html" target="_blank" rel="noopener">Гайды</a>
-    <button class="tbtn" id="tbtn" type="button">Тема</button>
-  </div>
-</nav>
+<div id="site-header"></div>
 
 <div class="container">
 <section class="hero in" style="padding:40px 0 20px">
@@ -284,7 +275,7 @@ td b{color:var(--accent)}
 <button class="btn" type="button" id="copy">Скопировать расчёт</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
 </div>
-<p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию. Плашка «цены ориентировочные» в каталоге сохраняется до запуска бота.</p>
+<p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию.</p>
 </aside>
 </div>
 
@@ -419,12 +410,7 @@ else if(!isNaN(i)&&i>0&&isNaN(p)){out.innerHTML='Мощность: <b>'+Math.rou
 else if(!isNaN(p)&&!isNaN(i)){out.innerHTML='P = U × I × cos φ → <b>'+Math.round(u*i*cf)+' Вт</b> · I = P / (U × cos φ) → <b>'+(p/(u*cf)).toFixed(2).replace('.',',')+' А</b>'}
 else out.textContent='Заполните мощность или ток — покажу связанную величину.'}
 ['cp','ci','cc','cu'].forEach(id=>$(id).addEventListener('input',conv));
-/* тема */
-const tb=$('tbtn');
-function setT(t){document.documentElement.dataset.theme=t;tb.textContent=t==='light'?'Тёмная тема':'Светлая тема';try{localStorage.setItem('pci-theme',t)}catch(e){}}
-let saved=null;try{saved=localStorage.getItem('pci-theme')}catch(e){}
-setT(saved||'dark');
-tb.addEventListener('click',()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
 /* самопроверка расчёта */
 function _selftest(){
 const bak={cpu:cpu.value,gpu:gpu.value};
@@ -438,5 +424,6 @@ const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' 
 cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
 return ok}
 </script>
+<script src="layout.js"></script>
 </body>
 </html>
