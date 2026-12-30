@@ -12,6 +12,7 @@
     { href: 'calculator.html', label: 'Калькулятор БП' },
     { href: 'catalog.html', label: 'Каталог' },
     { href: 'guides.html', label: 'Гайды' },
+    { href: 'faq.html', label: 'FAQ' },
   ];
 
   function getCurrentPage() {

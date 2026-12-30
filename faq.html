@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Частые вопросы о сборке ПК: с чего начать, процессор или видеокарта, сколько нужно памяти, перенос старых комплектующих, что делать, если ПК не включается.">
+<title>Частые вопросы — ПК-Инструменты</title>
+<style>
+:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+a{color:var(--accent2)}
+.container{max-width:1120px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:4px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--text);margin-right:14px}
+.brand b{color:var(--accent)}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 13px;border-radius:10px;font-size:15px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--panel2);color:var(--text)}
+.nav a.active{color:var(--accent)}
+.tbtn{margin-left:auto;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-family:inherit}
+.tbtn:hover{border-color:var(--accent)}
+.hero{padding:56px 0 34px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px;line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:#06231d;font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--accent2)}
+.note{display:inline-block;background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:7px 14px;font-size:13px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:12px 0 40px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .ic{width:40px;height:40px;border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card a{display:inline-block;margin-top:12px;color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+.card a:hover{text-decoration:underline}
+.section{padding:26px 0}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section .sub{color:var(--muted);margin:0 0 20px}
+footer{border-top:1px solid var(--border);padding:26px 0 34px;color:var(--muted);font-size:13px;margin-top:30px}
+footer b{color:var(--text)}
+.card,.hero{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.card.in,.hero.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.card,.hero{transition:none;opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== calculator ===== */
+.cgrid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+fieldset{border:1px solid var(--border);border-radius:12px;padding:14px 16px 16px;margin:0 0 16px}
+legend{color:var(--accent);font-weight:700;font-size:14px;padding:0 6px}
+.row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;margin:10px 0}
+.row label{color:var(--muted);font-size:14px}
+select,input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+select:hover,input:hover{border-color:var(--accent2)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#06231d;font-weight:700}
+.chk{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);cursor:pointer;transition:border-color .2s}
+.chk:hover{border-color:var(--accent2)}
+.chk input{accent-color:var(--accent);margin:0}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.rline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.rline span{color:var(--muted);font-size:14px}
+.rline b{font-size:17px}
+.rbig{padding:14px 0 4px}
+.rbig .lab{color:var(--muted);font-size:13px}
+.rbig .val{font-size:38px;font-weight:700;color:var(--accent);line-height:1.1}
+.nominals{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.chip.hit{border-color:var(--accent);color:var(--accent);font-weight:700}
+.mini{color:var(--muted);font-size:13px}
+.psu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.psu{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.psu b{display:block;font-size:15px}
+.psu .w{color:var(--accent);font-weight:700;font-size:14px;margin-top:3px}
+.psu .s{color:var(--muted);font-size:12px;margin-top:4px}
+.psu a{color:var(--accent2);font-size:13px;text-decoration:none;display:inline-block;margin-top:6px}
+.psu a:hover{text-decoration:underline}
+details{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:14px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+details p{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:700;font-size:13px}
+td b{color:var(--accent)}
+.tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;margin-top:14px}
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.conv .f label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+.convout{background:var(--panel2);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted);margin-top:10px}
+.convout b{color:var(--accent)}
+.sticky{position:sticky;top:74px}
+@media (max-width:900px){.sticky{position:static}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06231d;font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.toast.show{opacity:1}
+@media print{.top,.tbtn,.btn,.presets{display:none}body{background:#fff;color:#000}}
+
+.sticky{background:var(--panel-solid)}
+
+/* --- Жидкое стекло (glassmorphism) --- */
+:root{--glass-blur:16px;--glass-sat:1.35;--sheen:rgba(255,255,255,.08);--frost:rgba(10,14,22,.55)}
+[data-theme="light"]{--sheen:rgba(255,255,255,.65);--frost:rgba(255,255,255,.6)}
+@media (max-width:640px){:root{--glass-blur:10px}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(42rem 42rem at 10% -10%,rgba(46,230,200,.10),transparent 60%),
+ radial-gradient(46rem 46rem at 110% 15%,rgba(122,162,255,.10),transparent 60%),
+ radial-gradient(38rem 38rem at 50% 118%,rgba(46,230,200,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E")}
+.card,.panel,.notice,.chip,.seg button,.btn,.tbtn,.psu,details,.tag,.convout,.toast,.sheet,.cmp-bar,.cmp-chip,.cmp-toast,.cmp-go,.cmp-clear,.cmp-btn,.psumatch,.prod,.gbtn,.toc,#totop,.empty button,.close,.card .ic{
+ background-image:linear-gradient(180deg,var(--sheen),transparent 36%)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+<section class="hero in" style="padding:44px 0 14px">
+<h1>Частые <em>вопросы</em></h1>
+<p>Короткие ответы на то, что чаще всего спрашивают перед первой сборкой. Разверните вопрос — внутри подробности.</p>
+</section>
+
+<section class="section">
+<details>
+<summary>С чего начать сборку ПК?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Начните не с деталей, а с задачи: для чего компьютер — игры, работа, всё сразу. От этого зависит, куда уйдёт основная часть бюджета. Потом соберите черновик в конфигураторе: он сразу покажет, что не стыкуется, и вы не купите плату не того сокета.</p>
+</details>
+<details>
+<summary>Что важнее: процессор или видеокарта?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Для игр важнее видеокарта — она рисует картинку. Для компиляции, монтажа и расчётов чаще важнее процессор. Правило простое: сначала выбирайте видеокарту под свои игры и задачи, а процессор — под неё, чтобы он не оказался узким местом.</p>
+</details>
+<details>
+<summary>Сколько нужно оперативной памяти в 2026 году?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Для обычной сборки — 16 гигабайт: этого хватает браузеру, офису и большинству игр. 32 гигабайта стоит брать, если вы монтируете видео, держите тяжёлые проекты или хотите не думать об апгрейде пару лет. Тип памяти — DDR5 на новых платформах, DDR4 — на старых, и они не взаимозаменяемы.</p>
+</details>
+<details>
+<summary>Можно ли ставить старые комплектующие в новый ПК?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Иногда — да, но осторожно. Память DDR4 не встанет в плату под DDR5, старый блок питания может не иметь нужных разъёмов для новой видеокарты, а кулер — не подойти к новому сокету. Прежде чем переносить деталь, проверьте её в конфигураторе: он скажет, стыкуется ли она с новой платформой.</p>
+</details>
+<details>
+<summary>Что делать, если ПК не включается после сборки?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Сначала — не паниковать: чаще всего это забытая мелочь. Проверьте, что кабель питания воткнут в блок и в розетку, что кнопка на блоке включена, что память и видеокарта сидят до щелчка. Если всё равно тишина — отключите всё лишнее и запустите с одной планкой памяти: так быстрее всего найти виновника.</p>
+</details>
+<details>
+<summary>Насколько можно доверять ценам на сайте?</summary>
+<p class="sub" style="max-width:780px;margin:8px 0 0">Цены ориентировочные: они дают порядок цифр, чтобы сравнить варианты и понять бюджет, но точная цена в магазине в день покупки может отличаться. Перед заказом откройте карточку товара и сверьтесь с актуальной ценой по ссылке на магазин — мы специально не прячем её за «от» и «до».</p>
+</details>
+<div class="btnrow" style="margin-top:26px">
+<a class="btn" href="build.html" target="_blank" rel="noopener">Собрать ПК в конфигураторе</a>
+<a class="btn ghost" href="catalog.html" target="_blank" rel="noopener">Открыть каталог</a>
+<a class="btn ghost" href="calculator.html" target="_blank" rel="noopener">Калькулятор БП</a>
+</div>
+</section>
+</div>
+
+<footer><div class="container">
+<b>ПК-Инструменты</b> · расчёты выполняются локально в браузере, данные никуда не отправляются<br>
+Каталог: <a href="catalog.html" target="_blank" rel="noopener">catalog.html</a> · Калькулятор: <a href="calculator.html" target="_blank" rel="noopener">calculator.html</a> · Конфигуратор: <a href="build.html" target="_blank" rel="noopener">build.html</a> · Гайды: <a href="guides.html" target="_blank" rel="noopener">guides.html</a> · <a href="index.html" target="_blank" rel="noopener">Главная</a>
+</div></footer>
+
+<script src="layout.js"></script>
+</body>
+</html>
