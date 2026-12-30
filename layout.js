@@ -8,6 +8,7 @@
 
   const NAV_ITEMS = [
     { href: 'index.html', label: 'Главная' },
+    { href: 'build.html', label: 'Конфигуратор' },
     { href: 'calculator.html', label: 'Калькулятор БП' },
     { href: 'catalog.html', label: 'Каталог' },
     { href: 'guides.html', label: 'Гайды' },
@@ -142,6 +143,7 @@
       skip.className = 'skip-link';
       skip.href = '#' + target.id;
       skip.textContent = 'Перейти к содержимому';
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       mount.parentNode.insertBefore(skip, mount);
     }
 
@@ -193,7 +195,9 @@
 
   // Синхронизация темы между открытыми вкладками (в file:// и приватном режиме не срабатывает)
   window.addEventListener('storage', (e) => {
-    if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue);
+    if (e.key !== THEME_KEY) return;
+    if (e.newValue) applyTheme(e.newValue);
+    else applyTheme(readSavedTheme());
   });
 
   document.addEventListener('DOMContentLoaded', () => {

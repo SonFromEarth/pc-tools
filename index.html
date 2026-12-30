@@ -6,7 +6,7 @@
 <title>ПК-Инструменты — главная</title>
 <style>
 :root{--bg:#0f1420;--panel:#171f2e;--panel2:#212b40;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.86);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eaf0f7;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.88);--good:#2e8b57;--warn:#a8741a}
+[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eaf0f7;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.88);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -132,6 +132,12 @@ td b{color:var(--accent)}
 <a href="calculator.html" target="_blank" rel="noopener">Рассчитать мощность →</a>
 </div>
 <div class="card">
+<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ee6c8" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+<h3>Конфигуратор ПК (бета)</h3>
+<p>Выбери процессор, видеокарту и блок — сайт посчитает потребление по формуле калькулятора и проверит сборку. Базы плат и памяти готовятся.</p>
+<a href="build.html" target="_blank" rel="noopener">Собрать ПК →</a>
+</div>
+<div class="card">
 <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ee6c8" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 16v6M14 19h6"/></svg></div>
 <h3>Сравнение товаров</h3>
 <p>Добавляйте до 4 товаров одной категории и сравнивайте характеристики в одной таблице — различия подсвечиваются.</p>
@@ -147,13 +153,13 @@ td b{color:var(--accent)}
 
 <section class="section">
 <h2>Планы</h2>
-<p class="sub">Что появится на сайте дальше: связь калькулятора с конфигуратором, проверка совместимости сборки и бот, который будет обновлять цены автоматически.</p>
+<p class="sub">Что появится на сайте дальше: расширение базы конфигуратора (материнские платы, память, накопители, корпуса) с проверкой совместимости компонентов и бот, который будет обновлять цены автоматически.</p>
 </section>
 </div>
 
 <footer><div class="container">
 <b>ПК-Инструменты</b> · расчёты выполняются локально в браузере, данные никуда не отправляются<br>
-Цены ориентировочные — до запуска бота обновления цен. Каталог: <a href="catalog.html" target="_blank" rel="noopener">catalog.html</a> · Калькулятор: <a href="calculator.html" target="_blank" rel="noopener">calculator.html</a> · Гайды: <a href="guides.html" target="_blank" rel="noopener">guides.html</a>
+Цены ориентировочные — до запуска бота обновления цен. Каталог: <a href="catalog.html" target="_blank" rel="noopener">catalog.html</a> · Калькулятор: <a href="calculator.html" target="_blank" rel="noopener">calculator.html</a> · Конфигуратор: <a href="build.html" target="_blank" rel="noopener">build.html</a> · Гайды: <a href="guides.html" target="_blank" rel="noopener">guides.html</a>
 </div></footer>
 
 <script>
