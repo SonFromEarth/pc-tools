@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор мощности блока питания — ПК-Инструменты</title>
 <style>
-:root{--bg:#0f1420;--panel:#171f2e;--panel2:#212b40;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.86);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eaf0f7;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.88);--good:#2e8b57;--warn:#a8741a}
+:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -109,6 +109,24 @@ td b{color:var(--accent)}
 .topnav a:not(.brand){color:var(--muted); text-decoration:none; padding:7px 14px; border-radius:20px; border:1px solid transparent; font-size:15px; transition:.18s}
 .topnav a:not(.brand):hover{color:var(--text); border-color:var(--accent2)}
 .topnav a[aria-current="page"]{background:var(--accent); color:#06251f; border-color:var(--accent); font-weight:bold}
+
+.sticky{background:var(--panel-solid)}
+
+/* --- Жидкое стекло (glassmorphism) --- */
+:root{--glass-blur:16px;--glass-sat:1.35;--sheen:rgba(255,255,255,.08);--frost:rgba(10,14,22,.55)}
+[data-theme="light"]{--sheen:rgba(255,255,255,.65);--frost:rgba(255,255,255,.6)}
+@media (max-width:640px){:root{--glass-blur:10px}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(42rem 42rem at 10% -10%,rgba(46,230,200,.10),transparent 60%),
+ radial-gradient(46rem 46rem at 110% 15%,rgba(122,162,255,.10),transparent 60%),
+ radial-gradient(38rem 38rem at 50% 118%,rgba(46,230,200,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E")}
+.card,.panel,.notice,.chip,.seg button,.btn,.tbtn,.psu,details,.tag,.convout,.toast,.sheet,.cmp-bar,.cmp-chip,.cmp-toast,.cmp-go,.cmp-clear,.cmp-btn,.psumatch,.prod,.gbtn,.toc,#totop,.empty button,.close,.card .ic{
+ background-image:linear-gradient(180deg,var(--sheen),transparent 36%)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+}
 </style>
 </head>
 <body>
@@ -134,7 +152,7 @@ td b{color:var(--accent)}
 <div class="row"><label for="cpu">Процессор</label><select id="cpu"></select></div>
 <div class="row"><label for="gpu">Видеокарта</label><select id="gpu"></select></div>
 <div class="row" id="rowconn"><label for="conn">Разъём питания GPU</label><select id="conn">
-<option value="8pin">8-pin ×2</option>
+<option value="8pin">8-pin</option>
 <option value="12vhpwr" selected>12VHPWR (16-pin)</option>
 <option value="12v2x6">12V-2x6 (16-pin, ATX 3.1)</option>
 <option value="6pin2">6-pin ×2</option>
@@ -303,7 +321,7 @@ td b{color:var(--accent)}
 <script>
 const CPUS=[
 {n:'AMD Ryzen 5 7600',w:65},{n:'AMD Ryzen 5 7600X',w:105},{n:'AMD Ryzen 7 7800X3D',w:120},
-{n:'AMD Ryzen 5 9600X',w:105},{n:'AMD Ryzen 7 9700X',w:105},{n:'AMD Ryzen 7 9800X3D',w:120},
+{n:'AMD Ryzen 5 9600X',w:65},{n:'AMD Ryzen 7 9700X',w:65},{n:'AMD Ryzen 7 9800X3D',w:120},
 {n:'AMD Ryzen 9 9950X',w:170},{n:'Intel Core i5-12400F',w:65},{n:'Intel Core i5-14600K',w:125},
 {n:'Intel Core i7-13700K',w:125},{n:'Intel Core i9-14900K',w:125},{n:'Intel Core Ultra 7 265K',w:125}];
 const GPUS=[
@@ -318,19 +336,19 @@ const GPUS=[
 {n:'XFX Radeon RX 7800 XT SWFT 210',w:263,rec:750,conn:'8pin'},
 {n:'Sapphire PURE Radeon RX 9070 XT',w:304,rec:750,conn:'12v2x6'},
 {n:'MSI GeForce RTX 5080 Ventus',w:360,rec:850,conn:'12v2x6'},
-{n:'ASUS TUF GeForce RTX 4090',w:450,rec:1000,conn:'12vhpwr'},
+{n:'ASUS TUF GeForce RTX 4090',w:450,rec:850,conn:'12vhpwr'},
 {n:'Своя видеокарта (ввести Вт)',w:0,rec:0,custom:true,conn:'8pin'}];
 const PSUS=[
 {n:'DeepCool PF550',w:550,t:'80 PLUS White, немодульный'},
 {n:'Corsair CX650',w:650,t:'80 PLUS Bronze, немодульный'},
-{n:'be quiet! Pure Power 12 M 650W',w:650,t:'80 PLUS Gold, ATX 3.0, 12VHPWR'},
-{n:'Corsair RM750e',w:750,t:'80 PLUS Gold, ATX 3.1, модульный'},
-{n:'DeepCool PM750D',w:750,t:'80 PLUS Gold, ATX 3.1'},
-{n:'Chieftec Polaris 750',w:750,t:'80 PLUS Gold, АРГЕНТ с 12VHPWR'},
-{n:'be quiet! System Power 10 750W',w:750,t:'80 PLUS Bronze'},
-{n:'Thermaltake Toughpower GF1 850W',w:850,t:'80 PLUS Gold, модульный'},
-{n:'DeepCool PN850M',w:850,t:'80 PLUS Gold, ATX 3.1, 12V-2x6'},
-{n:'Corsair RM1000e',w:1000,t:'80 PLUS Gold, ATX 3.1, 12V-2x6'}];
+{n:'be quiet! Pure Power 12 650W',w:650,t:'80 PLUS Gold, ATX 3.1, 12V-2x6',atx3:1},
+{n:'Corsair RM750e',w:750,t:'80 PLUS Gold, ATX 3.1, модульный',atx3:1},
+{n:'DeepCool PM750D',w:750,t:'80 PLUS Gold, ATX 2.4, немодульный'},
+{n:'Chieftec Polaris 750W',w:750,t:'80 PLUS Gold, ATX 2.4, модульный'},
+{n:'be quiet! System Power 10 750W',w:750,t:'80 PLUS Bronze, полумодульный'},
+{n:'Thermaltake Toughpower GF1 850W',w:850,t:'80 PLUS Gold, ATX 3.0, модульный',atx3:1},
+{n:'DeepCool PN850M',w:850,t:'80 PLUS Gold, ATX 3.1, 12V-2x6',atx3:1},
+{n:'Corsair RM1000e',w:1000,t:'80 PLUS Gold, ATX 3.1, 12V-2x6',atx3:1}];
 const NOM=[450,550,650,750,850,1000,1200,1300,1600];
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -373,10 +391,10 @@ const cw=$('connwarn');
 if(!custom&&(g.conn==='12v2x6'||g.conn==='12vhpwr')){cw.textContent='Для этой видеокарты нужен разъём 16-pin ('+(g.conn==='12v2x6'?'12V-2x6':'12VHPWR')+') — берите блок стандарта ATX 3.0/3.1 со штатным кабелем 16-pin.';cw.style.display='';}
 else{cw.textContent='';cw.style.display='none';}
 const grid=$('psugrid');grid.textContent='';
-const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600).sort((a,b)=>a.w-b.w).slice(0,4);
+const connNow=(!custom&&g.conn)?g.conn:$('conn').value;const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600&&((connNow==='12v2x6'||connNow==='12vhpwr')?p.atx3:true)).sort((a,b)=>a.w-b.w).slice(0,4);
 if(!fit.length){grid.append(el('p','mini','Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.'))}
 fit.forEach(p=>{const d=el('div','psu');d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
-const a=el('a',null,'Смотреть в каталоге →');const connNow=(!custom&&g.conn)?g.conn:$('conn').value;a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});
+const a=el('a',null,'Смотреть в каталоге →');a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});
 }
 gpu.addEventListener('change',()=>{const g=GPUS[+gpu.value];if(!g.custom&&g.conn)$('conn').value=g.conn;calc()});
 $('customw').addEventListener('input',calc);
@@ -414,7 +432,7 @@ const txt=['Расчёт БП — ПК-Инструменты',
 'Пик: '+$('rpeak').textContent,
 'Итог с запасом и старением: '+$('rtotal').textContent,
 'Рекомендуемая мощность БП: '+$('rrec').textContent].join('\n');
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(toast,toast)}else{toast()}});
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>showToast('Расчёт скопирован'),()=>{fallbackCopy(txt)?showToast('Расчёт скопирован'):showToast('Не удалось скопировать')})}else{fallbackCopy(txt)?showToast('Расчёт скопирован'):showToast('Не удалось скопировать')}});
 /* конвертер */
 function conv(){
 const u=+$('cu').value,cf=Math.max(0.5,Math.min(1,+$('cc').value||0.95));
@@ -426,7 +444,7 @@ else if(!isNaN(p)&&!isNaN(i)){out.innerHTML='P = U × I × cos φ → <b>'+Math.
 else out.textContent='Заполните мощность или ток — покажу связанную величину.'}
 ['cp','ci','cc','cu'].forEach(id=>$(id).addEventListener('input',conv));
 
-/* самопроверка расчёта */
+/* самопроверка расчёта (тестовый хук: вызывается только из проверок, не из живой страницы) */
 function _selftest(){
 const bak={cpu:cpu.value,gpu:gpu.value};
 cpu.value=0;gpu.value=0;$('customw').value=200;$('board').value=40;$('mtype').value=5;$('dimms').value=2;
@@ -436,7 +454,7 @@ const ps=[...document.querySelectorAll('#periph input')].map(x=>x.checked);
 document.querySelectorAll('#periph input').forEach(x=>x.checked=false);calc();
 const load=Math.round(65*0.75+0*0.85+40+10+7+4+8+3*1.8+10);
 const peak=Math.round(65+40+10+7+4+8+15+3*1.8+10);
-const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rrec').textContent==='450 Вт';
+const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rtotal').textContent==='181 Вт'&&$('rrec').textContent==='450 Вт';
 [...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=ps[i]);
 cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
 return ok}
@@ -473,12 +491,12 @@ if('rgb'in g&&+g.rgb===1)$('rgb').checked=true;
 if('p'in g){const boxes=document.querySelectorAll('#periph input');const str=String(g.p).replace(/[^01]/g,'');if(str.length<=boxes.length)boxes.forEach((x,i)=>x.checked=str[i]==='1')}
 calc()}
 function loadFromUrl(){const q=new URLSearchParams(location.search);if(!q.has('c')&&!q.has('g'))return false;const g={};for(const[k,v]of q)g[k]=v;applyState(g);return true}
-function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
+function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
 function showToast(msg){const t=$('toast');const old=t.textContent;if(msg)t.textContent=msg;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent=old},1800)}
 $('savelink').addEventListener('click',()=>{
 const url=buildLink();
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(url);showToast('Ссылка на расчёт скопирована')});
-else{fallbackCopy(url);showToast('Ссылка на расчёт скопирована')}});
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')});
+else{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')}});
 if(!loadFromUrl())calc();
 </script>
 <script src="layout.js"></script>

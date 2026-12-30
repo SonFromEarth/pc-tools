@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ПК-Инструменты — главная</title>
 <style>
-:root{--bg:#0f1420;--panel:#171f2e;--panel2:#212b40;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.86);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eaf0f7;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.88);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
+:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -101,6 +101,24 @@ td b{color:var(--accent)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06231d;font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 .toast.show{opacity:1}
 @media print{.top,.tbtn,.btn,.presets{display:none}body{background:#fff;color:#000}}
+
+.sticky{background:var(--panel-solid)}
+
+/* --- Жидкое стекло (glassmorphism) --- */
+:root{--glass-blur:16px;--glass-sat:1.35;--sheen:rgba(255,255,255,.08);--frost:rgba(10,14,22,.55)}
+[data-theme="light"]{--sheen:rgba(255,255,255,.65);--frost:rgba(255,255,255,.6)}
+@media (max-width:640px){:root{--glass-blur:10px}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(42rem 42rem at 10% -10%,rgba(46,230,200,.10),transparent 60%),
+ radial-gradient(46rem 46rem at 110% 15%,rgba(122,162,255,.10),transparent 60%),
+ radial-gradient(38rem 38rem at 50% 118%,rgba(46,230,200,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E")}
+.card,.panel,.notice,.chip,.seg button,.btn,.tbtn,.psu,details,.tag,.convout,.toast,.sheet,.cmp-bar,.cmp-chip,.cmp-toast,.cmp-go,.cmp-clear,.cmp-btn,.psumatch,.prod,.gbtn,.toc,#totop,.empty button,.close,.card .ic{
+ background-image:linear-gradient(180deg,var(--sheen),transparent 36%)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+}
 </style>
 </head>
 <body>
@@ -164,8 +182,8 @@ td b{color:var(--accent)}
 
 <script>
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.card').forEach(el=>io.observe(el));
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+if(io) document.querySelectorAll('.card').forEach(el=>io.observe(el));
 </script>
 <script src="layout.js"></script>
 </body>

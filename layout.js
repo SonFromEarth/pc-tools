@@ -59,7 +59,14 @@
         padding: 10px 20px;
         border-bottom: 1px solid var(--border, var(--line, rgba(128, 128, 128, 0.25)));
         background: var(--header, var(--panel, #14171f));
+        -webkit-backdrop-filter: blur(16px) saturate(1.35);
+        backdrop-filter: blur(16px) saturate(1.35);
         color: var(--text, #eef1f6);
+      }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .site-header {
+          background: var(--panel-solid, var(--header, var(--panel, #14171f)));
+        }
       }
       .site-brand {
         font-weight: 700;

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Конфигуратор ПК — ПК-Инструменты</title>
 <style>
-:root{--bg:#0f1420;--panel:#171f2e;--panel2:#212b40;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.86);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eaf0f7;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.88);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
+:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -118,6 +118,24 @@ td b{color:var(--accent)}
 .bcheck.ok .st{color:var(--accent)}
 .bcheck.bad .st{color:var(--warn)}
 .psu.mini-psu{padding:8px 10px}
+
+.sticky{background:var(--panel-solid)}
+
+/* --- Жидкое стекло (glassmorphism) --- */
+:root{--glass-blur:16px;--glass-sat:1.35;--sheen:rgba(255,255,255,.08);--frost:rgba(10,14,22,.55)}
+[data-theme="light"]{--sheen:rgba(255,255,255,.65);--frost:rgba(255,255,255,.6)}
+@media (max-width:640px){:root{--glass-blur:10px}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(42rem 42rem at 10% -10%,rgba(46,230,200,.10),transparent 60%),
+ radial-gradient(46rem 46rem at 110% 15%,rgba(122,162,255,.10),transparent 60%),
+ radial-gradient(38rem 38rem at 50% 118%,rgba(46,230,200,.06),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E")}
+.card,.panel,.notice,.chip,.seg button,.btn,.tbtn,.psu,details,.tag,.convout,.toast,.sheet,.cmp-bar,.cmp-chip,.cmp-toast,.cmp-go,.cmp-clear,.cmp-btn,.psumatch,.prod,.gbtn,.toc,#totop,.empty button,.close,.card .ic{
+ background-image:linear-gradient(180deg,var(--sheen),transparent 36%)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
+}
 </style></head>
 <body>
 <div id="site-header"></div>
@@ -127,11 +145,12 @@ td b{color:var(--accent)}
 <section class="hero in" style="padding:40px 0 20px">
 <h1 style="font-size:30px;margin:0 0 8px">Конфигуратор ПК <em>— сборка с проверкой</em></h1>
 <p class="sub">Выбери процессор, видеокарту и блок питания — сайт посчитает потребление по той же формуле, что и калькулятор БП, и проверит совместимость по мощности и разъёму.</p>
-<div class="note">Бета: базы материнских плат, памяти, накопителей и корпусов готовятся — совместимость по сокету и типу памяти появится вместе с ними. Расчёты выполняются локально, данные никуда не отправляются.</div>
+<div class="note">Базы плат, памяти, накопителей и корпусов уже подключены: конфигуратор проверяет сокет, тип памяти, слоты, форм-фактор, крепёж и охлаждение. Расчёты выполняются локально, данные никуда не отправляются.</div>
 </section>
 </div>
 
 <main>
+<div class="cgrid">
 <form class="panel" id="cfg" autocomplete="off" onsubmit="return false">
 <fieldset>
 <legend>Сборка</legend>
@@ -164,6 +183,7 @@ td b{color:var(--accent)}
 <div class="mini" id="connwarn" style="margin-top:6px;color:var(--warn)"></div>
 <div class="mini" style="margin-top:12px;color:var(--muted)" id="psuhint"></div>
 </aside>
+</div>
 </main>
 
 <footer><div class="container">
@@ -174,8 +194,8 @@ td b{color:var(--accent)}
 
 <script src="config-data.js"></script>
 <script>
-const CPUS=[{n:"AMD Ryzen 5 7600",w:65,id:"r5-7600"},{n:"AMD Ryzen 5 7600X",w:105,id:"r5-7600x"},{n:"AMD Ryzen 7 7800X3D",w:120,id:"r7-7800x3d"},{n:"AMD Ryzen 5 9600X",w:65,id:"r5-9600x"},{n:"AMD Ryzen 7 9700X",w:65,id:"r7-9700x"},{n:"AMD Ryzen 7 9800X3D",w:120,id:"r7-9800x3d"},{n:"AMD Ryzen 9 9950X",w:170,id:"r9-9950x"},{n:"Intel Core i5-12400F",w:65,id:"i5-12400f"},{n:"Intel Core i5-14600K",w:125,id:"i5-14600k"},{n:"Intel Core i7-13700K",w:125,id:"i7-13700k"},{n:"Intel Core i9-14900K",w:125,id:"i9-14900k"},{n:"Intel Core Ultra 7 265K",w:125,id:"ultra7-265k"}];
-const GPUS=[{n:"Без отдельной видеокарты (встроенная графика)",w:0,rec:0,conn:null,id:null},{n:"Palit GeForce RTX 4060 Dual",w:115,rec:550,conn:"8pin",id:"rtx4060-dual"},{n:"Palit GeForce RTX 4060 Ti Dual",w:160,rec:550,conn:"8pin",id:"rtx4060ti-dual"},{n:"Sapphire Pulse Radeon RX 7600",w:165,rec:550,conn:"8pin",id:"rx7600"},{n:"ASUS Dual GeForce RTX 5060",w:145,rec:550,conn:"8pin",id:"rtx5060-dual"},{n:"MSI GeForce RTX 4070 Super Ventus",w:220,rec:650,conn:"12vhpwr",id:"rtx4070s"},{n:"Gigabyte GeForce RTX 5070 Windforce",w:250,rec:650,conn:"12v2x6",id:"rtx5070-windforce"},{n:"ASRock Radeon RX 7700 XT Phantom Gaming",w:245,rec:750,conn:"8pin",id:"rx7700xt-asrock"},{n:"XFX Radeon RX 7800 XT SWFT 210",w:263,rec:750,conn:"8pin",id:"rx7800xt-xfx"},{n:"Sapphire PURE Radeon RX 9070 XT",w:304,rec:750,conn:"12v2x6",id:"rx9070xt-pure"},{n:"MSI GeForce RTX 5080 Ventus",w:360,rec:850,conn:"12v2x6",id:"rtx5080-ventus"},{n:"ASUS TUF GeForce RTX 4090",w:450,rec:850,conn:"12vhpwr",id:"rtx4090"}];
+const CPUS=[{n:"AMD Ryzen 5 7600",w:65,id:"r5-7600"},{n:"AMD Ryzen 5 7600X",w:105,id:"r5-7600x"},{n:"AMD Ryzen 7 7800X3D",w:120,id:"r7-7800x3d"},{n:"AMD Ryzen 5 9600X",w:65,id:"r5-9600x"},{n:"AMD Ryzen 7 9700X",w:65,id:"r7-9700x"},{n:"AMD Ryzen 7 9800X3D",w:120,id:"r7-9800x3d"},{n:"AMD Ryzen 9 9950X",w:170,id:"r9-9950x"},{n:"Intel Core i5-12400F",w:65,id:"i5-12400f"},{n:"Intel Core i5-14600K",w:125,id:"i5-14600k",tpl:181},{n:"Intel Core i7-13700K",w:125,id:"i7-13700k",tpl:253},{n:"Intel Core i9-14900K",w:125,id:"i9-14900k",tpl:253},{n:"Intel Core Ultra 7 265K",w:125,id:"ultra7-265k",tpl:250}];
+const GPUS=[{n:"Без отдельной видеокарты (встроенная графика)",w:0,rec:0,conn:null,id:null},{n:"Palit GeForce RTX 4060 Dual",w:115,rec:550,conn:"8pin",id:"rtx4060-dual",len:249.9},{n:"Palit GeForce RTX 4060 Ti Dual",w:160,rec:550,conn:"8pin",id:"rtx4060ti-dual",len:249.9},{n:"Sapphire Pulse Radeon RX 7600",w:165,rec:550,conn:"8pin",id:"rx7600",len:240},{n:"ASUS Dual GeForce RTX 5060",w:145,rec:550,conn:"8pin",id:"rtx5060-dual",len:228},{n:"MSI GeForce RTX 4070 Super Ventus",w:220,rec:650,conn:"12vhpwr",id:"rtx4070s",len:242},{n:"Gigabyte GeForce RTX 5070 Windforce",w:250,rec:650,conn:"12v2x6",id:"rtx5070-windforce",len:282},{n:"ASRock Radeon RX 7700 XT Phantom Gaming",w:245,rec:750,conn:"8pin",id:"rx7700xt-asrock",len:328},{n:"XFX Radeon RX 7800 XT SWFT 210",w:263,rec:750,conn:"8pin",id:"rx7800xt-xfx",len:283},{n:"Sapphire PURE Radeon RX 9070 XT",w:304,rec:750,conn:"12v2x6",id:"rx9070xt-pure",len:320},{n:"MSI GeForce RTX 5080 Ventus",w:360,rec:850,conn:"12v2x6",id:"rtx5080-ventus",len:303},{n:"ASUS TUF GeForce RTX 4090",w:450,rec:850,conn:"12vhpwr",id:"rtx4090",len:348}];
 const PSUS=[{n:"DeepCool PF550",w:550,t:"80 PLUS White, немодульный",id:"pf550"},{n:"Corsair CX650",w:650,t:"80 PLUS Bronze, немодульный",id:"cx650"},{n:"be quiet! Pure Power 12 650W",w:650,t:"80 PLUS Gold, ATX 3.1, 12V-2x6",atx3:1,id:"pure-power-12-650"},{n:"Corsair RM750e",w:750,t:"80 PLUS Gold, ATX 3.1, модульный",atx3:1,id:"rm750e"},{n:"DeepCool PM750D",w:750,t:"80 PLUS Gold, ATX 2.4, немодульный",id:"pm750d"},{n:"Chieftec Polaris 750W",w:750,t:"80 PLUS Gold, ATX 2.4, модульный",id:"polaris-750"},{n:"be quiet! System Power 10 750W",w:750,t:"80 PLUS Bronze, полумодульный",id:"sp10-750"},{n:"Thermaltake Toughpower GF1 850W",w:850,t:"80 PLUS Gold, ATX 3.0, модульный",atx3:1,id:"gf1-850"},{n:"DeepCool PN850M",w:850,t:"80 PLUS Gold, ATX 3.1, 12V-2x6",atx3:1,id:"pn850m"},{n:"Corsair RM1000e",w:1000,t:"80 PLUS Gold, ATX 3.1, 12V-2x6",atx3:1,id:"rm1000e"}];
 const NOM=[450,550,650,750,850,1000,1200,1300,1600];
 const $=id=>document.getElementById(id);
@@ -210,6 +230,7 @@ function psuFit(rec,conn){
 }
 function catLink(id){return id?'catalog.html?item='+id:'catalog.html'}
 
+function pl(n,forms){const m10=n%10,m100=n%100;return forms[(m10===1&&m100!==11)?0:(m10>=2&&m10<=4&&(m100<10||m100>=20))?1:2];}
 function compatChecks(c){
   const box=$('checks');
   const row=(ok,msg)=>{const d=el('div','bcheck '+(ok===true?'ok':ok===false?'bad':''));d.append(el('span','st',ok===true?'✓':ok===false?'✗':'—'));d.append(el('span',null,msg));box.append(d)};
@@ -230,33 +251,49 @@ function compatChecks(c){
         ?('Память: '+r.n+' ('+r.type+') совместима с платой.')
         :('Тип памяти: '+r.type+' не встанет в плату '+mb.n+' — она под '+mb.ddr+'.'));
       row(r.mod<=mb.slots,r.mod<=mb.slots
-        ?('Слоты памяти: комплект из '+r.mod+' модулей умещается в '+mb.slots+' слот(а) платы.')
+        ?('Слоты памяти: комплект из '+r.mod+' '+pl(r.mod,['модуля','модуля','модулей'])+' умещается в '+mb.slots+' '+pl(mb.slots,['слот','слота','слотов'])+' платы.')
         :('Слотов не хватает: у платы '+mb.slots+', в комплекте '+r.mod+' модулей.'));
     }
-    if(mb.bio)row(null,'BIOS: '+mb.bio);
+    if(mb.bio&&c.id!=='i5-12400f')row(null,'BIOS: '+mb.bio);
+    if(c.id==='i5-14600k'&&mb.n.indexOf('B760')>=0){row(null,'Рекомендация: плата на B760 не поддерживает разгон множителя — для i5-14600K выбирайте Z790 или рассчитывайте без оверклокинга.');}
   }
   if(!cf){row(null,'Корпус не выбран.');}
   else if(mb){
-    const okF=!(mb.form==='ATX'&&cf.form==='mATX');
+    const FRANK={mATX:1,ATX:2};
+    const okF=FRANK[mb.form]<=FRANK[cf.form];
     row(okF,okF
       ?('Корпус: '+cf.n+' принимает платы до '+cf.form+' — '+mb.form+' встаёт.')
       :('Корпус: '+cf.n+' принимает максимум '+cf.form+' — полноразмерная ATX-плата не встанет.'));
   }else{row(null,'Форм-фактор корпуса проверяется, когда выбрана материнская плата.');}
-  if(!cl){row(null,'Кулер не выбран — берётся допущение «воздушная башня».');}
+  const gd=(+gpu.value>=0)?GPUS[+gpu.value]:null;
+  if(!gd||!gd.id){row(null,'Сборка на встроенной графике — длина видеокарты не проверяется.');}
+  else if(!cf){row(null,'Длина видеокарты проверяется, когда выбран корпус.');}
+  else{
+    const gdl=+gd.len, glim=+cf.gpu;
+    if(isNaN(gdl)||isNaN(glim)){row(null,'Длина видеокарты или лимит корпуса не сверены — уточните в карточках.');}
+    else if(gdl>glim){row(false,'Видеокарта '+gd.n+' ('+gdl+' мм) не влезет в '+cf.n+' (до '+glim+' мм).');}
+    else if(glim-gdl<20){row(null,'Видеокарта встанет впритык: '+gdl+' мм при лимите корпуса '+glim+' мм — проверьте провода.');}
+    else{row(true,'Видеокарта: '+gdl+' мм при лимите корпуса '+glim+' мм.');}
+  }
+  if(c.id==='i5-12400f'&&+gpu.value===0){row(false,'У i5-12400F нет встроенной графики — без видеокарты изображения не будет.');}
+  if(!cl){row(null,'Кулер не выбран — берётся допущение «воздушная башня».');if(c.id==='r5-7600x'||c.id==='r7-7800x3d'||c.id==='i5-14600k'){row(null,'У '+c.n+' охлаждения в комплекте нет — кулер обязателен.');}}
   else{
     const sOk=cl.soc.indexOf(cs)>=0;
-    row(sOk,sOk
+    if(cs==='LGA1851'&&!sOk){row(null,'Крепёж под LGA1851 у кулеров не сверён — уточните в карточке кулера.');}
+    else row(sOk,sOk
       ?('Крепление кулера поддерживает сокет '+cs+'.')
       :('Кулер не поддерживает сокет '+cs+' — крепёж не подойдёт.'));
-    const tOk=cl.tdp>=c.w;
+    const tp=c.tpl||c.w;
+    const tOk=cl.tdp>=tp;
     row(tOk,tOk
-      ?('Охлаждение: запас '+Math.round(cl.tdp-c.w)+' Вт к тепловому пакету '+c.w+' Вт.')
-      :('Охлаждение: кулер на '+cl.tdp+' Вт слабоват для '+c.n+' ('+c.w+' Вт) — возьмите мощнее.'));
+      ?('Охлаждение: запас '+Math.round(cl.tdp-tp)+' Вт к тепловому пакету '+tp+' Вт.')
+      :('Охлаждение: кулер на '+cl.tdp+' Вт слабоват для '+c.n+' (тепловой пакет '+tp+' Вт) — возьмите мощнее.'));
   }
   if(!drv){row(null,'Накопитель не выбран.');}
   else if(mb){
-    if(drv.kind==='m2'){row(mb.m2>0,mb.m2>0?('Накопитель M.2: в плате '+mb.m2+' слот(а) M.2.'):('Накопитель M.2: в плате нет слотов M.2.'));}
+    if(drv.kind==='m2'){row(mb.m2>0,mb.m2>0?('Накопитель M.2: в плате '+mb.m2+' '+pl(mb.m2,['слот','слота','слотов'])+' M.2.'):('Накопитель M.2: в плате нет слотов M.2.'));}
     else if(mb.sata==='?'){row(null,'Число SATA-портов платы не сверено — уточните в карточке платы.');}
+    else if(mb.sata===0){row(false,'SATA-портов на плате нет — SATA-накопитель не подключить.');}
     else{row(mb.sata>0,'SATA-порты на плате есть ('+mb.sata+' шт.).');}
   }else{row(null,'Накопитель проверяется вместе с материнской платой.');}
 }
@@ -264,10 +301,16 @@ function compatChecks(c){
 function calc(){
   const c=CPUS[+cpu.value]||CPUS[0];
   const g=GPUS[+gpu.value]||GPUS[0];
-  const board=40,mt=5,dim=2,nv=1,sa=0,hd=0,fan=3,cool=10,usb=5;
+  const board=40,mt=5,fan=3,cool=10,usb=5;
+  const dk=(+driveEl.value>=0)?STOR[+driveEl.value].kind:null;
+  const dim=(+ramEl.value>=0&&RAM[+ramEl.value].mod)?RAM[+ramEl.value].mod:2;
+  const nv=(dk===null||dk==='m2')?1:0;
+  const sa=dk==='sata'?1:0;
+  const hd=dk==='hdd'?1:0;
+  const RES=0.2;
   const load=c.w*0.75+g.w*0.85+board+dim*mt+nv*7+sa*4+hd*8+fan*1.8+cool+usb;
   const peak=c.w+g.w+board+dim*mt+nv*7+sa*4+hd*8+hd*15+fan*1.8+cool+usb;
-  const total=peak*1.2;
+  const total=peak*(1+RES);
   let rec=NOM.find(n=>n>=total)||1601;
   if(g.rec)rec=Math.max(rec,g.rec);
   $('rload').textContent=Math.round(load)+' Вт';
@@ -306,13 +349,15 @@ function calc(){
     const grid=psuFit(rec,g.conn);
     if(grid.length){
       hint.textContent='Блок не выбран. В каталоге подходят:';
+      const gridBox=el('div','psu-grid');
       grid.forEach(({p,i})=>{
         const d=el('div','psu mini-psu');
         d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
         const a=el('a',null,'Смотреть в каталоге →');a.href=catLink(p.id);
         d.append(a);
-        hint.append(d);
+        gridBox.append(d);
       });
+      hint.append(gridBox);
     } else {
       hint.textContent='Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.';
     }
@@ -325,7 +370,7 @@ function calc(){
   $('cfg').dataset.ready='1';
 }
 
-function buildLink(){
+function buildLink(pure){
   try{
     const u=new URL(location.href);
     const IDS={cpu:'cpu',gpu:'gpu',psu:'psu',mb:'mb',ram:'ram',drive:'drive',chass:'chass',cooler:'cooler'};
@@ -333,7 +378,7 @@ function buildLink(){
       .filter(k=>k==='cpu'||k==='gpu'||+$(IDS[k]).value>=0)
       .map(k=>k+'='+$(IDS[k]).value);
     u.search='?'+parts.join('&');
-    history.replaceState(null,'',u.pathname+u.search);
+    if(!pure)history.replaceState(null,'',u.pathname+u.search);
     return u.pathname+u.search;
   }catch(e){return ''}
 }
@@ -371,16 +416,16 @@ function buildText(){
   if(+driveEl.value>=0)lines.push('• Накопитель: '+STOR[+driveEl.value].n);
   if(+chassEl.value>=0)lines.push('• Корпус: '+CASES[+chassEl.value].n);
   if(+coolEl.value>=0)lines.push('• Кулер: '+COOL[+coolEl.value].n);
-  lines.push('Потребление: '+$('rload').textContent+' под нагрузкой, '+$('rpeak').textContent+' пик, '+$('rtotal').textContent+' с запасом и старением.');
+  lines.push('Потребление: '+$('rload').textContent+' под нагрузкой, '+$('rpeak').textContent+' пик, '+$('rtotal').textContent+' с запасом 20% на апгрейд.');
   lines.push('Рекомендуемая мощность БП: от '+$('rrec').textContent+'.');
-  lines.push('Ссылка на сборку: '+location.origin+buildLink());
+  lines.push('Ссылка на сборку: '+location.origin+buildLink(true));
   return lines.join('\n');
 }
 $('copy').addEventListener('click',()=>{
   copyText(buildText(),ok=>{showToast(ok?'Сборка скопирована':'Не удалось скопировать')});
 });
 $('savelink').addEventListener('click',()=>{
-  const path=buildLink();
+  const path=buildLink(true);
   const full=location.origin+path;
   copyText(full,ok=>{showToast(ok?'Ссылка на сборку скопирована':'Не удалось скопировать')});
 });
@@ -393,7 +438,10 @@ function loadFromUrl(){
   try{
     const u=new URL(location.href);
     let changed=false;
-    const set=(k,arr,sel)=>{const v=u.searchParams.get(k);if(v!==null&&arr[+v]){sel.value=v;changed=true}};
+    const set=(k,arr,sel)=>{const v=u.searchParams.get(k);if(v===null)return;
+    if(!/^\d+$/.test(v)||+v>=arr.length)return;
+    const prev=sel.value;sel.value=v;if(sel.value!==v){sel.value=prev;return;}
+    changed=true;};
     set('cpu',CPUS,cpu);set('gpu',GPUS,gpu);set('psu',PSUS,psu);
     set('mb',MB,mbEl);set('ram',RAM,ramEl);set('drive',STOR,driveEl);set('chass',CASES,chassEl);set('cooler',COOL,coolEl);
     return changed;
