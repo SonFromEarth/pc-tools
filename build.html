@@ -136,6 +136,17 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 }
+
+.modal{position:fixed;inset:0;background:rgba(4,7,12,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal.open{display:flex}
+.order-sheet{background:var(--panel-solid);border:1px solid var(--border);border-radius:16px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:22px;overscroll-behavior:contain}
+.order-close{float:right;background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.orow{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;margin:10px 0}
+.orow .ocat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.orow .oname{font-weight:600;margin:2px 0 8px}
+.oshops{display:flex;flex-wrap:wrap;gap:8px}
+.oshops a{display:inline-block;padding:7px 14px;border:1px solid var(--accent);border-radius:9px;color:var(--accent);text-decoration:none;font-size:14px;transition:filter .2s}
+.oshops a:hover{filter:brightness(1.12)}
 </style></head>
 <body>
 <div id="site-header"></div>
@@ -166,6 +177,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <p class="mini" style="margin:10px 0 0;color:var(--muted)">Расчёт ведётся как в калькуляторе БП. Если плата, память, накопитель или кулер не выбраны, берутся допущения по умолчанию: ATX-плата, 2 планки DDR5, один M.2, 3 корпусных вентилятора, воздушная башня. Запас на старение — 0%, на апгрейд — 20%. Цены ориентировочные — финальную сверяйте в магазине.</p>
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать сборку</button>
+<button class="btn" type="button" id="order">Готово к заказу</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
 <button class="btn ghost" type="button" id="savelink">Сохранить ссылку на сборку</button>
 </div>
@@ -190,6 +202,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <b>ПК-Инструменты</b> · офлайн-first · данные не покидают браузер<br>
 Мощность — ориентир для выбора, а не гарантия. <a href="catalog.html" target="_blank" rel="noopener">Каталог</a> · <a href="calculator.html" target="_blank" rel="noopener">Калькулятор БП</a> · <a href="guides.html" target="_blank" rel="noopener">Гайды</a> · <a href="index.html" target="_blank" rel="noopener">Главная</a>
 </div></footer>
+<div class="modal" id="omodal" role="dialog" aria-modal="true" aria-labelledby="otitle">
+  <div class="order-sheet">
+    <button class="order-close" id="oclose" type="button">Закрыть ✕</button>
+    <h2 id="otitle" style="font-size:22px;margin:0 0 6px">Готово к заказу</h2>
+    <p class="mini">Ссылки ведут на поиск по названию модели в магазинах. Цены на сайте ориентировочные — проверьте точную модель и цену перед оплатой.</p>
+    <div id="olist"></div>
+  </div>
+</div>
 <div class="toast" id="toast">Сборка скопирована</div>
 
 <script src="config-data.js"></script>
@@ -450,6 +470,54 @@ function loadFromUrl(){
 [cpu,gpu,psu,mbEl,ramEl,driveEl,chassEl,coolEl].forEach(s=>s.addEventListener('change',calc));
 loadFromUrl();
 calc();
+
+(function(){
+  var SHOPS=[['DNS','https://www.dns-shop.ru/search/?q='],['Ozon','https://www.ozon.ru/search/?text='],['Яндекс Маркет','https://market.yandex.ru/search?text=']];
+  var omodal=$('omodal'),olist=$('olist');
+  function orderItems(){
+    var c=CPUS[+cpu.value]||CPUS[0], g=GPUS[+gpu.value]||GPUS[0];
+    var p=(+psu.value>=0)?PSUS[+psu.value]:null;
+    var mb=(+mbEl.value>=0)?MB[+mbEl.value]:null;
+    var rm=(+ramEl.value>=0)?RAM[+ramEl.value]:null;
+    var dr=(+driveEl.value>=0)?STOR[+driveEl.value]:null;
+    var ch=(+chassEl.value>=0)?CASES[+chassEl.value]:null;
+    var co=(+coolEl.value>=0)?COOL[+coolEl.value]:null;
+    var rows=[['Процессор',c.n]];
+    if(g.id)rows.push(['Видеокарта',g.n]);
+    if(p)rows.push(['Блок питания',p.n]);
+    if(mb)rows.push(['Материнская плата',mb.n]);
+    if(rm)rows.push(['Оперативная память',rm.n]);
+    if(dr)rows.push(['Накопитель',dr.n]);
+    if(ch)rows.push(['Корпус',ch.n]);
+    if(co)rows.push(['Кулер процессора',co.n]);
+    return rows;
+  }
+  function renderOrder(){
+    olist.innerHTML='';
+    var rows=orderItems();
+    if(!rows.length){var p=el('p','mini','Выберите хотя бы один компонент.');olist.append(p);return;}
+    rows.forEach(function(row0){
+      var cat=row0[0], name=row0[1];
+      var row=el('div','orow');
+      row.append(el('div','ocat',cat));
+      row.append(el('div','oname',name));
+      var shops=el('div','oshops');
+      SHOPS.forEach(function(s){
+        var a=el('a',null,s[0]);
+        a.href=s[1]+encodeURIComponent(name);
+        a.target='_blank';a.rel='noopener';
+        shops.append(a);
+      });
+      row.append(shops);
+      olist.append(row);
+    });
+  }
+  $('order').addEventListener('click',function(){renderOrder();omodal.classList.add('open');});
+  var closeOrder=function(){omodal.classList.remove('open');};
+  $('oclose').addEventListener('click',closeOrder);
+  omodal.addEventListener('click',function(e){if(e.target===omodal)closeOrder();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOrder();});
+})();
 </script>
 </body>
 </html>
