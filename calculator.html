@@ -68,10 +68,10 @@ select:hover,input:hover{border-color:var(--accent2)}
 .presets{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
 .rline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border)}
 .rline span{color:var(--muted);font-size:14px}
-.rline b{font-size:17px}
+.rline b{font-size:17px;font-variant-numeric:tabular-nums}
 .rbig{padding:14px 0 4px}
 .rbig .lab{color:var(--muted);font-size:13px}
-.rbig .val{font-size:38px;font-weight:700;color:var(--accent);line-height:1.1}
+.rbig .val{font-size:38px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.1}
 .nominals{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
 .chip.hit{border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -135,7 +135,7 @@ td b{color:var(--accent)}
 <div class="row"><label for="gpu">Видеокарта</label><select id="gpu"></select></div>
 <div class="row" id="rowconn"><label for="conn">Разъём питания GPU</label><select id="conn">
 <option value="8pin">8-pin ×2</option>
-<option value="12vhpwr">12VHPWR (16-pin)</option>
+<option value="12vhpwr" selected>12VHPWR (16-pin)</option>
 <option value="12v2x6">12V-2x6 (16-pin, ATX 3.1)</option>
 <option value="6pin2">6-pin ×2</option>
 </select></div>
@@ -270,10 +270,10 @@ td b{color:var(--accent)}
 
 <aside class="panel sticky">
 <h2 style="font-size:18px;margin:0 0 4px">Итог расчёта</h2>
-<div class="rline"><span>Потребление под нагрузкой</span><b id="rload">— Вт</b></div>
-<div class="rline"><span>Пик (пуск HDD + разгон)</span><b id="rpeak">— Вт</b></div>
-<div class="rline"><span>Итог с запасом и старением</span><b id="rtotal">— Вт</b></div>
-<div class="rbig"><div class="lab">Рекомендуемая мощность БП</div><div class="val" id="rrec">— Вт</div></div>
+<div class="rline"><span>Потребление под нагрузкой</span><b id="rload" aria-live="polite">— Вт</b></div>
+<div class="rline"><span>Пик (пуск HDD + разгон)</span><b id="rpeak" aria-live="polite">— Вт</b></div>
+<div class="rline"><span>Итог с запасом и старением</span><b id="rtotal" aria-live="polite">— Вт</b></div>
+<div class="rbig"><div class="lab">Рекомендуемая мощность БП</div><div class="val" id="rrec" aria-live="polite">— Вт</div></div>
 <div class="nominals" id="nominals"></div>
 <div class="mini" id="warn" style="margin-top:10px;color:var(--warn)"></div>
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
@@ -289,7 +289,7 @@ td b{color:var(--accent)}
 <section class="section">
 <h2>Подходящие модели БП из каталога</h2>
 <p class="sub">Цены ориентировочные, ₽ — смотрите актуальные в каталоге. Подбор обновляется сам при изменении расчёта.</p>
-<div class="mini" id="connwarn" style="display:none;margin:10px 0 0;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:8px 10px"></div>
+<div class="mini" id="connwarn" aria-live="polite" style="display:none;margin:10px 0 0;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:8px 10px"></div>
 <div class="psu-grid" id="psugrid"></div>
 </section>
 </div>
@@ -376,7 +376,7 @@ const grid=$('psugrid');grid.textContent='';
 const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600).sort((a,b)=>a.w-b.w).slice(0,4);
 if(!fit.length){grid.append(el('p','mini','Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.'))}
 fit.forEach(p=>{const d=el('div','psu');d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
-const a=el('a',null,'Смотреть в каталоге →');a.href='catalog.html';d.append(a);grid.append(d)});
+const a=el('a',null,'Смотреть в каталоге →');const connNow=(!custom&&g.conn)?g.conn:$('conn').value;a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});
 }
 gpu.addEventListener('change',()=>{const g=GPUS[+gpu.value];if(!g.custom&&g.conn)$('conn').value=g.conn;calc()});
 $('customw').addEventListener('input',calc);
@@ -455,7 +455,7 @@ function applyState(g){
 const num=(v,min,max)=>{const x=+v;return Number.isFinite(x)&&x>=min&&x<=max?x:null};
 if('c'in g&&num(g.c,0,CPUS.length-1)!==null)cpu.value=num(g.c,0,CPUS.length-1);
 if('g'in g&&num(g.g,0,GPUS.length-1)!==null)gpu.value=num(g.g,0,GPUS.length-1);
-if('n'in g&&selValid($('conn'),g.n))$('conn').value=g.n;
+if('n'in g&&selValid($('conn'),g.n))$('conn').value=g.n;else{const gg=GPUS[+gpu.value];if(gg&&!gg.custom&&gg.conn)$('conn').value=gg.conn;}
 if('b'in g&&selValid($('board'),g.b))$('board').value=g.b;
 if('mt'in g&&selValid($('mtype'),g.mt))$('mtype').value=g.mt;
 if('cl'in g&&selValid($('cooling'),g.cl))$('cooling').value=g.cl;

@@ -60,10 +60,10 @@ select{width:auto}
 .card .top svg{flex:none; color:var(--accent)}
 .card h3{font-size:17px; margin:10px 0 4px; line-height:1.3}
 .card .brand{color:var(--accent2); font-size:13px; text-transform:uppercase; letter-spacing:1px}
-.card .price{font-size:21px; font-weight:bold; margin-top:10px}
+.card .price{font-size:21px; font-weight:bold; margin-top:10px; font-variant-numeric:tabular-nums}
 .card .price small{color:var(--dim); font-weight:normal; font-size:13px}
 .tags{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
-.tag{font-size:12px; border-radius:6px; padding:3px 8px; background:var(--panel2); color:var(--dim)}
+.tag{font-size:12px; border-radius:6px; padding:3px 8px; background:var(--panel2); color:var(--dim); font-variant-numeric:tabular-nums}
 .tag.p{color:var(--good)} .tag.c{color:var(--bad)}
 .modal{position:fixed; inset:0; background:rgba(4,7,12,.78); display:none; align-items:center;
   justify-content:center; padding:20px; z-index:50}
@@ -175,6 +175,15 @@ button:focus-visible, .card:focus-visible, a:focus-visible{outline:2px solid var
 .topnav a:not(.brand):hover{color:var(--text); border-color:var(--accent2)}
 .topnav a[aria-current="page"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:bold}
 .card.spot{outline:2px solid var(--accent); box-shadow:0 0 0 4px rgba(46,230,200,.14); transition:box-shadow .3s, outline-color .3s}
+.psumatch{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0 4px; padding:12px 14px;
+  background:var(--panel2); border:1px solid var(--accent); border-radius:10px; font-size:14px}
+.psumatch button{background:none; border:1px solid var(--line); color:var(--accent); border-radius:8px;
+  padding:6px 12px; font-size:13px; cursor:pointer}
+@media print{.psumatch{display:none}
+.empty{grid-column:1/-1; padding:30px 18px; color:var(--dim); text-align:center; border:1px dashed var(--line); border-radius:14px}
+.empty p{margin:0 0 12px; font-size:14px}
+.empty button{background:none; border:1px solid var(--line); color:var(--accent); border-radius:8px; padding:8px 16px; font-size:13px; cursor:pointer; transition:border-color .2s}
+.empty button:hover{border-color:var(--accent)}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -197,6 +206,7 @@ button:focus-visible, .card:focus-visible, a:focus-visible{outline:2px solid var
     </div>
   </div>
   <div class="chips" id="chips" role="tablist" aria-label="Категории"></div>
+  <div class="psumatch" id="psumatch" aria-live="polite" hidden></div>
   <div class="row2">
     <div class="found" id="found"></div>
     <select id="sort" aria-label="Сортировка">
@@ -278,7 +288,13 @@ const ICONS = {
 };
 const RUB = n => n.toLocaleString('ru-RU') + ' ₽';
 
-let state = {cat:'all', q:'', pmin:null, pmax:null, sort:'pop'};
+let state = {psuMin:null, psuStd:false, cat:'all', q:'', pmin:null, pmax:null, sort:'pop'};
+// подбор блока питания из калькулятора: catalog.html?psu=<мин. Вт>&std=1 (нужен ATX 3.x)
+(function(){
+  const u = new URLSearchParams(location.search);
+  const w = parseInt(u.get('psu'), 10) || 0;
+  if (w > 0) { state.psuMin = w; state.psuStd = u.get('std') === '1'; }
+})();
 // подсветка товара из ссылки гайда: catalog.html?item=<id>
 let spotId = new URLSearchParams(location.search).get('item') || '';
 let spotT = null;
@@ -301,11 +317,18 @@ function init(){
   for (const [k,v] of Object.entries(CATS())) mk(k,v);
 }
 
+function clearPsuMatch(){ state.psuMin = null; state.psuStd = false; try { history.replaceState(null, '', location.pathname); } catch (e) {} const pm = document.getElementById('psumatch'); if (pm) pm.hidden = true; render(); }
 function render(){
   let list = ITEMS().filter(it => {
     if (state.cat !== 'all' && it.category !== state.cat) return false;
     if (state.pmin !== null && it.price < state.pmin) return false;
     if (state.pmax !== null && it.price > state.pmax) return false;
+    if (state.psuMin !== null) {
+      if (it.category !== 'psu') return false;
+      const w = parseInt((it.specs && it.specs['Мощность']) || '', 10) || 0;
+      if (w < state.psuMin) return false;
+      if (state.psuStd && !(String((it.specs && it.specs['Стандарт']) || '').startsWith('ATX 3'))) return false;
+    }
     if (state.q) {
       const hay = (it.name+' '+it.brand+' '+it.desc+' '+Object.values(it.specs).join(' ')).toLowerCase();
       if (!hay.includes(state.q.toLowerCase())) return false;
@@ -318,6 +341,20 @@ function render(){
 
   foundEl.textContent = 'Найдено: ' + list.length;
   gridEl.innerHTML = '';
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    const msg = document.createElement('p');
+    msg.textContent = 'Ничего не нашлось — попробуйте изменить фильтры или поиск.';
+    empty.appendChild(msg);
+    if (state.psuMin !== null) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Отменить подбор';
+      b.addEventListener('click', clearPsuMatch);
+      empty.appendChild(b);
+    }
+    gridEl.appendChild(empty);
+  }
   list.forEach((it, i) => {
     const d = document.createElement('div');
     d.className = 'card';
@@ -348,6 +385,22 @@ function render(){
   });
 
   gridEl.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', i));
+
+  const pm = document.getElementById('psumatch');
+  if (pm) {
+    if (state.psuMin !== null) {
+      pm.hidden = false;
+      pm.textContent = '';
+      const txt = document.createElement('span');
+      txt.textContent = 'Подбор из калькулятора: блок от ' + state.psuMin + ' Вт' + (state.psuStd ? ', стандарт ATX 3.x' : '') + ' — найдено: ' + list.length;
+      pm.appendChild(txt);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Отменить подбор';
+      btn.addEventListener('click', clearPsuMatch);
+      pm.appendChild(btn);
+    } else { pm.hidden = true; }
+  }
 
   if (spotId) {
     const card = [...gridEl.querySelectorAll('.card')].find(c=>c.dataset.id===spotId);
