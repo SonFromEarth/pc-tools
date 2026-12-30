@@ -188,6 +188,27 @@ html{scroll-behavior:smooth}
 @media print{#totop,.toc{display:none}}
 .prod-link{display:inline-block; margin-top:6px; font-size:12px; color:var(--accent); text-decoration:none}
 .prod-link:hover{text-decoration:underline}
+
+.tips-copy-btn {
+  display: inline-block;
+  margin: 4px 0 6px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted, var(--dim, inherit));
+  background: var(--panel2, rgba(128, 128, 128, 0.14));
+  border: 1px solid var(--border, var(--line, rgba(128, 128, 128, 0.3)));
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tips-copy-btn:hover {
+  color: var(--text, inherit);
+}
+@media print {
+  .tips-copy-btn {
+    display: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -571,5 +592,97 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 })();
 </script>
 <script src="layout.js"></script>
+
+<script>
+(() => {
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        return fallbackCopy(text);
+      }
+    }
+    return fallbackCopy(text);
+  }
+
+  function formatList(list) {
+    const items = Array.from(list.querySelectorAll('li'))
+      .map((li) => li.textContent.trim())
+      .filter(Boolean);
+    return items.map((line) => '• ' + line).join('\n');
+  }
+
+  function findTipsLists() {
+    const explicit = Array.from(document.querySelectorAll('ul.tips, .tips ul'));
+    if (explicit.length) return explicit;
+
+    return Array.from(document.querySelectorAll('h3[id*="-s"]')).reduce((acc, h3) => {
+      let el = h3.nextElementSibling;
+      while (el && el.tagName !== 'H3' && el.tagName !== 'H2') {
+        if (el.tagName === 'UL' && el.querySelector('li')) {
+          acc.push(el);
+          break;
+        }
+        el = el.nextElementSibling;
+      }
+      return acc;
+    }, []);
+  }
+
+  function initTipsCopy() {
+    findTipsLists().forEach((list) => {
+      if (list.dataset.copyReady === '1') return;
+      const text = formatList(list);
+      if (!text) return;
+
+      list.dataset.copyReady = '1';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tips-copy-btn';
+      btn.textContent = 'Копировать советы';
+      btn.setAttribute('aria-live', 'polite');
+
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const ok = await copyText(text);
+        btn.textContent = ok ? 'Скопировано' : 'Не удалось скопировать';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = 'Копировать советы';
+        }, 1800);
+      });
+
+      list.parentNode.insertBefore(btn, list);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTipsCopy);
+  } else {
+    initTipsCopy();
+  }
+})();
+</script>
 </body>
 </html>
