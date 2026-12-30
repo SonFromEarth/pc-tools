@@ -321,7 +321,7 @@ function compatChecks(c){
 function calc(){
   const c=CPUS[+cpu.value]||CPUS[0];
   const g=GPUS[+gpu.value]||GPUS[0];
-  const board=40,mt=5,fan=3,cool=10,usb=5;
+  const board=40,mt=5,fan=3,usb=5;const ci=+coolEl.value;const cool=(ci>=0)?COOL[ci].watt:10;
   const dk=(+driveEl.value>=0)?STOR[+driveEl.value].kind:null;
   const dim=(+ramEl.value>=0&&RAM[+ramEl.value].mod)?RAM[+ramEl.value].mod:2;
   const nv=(dk===null||dk==='m2')?1:0;
