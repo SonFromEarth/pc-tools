@@ -70,9 +70,9 @@
     /* шторка меню */
     '.pcnav-drawer{position:fixed;top:0;left:0;bottom:0;z-index:9989;width:260px;',
     'max-width:82vw;box-sizing:border-box;padding:72px 12px 24px;overflow-y:auto;',
-    'background:#1b1e25;color:#e8eaed;transform:translateX(-102%);',
-    'transition:transform .22s ease;box-shadow:4px 0 18px rgba(0,0,0,.45);}',
-    '.pcnav-drawer.pcnav-open{transform:translateX(0);}',
+    'background:#1b1e25;color:#e8eaed;transform:translateX(-102%);visibility:hidden;',
+    'transition:transform .22s ease, visibility .22s;box-shadow:4px 0 18px rgba(0,0,0,.45);}',
+    '.pcnav-drawer.pcnav-open{transform:translateX(0);visibility:visible;}',
     '.pcnav-drawer ul{list-style:none;margin:0;padding:0;}',
     '.pcnav-drawer a{display:block;padding:11px 14px;margin:2px 0;border-radius:8px;',
     'color:#c9cdd6;text-decoration:none;font-size:15px;}',
@@ -140,7 +140,7 @@
   var logo = document.createElement('a');
   logo.className = 'pcnav-logo';
   logo.href = 'index.html';
-  logo.innerHTML = 'ПК-<span class=\"pcnav-logo-acc\">Инструменты</span>';
+  logo.innerHTML = 'ПК-<span class="pcnav-logo-acc">Инструменты</span>';
 
   var themeBtn = document.createElement('button');
   themeBtn.className = 'pcnav-theme';
@@ -164,6 +164,7 @@
   var drawer = document.createElement('nav');
   drawer.className = 'pcnav-drawer';
   drawer.id = 'pcnav-drawer';
+  drawer.setAttribute('aria-label', 'Основное меню сайта');
 
   var ul = document.createElement('ul');
   var path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
