@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:20px 0 30px;co
 </style>
 </head>
 <body>
-<div id="site-nav"></div>
+<div id="site-header"></div>
 
 <div class="wrap">
   <section class="hero">
@@ -147,7 +147,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:20px 0 30px;co
   </footer>
 </div>
 
-<script src="nav.js"></script>
+<script src="layout.js"></script>
+<script src="compare-builds.js"></script>
 <script>
 const BUILDS = [{"key": "office", "title": "Офис и учёба", "budget": "до 50 000 ₽", "short": "Без видеокарты: графика встроена в процессор. Работы, браузер, фильмы, офисные задачи и лёгкие игры.", "ids": [["r5-7600", "cpu"], ["asus-prime-a620m-k", "mb"], ["ram-04", "ram"], ["ssd-01", "storage"], ["pf550", "psu"], ["case-05", "case"]], "extras": [["Кулер", "Боксовый в комплекте с Ryzen 5 7600", 0]], "why": ["Кулер покупать не нужно: у Ryzen 5 7600 боксовый в комплекте, TDP всего 65 Вт.", "Плата ASUS PRIME A620M-K — mATX с двумя слотами DDR5: для 16 ГБ двумя планками этого достаточно.", "БП 550 Вт с большим запасом: вся система без видеокарты потребляет меньше 150 Вт.", "Корпус mATX — компактный, под плату того же формата."], "rows": [{"cat": "Процессор", "n": "AMD Ryzen 5 7600", "price": 22990, "id": "r5-7600"}, {"cat": "Мат. плата", "n": "ASUS PRIME A620M-K", "price": 7990, "id": "asus-prime-a620m-k"}, {"cat": "Память", "n": "G.Skill Ripjaws S5 DDR5 16GB (2x8) 5600", "price": 5990, "id": "ram-04"}, {"cat": "Накопитель", "n": "Kingston NV2 500 ГБ", "price": 3790, "id": "ssd-01"}, {"cat": "Блок питания", "n": "DeepCool PF550", "price": 4490, "id": "pf550"}, {"cat": "Корпус", "n": "Aerocool Bolt Mini", "price": 3990, "id": "case-05"}, {"cat": "Кулер", "n": "Боксовый в комплекте с Ryzen 5 7600", "price": 0, "id": null}], "total": 49240}, {"key": "fhd", "title": "Игровая 1080p", "budget": "до 70 000 ₽", "short": "Комфортный 1080p на высоких настройках в современных играх. Оптимальная точка входа в игровой ПК.", "ids": [["i5-12400f", "cpu"], ["msi-pro-b760m-p-ddr4", "mb"], ["ram-10", "ram"], ["rx7600", "gpu"], ["ssd-02", "storage"], ["pf550", "psu"], ["cool-03", "cooler"], ["case-05", "case"]], "extras": [], "why": ["Плата на DDR4 экономит заметную сумму против DDR5 — разницы в FPS на 1080p вы практически не увидите.", "RX 7600 холодная и скромная: 165 Вт, один разъём 8-pin, мощный БП не нужен.", "Кулер ID-Cooling SE-214-XT охлаждает 65-ваттный процессор с запасом.", "550 Вт для связки 65 Вт + 165 Вт — с хорошим резервом."], "rows": [{"cat": "Процессор", "n": "Intel Core i5-12400F", "price": 13990, "id": "i5-12400f"}, {"cat": "Мат. плата", "n": "MSI PRO B760M-P DDR4", "price": 9900, "id": "msi-pro-b760m-p-ddr4"}, {"cat": "Память", "n": "G.Skill Ripjaws V DDR4 16GB (2x8) 3200", "price": 3290, "id": "ram-10"}, {"cat": "Видеокарта", "n": "Sapphire Pulse Radeon RX 7600", "price": 26990, "id": "rx7600"}, {"cat": "Накопитель", "n": "Kingston NV3 1 ТБ", "price": 5490, "id": "ssd-02"}, {"cat": "Блок питания", "n": "DeepCool PF550", "price": 4490, "id": "pf550"}, {"cat": "Кулер", "n": "ID-Cooling SE-214-XT", "price": 1590, "id": "cool-03"}, {"cat": "Корпус", "n": "Aerocool Bolt Mini", "price": 3990, "id": "case-05"}], "total": 69730}, {"key": "qhd", "title": "Игровая 1440p", "budget": "до 95 000 ₽", "short": "Честные 1440p на высоких настройках и запас на будущее. Сбалансированная сборка без перекосов.", "ids": [["i5-12400f", "cpu"], ["msi-pro-b760m-p-ddr4", "mb"], ["ram-10", "ram"], ["rx7700xt-asrock", "gpu"], ["ssd-02", "storage"], ["polaris-750", "psu"], ["cool-03", "cooler"], ["case-01", "case"]], "extras": [], "why": ["RX 7700 XT с 12 ГБ памяти тянет 1440p без компромиссов — 8 ГБ здесь уже было бы впритык.", "БП 750 Вт — с запасом сверх рекомендуемых для этой видеокарты ~700 Вт.", "Корпус DeepCool CC560 WH принимает карты до 370 мм: после установки RX 7700 XT остаётся 42 мм запаса, четыре вентилятора уже в комплекте.", "16 ГБ DDR4-3200 двумя планками — оптимально для i5-12400F."], "rows": [{"cat": "Процессор", "n": "Intel Core i5-12400F", "price": 13990, "id": "i5-12400f"}, {"cat": "Мат. плата", "n": "MSI PRO B760M-P DDR4", "price": 9900, "id": "msi-pro-b760m-p-ddr4"}, {"cat": "Память", "n": "G.Skill Ripjaws V DDR4 16GB (2x8) 3200", "price": 3290, "id": "ram-10"}, {"cat": "Видеокарта", "n": "ASRock Radeon RX 7700 XT Phantom Gaming", "price": 46990, "id": "rx7700xt-asrock"}, {"cat": "Накопитель", "n": "Kingston NV3 1 ТБ", "price": 5490, "id": "ssd-02"}, {"cat": "Блок питания", "n": "Chieftec Polaris 750W", "price": 7490, "id": "polaris-750"}, {"cat": "Кулер", "n": "ID-Cooling SE-214-XT", "price": 1590, "id": "cool-03"}, {"cat": "Корпус", "n": "DeepCool CC560 WH", "price": 4490, "id": "case-01"}], "total": 93230}, {"key": "top", "title": "Топовая без компромиссов", "budget": "без ограничений", "short": "Максимум из каталога: 1440p на 165+ Гц и честный 4K, тяжёлые игры и рабочие задачи.", "ids": [["r7-9800x3d", "cpu"], ["gigabyte-b650-aorus-elite", "mb"], ["ram-06", "ram"], ["rtx5080-ventus", "gpu"], ["ssd-08", "storage"], ["pn850m", "psu"], ["cool-06", "cooler"], ["case-07", "case"]], "extras": [], "why": ["Ryzen 7 9800X3D — лучший игровой процессор за счёт 3D V-Cache (96 МБ L3).", "RTX 5080: 360 Вт и 16 ГБ GDDR7 — запас и для 4K, и для будущих игр.", "БП 850 Вт Gold, стандарт ATX 3.1 — ровно по рекомендации NVIDIA для RTX 5080.", "DDR5-6000 — оптимальная частота для Ryzen 9000, две планки по 16 ГБ.", "Кулер Phantom Spirit 120 SE рассчитан на 245 Вт — двухсекционная башня справится с 120-ваттным CPU легко."], "rows": [{"cat": "Процессор", "n": "AMD Ryzen 7 9800X3D", "price": 52990, "id": "r7-9800x3d"}, {"cat": "Мат. плата", "n": "Gigabyte B650 AORUS ELITE AX", "price": 18990, "id": "gigabyte-b650-aorus-elite"}, {"cat": "Память", "n": "G.Skill Flare X5 DDR5 32GB (2x16) 6000", "price": 11990, "id": "ram-06"}, {"cat": "Видеокарта", "n": "MSI GeForce RTX 5080 Ventus", "price": 119990, "id": "rtx5080-ventus"}, {"cat": "Накопитель", "n": "Crucial P3 Plus 2 ТБ", "price": 11990, "id": "ssd-08"}, {"cat": "Блок питания", "n": "DeepCool PN850M", "price": 9490, "id": "pn850m"}, {"cat": "Кулер", "n": "Thermalright Phantom Spirit 120 SE", "price": 3990, "id": "cool-06"}, {"cat": "Корпус", "n": "DeepCool CH510", "price": 7490, "id": "case-07"}], "total": 236920}];
 
@@ -176,10 +177,30 @@ BUILDS.forEach((b, idx) => {
     '<h2>' + b.title + '</h2>' +
     '<p class="short">' + b.short + '</p>' +
     table +
-    '<div class="total"><span class="muted">Итог по сборке</span><span class="sum">' + fmt(b.total) + '</span></div>' +
+    '<div class="total"><span class="muted">Итог по сборке</span><span class="sum">' + fmt(b.total) + '</span>' +
+    '<button type="button" class="cmp-btn" data-build="' + b.key + '">Сохранить для сравнения</button></div>' +
     why;
 
   container.appendChild(sec);
+});
+
+/* Кнопка "Сохранить для сравнения" -> compare-builds.js */
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('.cmp-btn');
+  if (!btn || !window.PCBuildCompare) return;
+  const build = BUILDS.find(b => b.key === btn.getAttribute('data-build'));
+  if (!build) return;
+  const items = (build.rows || [])
+    .filter(r => r.id)
+    .map(r => ({ category: r.cat, name: r.n, price: r.price }));
+  const ok = window.PCBuildCompare.saveBuild({
+    name: 'Готовая: ' + build.title,
+    items: items
+  });
+  if (!ok) return;
+  btn.textContent = 'Сохранено ✓';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Сохранить для сравнения'; btn.disabled = false; }, 2000);
 });
 
 const io = ('IntersectionObserver' in window)
