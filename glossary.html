@@ -1,124 +1,358 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Словарь новичка — ПК-Инструменты</title>
-<meta name="description" content="Простыми словами: TDP, сокет, DDR5, 80 PLUS, NVMe и другие термины для тех, кто собирает первый ПК.">
-<style> :root{  --bg:#11141b; --bg2:#171b24; --card:#1e2432; --card2:#242b3c;  --line:#2d3548; --text:#e8ecf4; --muted:#9aa6bc; --accent:#4f9dff; --accent2:#35d6a8;  --warn:#ffb84f; --radius:14px; } *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{background:var(--bg);color:var(--text);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.55} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} .wrap{max-width:960px;margin:0 auto;padding:0 16px} header{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10} .hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0} .logo{font-weight:bold;font-size:19px;color:var(--text);white-space:nowrap} .logo span{color:var(--accent)} nav{display:flex;gap:4px;flex-wrap:wrap} nav a{color:var(--muted);padding:6px 10px;border-radius:8px;font-size:15px} nav a:hover{background:var(--card);color:var(--text);text-decoration:none} nav a.on{color:var(--accent);background:var(--card)} .hero{padding:34px 0 10px} h1{font-size:30px;line-height:1.2;margin-bottom:8px} .sub{color:var(--muted);max-width:640px;font-size:17px} .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px} .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px} .search{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px;font-size:16px} .search:focus{outline:2px solid var(--accent);outline-offset:-2px;border-color:var(--accent)} .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px} .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;transition:background .2s,color .2s} .chip:hover{color:var(--text)} .chip.on{background:var(--accent);border-color:var(--accent);color:#fff} .count{color:var(--muted);font-size:14px;margin-left:auto} .cat-h{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin:26px 0 10px;font-weight:bold} .terms{display:grid;grid-template-columns:1fr;gap:12px} @media(min-width:700px){.terms{grid-template-columns:1fr 1fr}} .term{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:border-color .2s,transform .2s} .term:hover{border-color:var(--accent);transform:translateY(-2px)} .term h3{font-size:17px;margin-bottom:6px;color:var(--text)} .term p{color:var(--muted);font-size:15.5px} .tip{margin-top:10px;font-size:14.5px;color:var(--text);background:var(--card2);border-left:3px solid var(--accent2);padding:8px 10px;border-radius:0 8px 8px 0} .tip b{color:var(--accent2)} .term .go{display:inline-block;margin-top:10px;font-size:14px} .term.hide{display:none} .empty{display:none;color:var(--muted);padding:30px 0;text-align:center} .note{margin:34px 0 20px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px} footer{border-top:1px solid var(--line);margin-top:10px;padding:18px 0 30px;color:var(--muted);font-size:14px} /* чек-лист */ .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px} .stage-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px} .stage-h h2{font-size:20px} .stage-h .st{margin-left:auto;color:var(--muted);font-size:14px;font-weight:bold} .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:14px} .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s} .item{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s} .item:last-child{border-bottom:none} .item:hover{background:var(--card2)} .item input{margin-top:4px;width:19px;height:19px;accent-color:var(--accent2);flex:none;cursor:pointer} .item span{font-size:16px} .item.done span{color:var(--muted);text-decoration:line-through} .total-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px} .total{font-weight:bold;font-size:17px} .total b{color:var(--accent2)} .reset{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;transition:color .2s,border-color .2s} .reset:hover{color:var(--warn);border-color:var(--warn)} .big{height:12px} @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}} </style>
+<meta name="description" content="Словарь терминов сборки ПК: процессор, плата, память, видеокарта, питание, охлаждение, накопители, корпус. Простыми словами для новичков.">
+<style>
+:root{--accent:#1a56db;--bg:#f6f8fb;--card:#ffffff;--line:#e3e8f0;--text:#1c2333;--muted:#5b6676;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+header.site{background:#101828;color:#fff;}
+.site .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;}
+.logo{font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap;}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;}
+nav.main a{color:#cdd6e4;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.95rem;white-space:nowrap;}
+nav.main a:hover{background:#1f2a3d;color:#fff;}
+nav.main a[aria-current="page"]{background:var(--accent);color:#fff;}
+main{padding:36px 0 48px;}
+h1{font-size:1.9rem;margin-bottom:10px;}
+.lead{color:var(--muted);max-width:640px;margin-bottom:24px;}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+#q{flex:1 1 260px;max-width:420px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.chip{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:.92rem;cursor:pointer;color:var(--muted);}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.count{color:var(--muted);font-size:.92rem;margin-bottom:18px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.term{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.term h3{color:var(--accent);font-size:1.08rem;margin-bottom:8px;}
+.term .def{margin-bottom:12px;}
+.term .tip{background:#eef4ff;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.94rem;}
+.term .tip span{font-weight:700;color:var(--accent);}
+#empty{display:none;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted);}
+#empty a{color:var(--accent);}
+footer.site{background:#101828;color:#9aa7b8;padding:22px 0;font-size:.92rem;}
+</style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="logo" href="index.html">ПК-<span>Инструменты</span></a>
-  <nav>
-    <a href="index.html">Главная</a>
-    <a href="catalog.html">Каталог</a>
-    <a href="build.html">Конфигуратор</a>
-    <a href="guides.html">Гайды</a>
-    <a href="glossary.html" class="on">Словарь</a>
-    <a href="builds.html">Сборки</a>
-    <a href="calculator.html">Калькулятор</a>
-    <a href="checklist.html">Чек-лист</a>
-    <a href="faq.html">FAQ</a>
-  </nav>
-</div></header>
-
-<main class="wrap">
-  <div class="hero">
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">ПК-Инструменты</a>
+    <nav class="main">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="build.html">Конфигуратор</a>
+        <a href="guides.html">Гайды</a>
+        <a href="glossary.html" aria-current="page">Словарь</a>
+        <a href="builds.html">Сборки</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="checklist.html">Чек-лист</a>
+        <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
     <h1>Словарь новичка</h1>
-    <p class="sub">Все термины из гайдов и карточек товаров — объяснены так, чтобы понял человек, который собирает первый ПК. Ищите слово поиском или фильтруйте по разделам.</p>
+    <p class="lead">Все термины из гайдов и карточек товаров — объяснены так, чтобы понял человек, который собирает первый ПК. Ищите слово поиском или фильтруйте по разделам.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Поиск термина, например: кулер, БП, тайминги" aria-label="Поиск по словарю">
+    </div>
+    <div class="chips">
+      <button class="chip active" data-f="all">Все</button>
+      <button class="chip" data-f="cpu">Процессор</button>
+      <button class="chip" data-f="mb">Плата</button>
+      <button class="chip" data-f="ram">Память</button>
+      <button class="chip" data-f="gpu">Видеокарта</button>
+      <button class="chip" data-f="psu">Питание</button>
+      <button class="chip" data-f="cool">Охлаждение</button>
+      <button class="chip" data-f="ssd">Накопители</button>
+      <button class="chip" data-f="case">Корпус и сборка</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid">
+      <article class="term" data-cat="cpu cool">
+        <h3>TDP</h3>
+        <p class="def">«Тепловой пакет» — сколько тепла процессор отдаёт под нагрузкой, измеряется в ваттах. Главный ориентир при выборе кулера: у кулера указан максимальный TDP, который он способен отвести.</p>
+        <div class="tip"><span>Совет:</span> Кулер берите с запасом: его TDP-рейтинг должен быть выше TDP процессора хотя бы на 20–30%.</div>
+      </article>
+      <article class="term" data-cat="cpu mb">
+        <h3>Сокет</h3>
+        <p class="def">Тип разъёма на материнской плате, в который ставится процессор (например, AM5 или LGA1700). Процессор и плата обязаны совпадать по сокету — иначе деталь просто не встанет.</p>
+        <div class="tip"><span>Совет:</span> Сокет определяет, какие поколения процессоров подойдут к плате, поэтому выбирайте пару «процессор + плата» одновременно.</div>
+      </article>
+      <article class="term" data-cat="cpu">
+        <h3>Ядра и потоки</h3>
+        <p class="def">Ядра — «рабочие руки» процессора, потоки позволяют каждому ядру вести по две задачи сразу. Чем больше ядер, тем легче ПК держит игру плюс стрим, браузер и мессенджеры.</p>
+        <div class="tip"><span>Совет:</span> Для игр обычно хватает 6–8 ядер, для монтажа видео и рендера важнее 8 и больше.</div>
+      </article>
+      <article class="term" data-cat="cpu">
+        <h3>Турбо-частота</h3>
+        <p class="def">Максимальная скорость, на которой процессор кратковременно разгоняется сам. Постоянная (базовая) частота всегда ниже турбо — это нормально.</p>
+        <div class="tip"><span>Совет:</span> В характеристиках смотрите обе частоты: базовая важнее для тяжёлой длительной работы, турбо — для игр.</div>
+      </article>
+      <article class="term" data-cat="mb">
+        <h3>Чипсет</h3>
+        <p class="def">«Диспетчер» материнской платы: определяет, сколько слотов, портов и каких функций у неё будет. У одного сокета обычно есть несколько чипсетов.</p>
+        <div class="tip"><span>Совет:</span> Чипсет не влияет на совместимость процессора — только на набор функций. Переплачивать за топовый чипсет новичку чаще всего не нужно.</div>
+      </article>
+      <article class="term" data-cat="mb">
+        <h3>VRM (фазы питания)</h3>
+        <p class="def">Цепь на плате, которая подаёт питание на процессор. От её качества зависит стабильность под нагрузкой.</p>
+        <div class="tip"><span>Совет:</span> Для мощного процессора берите плату уровнем выше: на бюджетных моделях слабые VRM перегреваются.</div>
+      </article>
+      <article class="term" data-cat="mb case">
+        <h3>Форм-фактор (ATX, mATX, ITX)</h3>
+        <p class="def">Физический размер и форма детали — платы, накопителя, видеокарты или блока. У платы форм-фактор должен совпадать с корпусом: у корпуса указано, какие форм-факторы он принимает. У накопителя — с отсеком: длинный диск в короткий отсек не встаёт, даже если разъём совпадает.</p>
+        <div class="tip"><span>Совет:</span> mATX-плата встанет в ATX-корпус, а вот наоборот — нет. Проще всего брать плату и корпус из одного форм-фактора.</div>
+      </article>
+      <article class="term" data-cat="mb case">
+        <h3>BIOS (UEFI)</h3>
+        <p class="def">Встроенная в плату программа, которая запускается до Windows: настраивает железо, показывает температуру и порядок загрузки.</p>
+        <div class="tip"><span>Совет:</span> Сразу после сборки зайдите в BIOS (кнопка Del или F2 при старте) — оттуда видно, что всё живо.</div>
+      </article>
+      <article class="term" data-cat="mb gpu">
+        <h3>Слот расширения</h3>
+        <p class="def">Разъём на плате, в который ставится карта — видеокарта, звуковая, сетевая. Длина и версия слота влияют на то, что в него войдёт: карта не влезет в слот ниже нужного поколения, а физически — если её перекроют разъёмы или корзина дисков.</p>
+        <div class="tip"><span>Совет:</span> Перед покупкой длинной карты проверьте не слот, а пространство вокруг него: место в корпусе кончается раньше, чем разъёмы на плате.</div>
+      </article>
+      <article class="term" data-cat="ram">
+        <h3>DDR5 (и DDR4)</h3>
+        <p class="def">Поколение оперативной памяти. DDR4 и DDR5 несовместимы: вставить не ту планку в слот невозможно, но купить можно по ошибке.</p>
+        <div class="tip"><span>Совет:</span> У платы в характеристиках написан поддерживаемый тип. Сейчас стандарт для новых сборок — DDR5.</div>
+      </article>
+      <article class="term" data-cat="ram">
+        <h3>XMP / EXPO</h3>
+        <p class="def">Готовые профили разгона памяти. Без включённого профиля модули работают на низкой базовой частоте — даже дорогие.</p>
+        <div class="tip"><span>Совет:</span> После сборки включите профиль в BIOS — иначе вы платите за частоту, а получаете минимум. EXPO — то же самое для DDR5 на AMD.</div>
+      </article>
+      <article class="term" data-cat="ram">
+        <h3>Тайминги</h3>
+        <p class="def">Задержки памяти в тактах, записываются как CL30, CL36 и т. д. Чем ниже — тем быстрее отклик памяти.</p>
+        <div class="tip"><span>Совет:</span> При равной частоте берите модули с меньшим первым числом (CL). Разница видна в играх со слабым процессором.</div>
+      </article>
+      <article class="term" data-cat="gpu ram">
+        <h3>Бэкплейт</h3>
+        <p class="def">Металлическая пластина на обратной стороне платы видеокарты или модуля памяти: защищает текстолит и помогает отводить тепло.</p>
+        <div class="tip"><span>Совет:</span> Для памяти бэкплейт — приятный бонус, для видеокарты чаще всего стандарт. На температуру критически не влияет.</div>
+      </article>
+      <article class="term" data-cat="gpu">
+        <h3>VRAM (видеопамять)</h3>
+        <p class="def">Память самой видеокарты: в неё складываются текстуры и кадры. Когда её не хватает, игры начинают «заикаться» даже на низких настройках.</p>
+        <div class="tip"><span>Совет:</span> Для 1080p обычно хватает 8 ГБ, для 1440p лучше 12 ГБ и больше.</div>
+      </article>
+      <article class="term" data-cat="gpu psu">
+        <h3>TGP</h3>
+        <p class="def">Энергопотребление видеокарты в ваттах. От TGP зависит, какой блок питания нужен и сколько отдельных кабелей PCIe к ней тянуть.</p>
+        <div class="tip"><span>Совет:</span> Мощные карты требуют 2–3 отдельных кабеля PCIe. Один кабель с двумя «хвостами» — запасной вариант, не лучший.</div>
+      </article>
+      <article class="term" data-cat="psu gpu">
+        <h3>Рекомендованный БП</h3>
+        <p class="def">Минимальная мощность блока питания, которую производитель видеокарты считает безопасной.</p>
+        <div class="tip"><span>Совет:</span> Берите БП на 100–150 Вт больше рекомендованного — запас окупается тишиной и ресурсом.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>80 PLUS</h3>
+        <p class="def">Сертификация КПД блока питания: Bronze, Silver, Gold, Platinum. Чем выше — тем меньше блок греется и тем меньше тратится на тепло.</p>
+        <div class="tip"><span>Совет:</span> Gold — золотая середина по цене и качеству для большинства сборок.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>Мощность БП (Вт)</h3>
+        <p class="def">Сколько энергии блок реально отдаёт компонентам. Складывается из потребления всех деталей плюс запас.</p>
+        <div class="tip"><span>Совет:</span> Посчитайте потребление процессора + видеокарты и добавьте 30% — это ваша минимальная мощность БП.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>Модульность</h3>
+        <p class="def">Возможность отключать неиспользуемые кабели БП. Полностью модульный — все кабели снимаются, частично — часть проводов несъёмная.</p>
+        <div class="tip"><span>Совет:</span> Новичку удобнее полностью модульный блок: меньше лишних проводов в корпусе.</div>
+      </article>
+      <article class="term" data-cat="cool">
+        <h3>Термопаста</h3>
+        <p class="def">Мягкий состав, который заполняет мелкие неровности между крышкой процессора и подошвой кулера, чтобы тепло переходило быстрее. Без него между гладкими поверхностями остаётся воздух, а воздух отводит тепло плохо.</p>
+        <div class="tip"><span>Совет:</span> Наносите пасту тонким слоем: её задача — заполнить неровности, а не лежать толстой подушкой между процессором и кулером.</div>
+      </article>
+      <article class="term" data-cat="cool">
+        <h3>Кулер (радиатор)</h3>
+        <p class="def">Башня из рёбер с вентилятором, которая прижимается к процессору и отводит тепло. Главное — размер: высокие кулеры могут не влезть в корпус.</p>
+        <div class="tip"><span>Совет:</span> Перед покупкой сверьте высоту кулера с максимальной высотой кулера, указанной в характеристиках корпуса.</div>
+      </article>
+      <article class="term" data-cat="cool">
+        <h3>СЖО</h3>
+        <p class="def">Жидкостное охлаждение: помпа на процессоре и радиатор с вентиляторами. Размер радиатора пишут как 120, 240 или 360 мм — по числу вентиляторов.</p>
+        <div class="tip"><span>Совет:</span> 240 мм хватает большинству процессоров, 360 мм — для топовых. Проверьте, есть ли в корпусе место под радиатор.</div>
+      </article>
+      <article class="term" data-cat="cool case">
+        <h3>PWM</h3>
+        <p class="def">Способ управления оборотами вентилятора по 4-контактному разъёму: скорость сама подстраивается под температуру.</p>
+        <div class="tip"><span>Совет:</span> Берите вентиляторы с PWM: тихие в простое и усердные под нагрузкой.</div>
+      </article>
+      <article class="term" data-cat="cool">
+        <h3>Тепловые трубки</h3>
+        <p class="def">Медные стержни внутри кулера: забирают тепло от основания и отдают его рёбрам радиатора.</p>
+        <div class="tip"><span>Совет:</span> Больше трубок — обычно лучше охлаждение, но решает всё качество прижима и вентилятор.</div>
+      </article>
+      <article class="term" data-cat="cool">
+        <h3>Термопрокладка</h3>
+        <p class="def">Мягкая пластина, которая заполняет зазор между чипом и радиатором там, где слой пасты вышел бы слишком тонким. Её кладут на память и элементы питания, которым нужен ровный прижим.</p>
+        <div class="tip"><span>Совет:</span> Термопрокладку не заменяют пастой: она рассчитана на большой зазор и меняется только на прокладку той же толщины.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>SSD</h3>
+        <p class="def">Твердотельный накопитель на чипах памяти: в разы быстрее старого HDD, без движущихся частей.</p>
+        <div class="tip"><span>Совет:</span> Для системы и игр берите только SSD. HDD оставьте на хранение больших файлов.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>HDD</h3>
+        <p class="def">Диск на магнитных пластинах: дёшево за большой объём, но медленно и с шумом.</p>
+        <div class="tip"><span>Совет:</span> Хороший вариант как «второй диск» для архива. Под Windows и игры — только SSD.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>NVMe</h3>
+        <p class="def">Самый быстрый вид SSD: работает напрямую через шину PCIe, скорость в разы выше SATA.</p>
+        <div class="tip"><span>Совет:</span> Любой современный NVMe раскроет систему с головой; гнаться за топовыми скоростями ради игр смысла нет.</div>
+      </article>
+      <article class="term" data-cat="ssd mb">
+        <h3>M.2</h3>
+        <p class="def">Формат «плашки», в которую делаются современные SSD. Вставляется в слот M.2 на материнской плате.</p>
+        <div class="tip"><span>Совет:</span> M.2 бывают SATA и NVMe — перед покупкой убедитесь, что берёте NVMe, если хотите скорости.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>SATA</h3>
+        <p class="def">Старый интерфейс для SSD и жёстких дисков: ограничен примерно 550 МБ/с.</p>
+        <div class="tip"><span>Совет:</span> Годится для недорогих SSD и HDD. Для системного диска лучше NVMe.</div>
+      </article>
+      <article class="term" data-cat="case cool">
+        <h3>Пылевые фильтры</h3>
+        <p class="def">Мелкая сетка перед вентилятором, которая задерживает пыль и не пускает её к радиатору. Сетка пропускает воздух, но собирает грязь на себе, поэтому её время от времени моют.</p>
+        <div class="tip"><span>Совет:</span> Раз в месяц-другой снимайте фильтры и промывайте их: забитая сетка душит поток воздуха сильнее, чем её отсутствие.</div>
+      </article>
+      <article class="term" data-cat="case cool">
+        <h3>Продуваемость</h3>
+        <p class="def">Как воздух ходит через корпус: сетчатый фронт и пара вентиляторов дают температурам запас, «глухой» корпус — перегрев.</p>
+        <div class="tip"><span>Совет:</span> Базовая схема: 2–3 вентилятора спереди на вдув, 1 сзади на выдув. Этого хватает большинству сборок.</div>
+      </article>
+      <article class="term" data-cat="case cpu gpu">
+        <h3>Бутылочное горлышко</h3>
+        <p class="def">Ситуация, когда одна деталь сдерживает другую: например, слабый процессор не успевает за мощной видеокартой.</p>
+        <div class="tip"><span>Совет:</span> Баланс важнее топовых деталей по отдельности: хороший средний процессор + хорошая средняя видеокарта дадут больше FPS, чем перекос.</div>
+      </article>
+      <article class="term" data-cat="mb gpu">
+        <h3>PCIe</h3>
+        <p class="def">Шина, по которой видеокарта и быстрые SSD общаются с материнской платой. Версии 3.0, 4.0 и 5.0 отличаются скоростью.</p>
+        <div class="tip"><span>Совет:</span> Совместимость «снизу вверх» есть у всех плат: старая карта в новой плате заработает. Главное — слот PCIe x16.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>ATX 3.0 / 3.1</h3>
+        <p class="def">Поколение стандарта блоков питания: главная разница с прежним ATX — штатная поддержка видеокарт с разъёмом 12V-2x6 и пиковых нагрузок. Блок ATX 3.x спокойно держит кратковременные скачки потребления видеокарты, из-за которых старый блок может выключиться.</p>
+        <div class="tip"><span>Совет:</span> Для новой сборки с мощной картой смотрите на ATX 3.0 или 3.1 — это про запас по пикам, а не про лишние ватты.</div>
+      </article>
+      <article class="term" data-cat="psu gpu">
+        <h3>12VHPWR (12V-2x6)</h3>
+        <p class="def">Разъём питания видеокарты, до 600 Вт одним кабелем. Встречается на старших картах NVIDIA и в блоках ATX 3.0/3.1. Внешне похож на 8-pin, но другой: вставлять 8-pin в 12VHPWR нельзя.</p>
+        <div class="tip"><span>Совет:</span> Если карта идёт с переходником на 12VHPWR, проверьте, что блок поддерживает ATX 3.0/3.1 — иначе пики нагрузки будут проблемой.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>КПД (эффективность)</h3>
+        <p class="def">Доля электроэнергии, которую блок питания превращает в работу, а не в тепло. Чем выше КПД, тем меньше греется блок и тем меньше платите за лишнее тепло.</p>
+        <div class="tip"><span>Совет:</span> Не гонитесь за самым высоким сертификатом: для большинства сборок хватает Gold — дальше плата растёт быстрее, чем экономия.</div>
+      </article>
+      <article class="term" data-cat="psu">
+        <h3>Линия 12 В</h3>
+        <p class="def">Главный канал блока питания, от которого питаются процессор и видеокарта. У современных блоков почти вся мощность отдана именно сюда.</p>
+        <div class="tip"><span>Совет:</span> При выборе БП смотрите на мощность по линии 12 В, а не только на общую цифру в названии.</div>
+      </article>
+      <article class="term" data-cat="psu gpu">
+        <h3>Пиковые нагрузки (transient spikes)</h3>
+        <p class="def">Кратковременные скачки потребления видеокарты на доли секунды. Обычный блок может принять их за перегрузку и выключить ПК.</p>
+        <div class="tip"><span>Совет:</span> Если карта «выключает» ПК в играх при формально достаточном блоке — смотрите в сторону ATX 3.x, а не только в сторону большей мощности.</div>
+      </article>
+      <article class="term" data-cat="cpu ram cool">
+        <h3>Разгон (оверклокинг)</h3>
+        <p class="def">Работа процессора или памяти на частоте выше паспортной. Даёт несколько процентов производительности ценой тепла и шума.</p>
+        <div class="tip"><span>Совет:</span> Для новичка почти всегда лучше оставить авторазгон (PBO / Turbo) и не трогать вручную — выигрыш маленький, риск больше.</div>
+      </article>
+      <article class="term" data-cat="ram">
+        <h3>Двухканальный режим</h3>
+        <p class="def">Работа двух планок памяти как одной пары: контроллер памяти видит вдвое больше каналов. На практике это несколько процентов FPS против одной планки того же объёма.</p>
+        <div class="tip"><span>Совет:</span> Ставьте две планки в слоты одного цвета (обычно 2 и 4) — так двухканал включится сам, без настроек.</div>
+      </article>
+      <article class="term" data-cat="ram">
+        <h3>Частота памяти (МГц)</h3>
+        <p class="def">Скорость, с которой память передаёт данные. Выше — быстрее, но после 6000 МГц на DDR5 прирост в играх почти не виден.</p>
+        <div class="tip"><span>Совет:</span> Смотрите на связку «частота + тайминги», а не на одно число: 6000 CL30 лучше, чем 6400 CL40.</div>
+      </article>
+      <article class="term" data-cat="gpu psu">
+        <h3>TBP (Total Board Power)</h3>
+        <p class="def">Энергопотребление всей видеокарты в ваттах — то же, что TGP у многих производителей. По TBP считают, какой блок питания нужен и сколько кабелей тянуть.</p>
+        <div class="tip"><span>Совет:</span> Если в обзоре написано TBP, а в характеристиках TGP — это одно и то же число, не складывайте их.</div>
+      </article>
+      <article class="term" data-cat="gpu">
+        <h3>Предел мощности (power limit)</h3>
+        <p class="def">Верхняя граница, которую видеокарта не переходит в обычной работе. Поднять предел можно в драйвере, но вместе с ним растут тепло и шум.</p>
+        <div class="tip"><span>Совет:</span> Для новичка предел лучше не трогать — несколько процентов FPS не стоят шума и температуры.</div>
+      </article>
+      <article class="term" data-cat="gpu">
+        <h3>Шина памяти (bit)</h3>
+        <p class="def">Ширина канала между чипом и памятью видеокарты: 128, 192, 256 бит и так далее. Шире — больше данных за такт, но решает связка «ширина × частота».</p>
+        <div class="tip"><span>Совет:</span> По одной цифре шину не выбирают — сравнивайте связку «ширина × частота», а не биты отдельно.</div>
+      </article>
+      <article class="term" data-cat="mb gpu ssd">
+        <h3>PCIe 4.0 / 5.0</h3>
+        <p class="def">Поколения шины PCIe: каждое удваивает пропускную способность. Для видеокарт разница между 4.0 и 5.0 в играх почти не видна; для SSD — это про скорость чтения.</p>
+        <div class="tip"><span>Совет:</span> Не переплачивайте за PCIe 5.0 под видеокарту — в играх разницы нет, а вот под быстрый NVMe он пригодится позже.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>TLC / QLC</h3>
+        <p class="def">Типы ячеек памяти в SSD. TLC — быстрее и живёт дольше, QLC — дешевле за гигабайт, но медленнее при долгой записи.</p>
+        <div class="tip"><span>Совет:</span> Для системного диска и игр берите TLC; QLC оставьте под архив, где скорость не важна.</div>
+      </article>
+      <article class="term" data-cat="ssd">
+        <h3>TBW (ресурс записи)</h3>
+        <p class="def">Сколько терабайт можно записать на SSD до того, как он начнёт изнашиваться. У бытовых моделей это сотни терабайт — на годы обычного использования.</p>
+        <div class="tip"><span>Совет:</span> TBW смотрите только при выборе диска под торренты или базу данных; для игр и системы он не ограничивает.</div>
+      </article>
+    </div>
+    <div id="empty">
+      <p>Ничего не нашлось. Попробуйте другое слово — например, «кулер» или «БП».</p>
+      <p>Не нашли термин? Начните с основ сборки в <a href="guides.html">пошаговом гайде</a> или откройте <a href="checklist.html">чек-лист сборки</a>.</p>
+    </div>
   </div>
-
-  <div class="toolbar">
-    <input class="search" id="q" type="search" placeholder="Поиск: например, «сокет» или «память»" aria-label="Поиск по словарю">
-    <span class="count" id="cnt"></span>
-  </div>
-  <div class="chips" id="chips">
-  <button class="chip on" data-cat="all">Все</button>
-  <button class="chip" data-cat="Процессор">Процессор</button>
-  <button class="chip" data-cat="Плата">Плата</button>
-  <button class="chip" data-cat="Память">Память</button>
-  <button class="chip" data-cat="Видеокарта">Видеокарта</button>
-  <button class="chip" data-cat="Питание">Питание</button>
-  <button class="chip" data-cat="Охлаждение">Охлаждение</button>
-  <button class="chip" data-cat="Накопители">Накопители</button>
-  <button class="chip" data-cat="Корпус_и_сборка">Корпус и сборка</button>
-</div>
-
-  <div id="list" class="terms"><div class="term" data-cat="Процессор" data-txt="tdp «тепловой пакет» — сколько тепла процессор отдаёт под нагрузкой, измеряется в ваттах. главный ориентир при выборе кулера: у кулера указан максимальный tdp, который он способен отвести. кулер берите с запасом: его tdp-рейтинг должен быть выше tdp процессора хотя бы на 20–30%. процессор"><h3>TDP</h3><p>«Тепловой пакет» — сколько тепла процессор отдаёт под нагрузкой, измеряется в ваттах. Главный ориентир при выборе кулера: у кулера указан максимальный TDP, который он способен отвести.</p><div class="tip"><b>Совет:</b> Кулер берите с запасом: его TDP-рейтинг должен быть выше TDP процессора хотя бы на 20–30%.</div></div>
-<div class="term" data-cat="Процессор" data-txt="сокет тип разъёма на материнской плате, в который ставится процессор (например, am5 или lga1700). процессор и плата обязаны совпадать по сокету — иначе деталь просто не встанет. сокет определяет, какие поколения процессоров подойдут к плате, поэтому выбирайте пару «процессор + плата» одновременно. процессор"><h3>Сокет</h3><p>Тип разъёма на материнской плате, в который ставится процессор (например, AM5 или LGA1700). Процессор и плата обязаны совпадать по сокету — иначе деталь просто не встанет.</p><div class="tip"><b>Совет:</b> Сокет определяет, какие поколения процессоров подойдут к плате, поэтому выбирайте пару «процессор + плата» одновременно.</div></div>
-<div class="term" data-cat="Процессор" data-txt="ядра и потоки ядра — «рабочие руки» процессора, потоки позволяют каждому ядру вести по две задачи сразу. чем больше ядер, тем легче пк держит игру плюс стрим, браузер и мессенджеры. для игр обычно хватает 6–8 ядер, для монтажа видео и рендера важнее 8 и больше. процессор"><h3>Ядра и потоки</h3><p>Ядра — «рабочие руки» процессора, потоки позволяют каждому ядру вести по две задачи сразу. Чем больше ядер, тем легче ПК держит игру плюс стрим, браузер и мессенджеры.</p><div class="tip"><b>Совет:</b> Для игр обычно хватает 6–8 ядер, для монтажа видео и рендера важнее 8 и больше.</div></div>
-<div class="term" data-cat="Процессор" data-txt="турбо-частота максимальная скорость, на которой процессор кратковременно разгоняется сам. постоянная (базовая) частота всегда ниже турбо — это нормально. в характеристиках смотрите обе частоты: базовая важнее для тяжёлой длительной работы, турбо — для игр. процессор"><h3>Турбо-частота</h3><p>Максимальная скорость, на которой процессор кратковременно разгоняется сам. Постоянная (базовая) частота всегда ниже турбо — это нормально.</p><div class="tip"><b>Совет:</b> В характеристиках смотрите обе частоты: базовая важнее для тяжёлой длительной работы, турбо — для игр.</div></div>
-<div class="term" data-cat="Плата" data-txt="чипсет «диспетчер» материнской платы: определяет, сколько слотов, портов и каких функций у неё будет. у одного сокета обычно есть несколько чипсетов. чипсет не влияет на совместимость процессора — только на набор функций. переплачивать за топовый чипсет новичку чаще всего не нужно. плата"><h3>Чипсет</h3><p>«Диспетчер» материнской платы: определяет, сколько слотов, портов и каких функций у неё будет. У одного сокета обычно есть несколько чипсетов.</p><div class="tip"><b>Совет:</b> Чипсет не влияет на совместимость процессора — только на набор функций. Переплачивать за топовый чипсет новичку чаще всего не нужно.</div></div>
-<div class="term" data-cat="Плата" data-txt="vrm (фазы питания) цепь на плате, которая подаёт питание на процессор. от её качества зависит стабильность под нагрузкой. для мощного процессора берите плату уровнем выше: на бюджетных моделях слабые vrm перегреваются. плата"><h3>VRM (фазы питания)</h3><p>Цепь на плате, которая подаёт питание на процессор. От её качества зависит стабильность под нагрузкой.</p><div class="tip"><b>Совет:</b> Для мощного процессора берите плату уровнем выше: на бюджетных моделях слабые VRM перегреваются.</div></div>
-<div class="term" data-cat="Плата" data-txt="форм-фактор (atx, matx, itx) физический размер детали: платы, накопителя, видеокарты или блока. он должен совпадать с корпусом: у корпуса указано, какие форм-факторы он принимает. matx-плата встанет в atx-корпус, а вот наоборот — нет. проще всего брать плату и корпус из одного форм-фактора. плата"><h3>Форм-фактор (ATX, mATX, ITX)</h3><p>Физический размер и форма детали — платы, накопителя, видеокарты или блока. У платы форм-фактор должен совпадать с корпусом: у корпуса указано, какие форм-факторы он принимает. У накопителя — с отсеком: длинный диск в короткий отсек не встаёт, даже если разъём совпадает.</p><div class="tip"><b>Совет:</b> mATX-плата встанет в ATX-корпус, а вот наоборот — нет. Проще всего брать плату и корпус из одного форм-фактора.</div></div>
-<div class="term" data-cat="Плата" data-txt="bios (uefi) встроенная в плату программа, которая запускается до windows: настраивает железо, показывает температуру и порядок загрузки. сразу после сборки зайдите в bios (кнопка del или f2 при старте) — оттуда видно, что всё живо. плата"><h3>BIOS (UEFI)</h3><p>Встроенная в плату программа, которая запускается до Windows: настраивает железо, показывает температуру и порядок загрузки.</p><div class="tip"><b>Совет:</b> Сразу после сборки зайдите в BIOS (кнопка Del или F2 при старте) — оттуда видно, что всё живо.</div></div>
-
-<div class="term" data-cat="Плата" data-txt="слот расширения разъём на плате, в который ставится карта: видеокарта, звуковая, сетевая, плата расширения. длина и версия слота влияют на то, что в него войдёт. карта может упереться в накопитель или корзину дисков, хотя слот формально свободен — место в корпусе кончилось раньше. плата"><h3>Слот расширения</h3><p>Разъём на плате, в который ставится карта — видеокарта, звуковая, сетевая. Длина и версия слота влияют на то, что в него войдёт: карта не влезет в слот ниже нужного поколения, а физически — если её перекроют разъёмы или корзина дисков.</p><div class="tip"><b>Совет:</b> Перед покупкой длинной карты проверьте не слот, а пространство вокруг него: место в корпусе кончается раньше, чем разъёмы на плате.</div></div>
-<div class="term" data-cat="Память" data-txt="ddr5 (и ddr4) поколение оперативной памяти. ddr4 и ddr5 несовместимы: вставить не ту планку в слот невозможно, но купить можно по ошибке. у платы в характеристиках написан поддерживаемый тип. сейчас стандарт для новых сборок — ddr5. память"><h3>DDR5 (и DDR4)</h3><p>Поколение оперативной памяти. DDR4 и DDR5 несовместимы: вставить не ту планку в слот невозможно, но купить можно по ошибке.</p><div class="tip"><b>Совет:</b> У платы в характеристиках написан поддерживаемый тип. Сейчас стандарт для новых сборок — DDR5.</div></div>
-<div class="term" data-cat="Память" data-txt="xmp / expo готовые профили разгона памяти. без включённого профиля модули работают на низкой базовой частоте — даже дорогие. после сборки включите профиль в bios — иначе вы платите за частоту, а получаете минимум. expo — то же самое для ddr5 на amd. память"><h3>XMP / EXPO</h3><p>Готовые профили разгона памяти. Без включённого профиля модули работают на низкой базовой частоте — даже дорогие.</p><div class="tip"><b>Совет:</b> После сборки включите профиль в BIOS — иначе вы платите за частоту, а получаете минимум. EXPO — то же самое для DDR5 на AMD.</div></div>
-<div class="term" data-cat="Память" data-txt="тайминги задержки памяти в тактах, записываются как cl30, cl36 и т. д. чем ниже — тем быстрее отклик памяти. при равной частоте берите модули с меньшим первым числом (cl). разница видна в играх со слабым процессором. память"><h3>Тайминги</h3><p>Задержки памяти в тактах, записываются как CL30, CL36 и т. д. Чем ниже — тем быстрее отклик памяти.</p><div class="tip"><b>Совет:</b> При равной частоте берите модули с меньшим первым числом (CL). Разница видна в играх со слабым процессором.</div></div>
-<div class="term" data-cat="Память" data-txt="бэкплейт металлическая пластина на обратной стороне платы видеокарты или модуля памяти: защищает текстолит и помогает отводить тепло. для памяти бэкплейт — приятный бонус, для видеокарты чаще всего стандарт. на температуру критически не влияет. память"><h3>Бэкплейт</h3><p>Металлическая пластина на обратной стороне платы видеокарты или модуля памяти: защищает текстолит и помогает отводить тепло.</p><div class="tip"><b>Совет:</b> Для памяти бэкплейт — приятный бонус, для видеокарты чаще всего стандарт. На температуру критически не влияет.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="vram (видеопамять) память самой видеокарты: в неё складываются текстуры и кадры. когда её не хватает, игры начинают «заикаться» даже на низких настройках. для 1080p обычно хватает 8 гб, для 1440p лучше 12 гб и больше. видеокарта"><h3>VRAM (видеопамять)</h3><p>Память самой видеокарты: в неё складываются текстуры и кадры. Когда её не хватает, игры начинают «заикаться» даже на низких настройках.</p><div class="tip"><b>Совет:</b> Для 1080p обычно хватает 8 ГБ, для 1440p лучше 12 ГБ и больше.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="tgp энергопотребление видеокарты в ваттах. от tgp зависит, какой блок питания нужен и сколько отдельных кабелей pcie к ней тянуть. мощные карты требуют 2–3 отдельных кабеля pcie. один кабель с двумя «хвостами» — запасной вариант, не лучший. видеокарта"><h3>TGP</h3><p>Энергопотребление видеокарты в ваттах. От TGP зависит, какой блок питания нужен и сколько отдельных кабелей PCIe к ней тянуть.</p><div class="tip"><b>Совет:</b> Мощные карты требуют 2–3 отдельных кабеля PCIe. Один кабель с двумя «хвостами» — запасной вариант, не лучший.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="рекомендованный бп минимальная мощность блока питания, которую производитель видеокарты считает безопасной. берите бп на 100–150 вт больше рекомендованного — запас окупается тишиной и ресурсом. видеокарта"><h3>Рекомендованный БП</h3><p>Минимальная мощность блока питания, которую производитель видеокарты считает безопасной.</p><div class="tip"><b>Совет:</b> Берите БП на 100–150 Вт больше рекомендованного — запас окупается тишиной и ресурсом.</div></div>
-<div class="term" data-cat="Питание" data-txt="80 plus сертификация кпд блока питания: bronze, silver, gold, platinum. чем выше — тем меньше блок греется и тем меньше тратится на тепло. gold — золотая середина по цене и качеству для большинства сборок. питание"><h3>80 PLUS</h3><p>Сертификация КПД блока питания: Bronze, Silver, Gold, Platinum. Чем выше — тем меньше блок греется и тем меньше тратится на тепло.</p><div class="tip"><b>Совет:</b> Gold — золотая середина по цене и качеству для большинства сборок.</div></div>
-<div class="term" data-cat="Питание" data-txt="мощность бп (вт) сколько энергии блок реально отдаёт компонентам. складывается из потребления всех деталей плюс запас. посчитайте потребление процессора + видеокарты и добавьте 30% — это ваша минимальная мощность бп. питание"><h3>Мощность БП (Вт)</h3><p>Сколько энергии блок реально отдаёт компонентам. Складывается из потребления всех деталей плюс запас.</p><div class="tip"><b>Совет:</b> Посчитайте потребление процессора + видеокарты и добавьте 30% — это ваша минимальная мощность БП.</div></div>
-<div class="term" data-cat="Питание" data-txt="модульность возможность отключать неиспользуемые кабели бп. полностью модульный — все кабели снимаются, частично — часть проводов несъёмная. новичку удобнее полностью модульный блок: меньше лишних проводов в корпусе. питание"><h3>Модульность</h3><p>Возможность отключать неиспользуемые кабели БП. Полностью модульный — все кабели снимаются, частично — часть проводов несъёмная.</p><div class="tip"><b>Совет:</b> Новичку удобнее полностью модульный блок: меньше лишних проводов в корпусе.</div></div>
-<div class="term" data-cat="Охлаждение" data-txt="кулер (радиатор) башня из рёбер с вентилятором, которая прижимается к процессору и отводит тепло. главное — размер: высокие кулеры могут не влезть в корпус. перед покупкой сверьте высоту кулера с максимальной высотой кулера, указанной в характеристиках корпуса. охлаждение"><h3>Кулер (радиатор)</h3><p>Башня из рёбер с вентилятором, которая прижимается к процессору и отводит тепло. Главное — размер: высокие кулеры могут не влезть в корпус.</p><div class="tip"><b>Совет:</b> Перед покупкой сверьте высоту кулера с максимальной высотой кулера, указанной в характеристиках корпуса.</div></div>
-<div class="term" data-cat="Охлаждение" data-txt="сжо жидкостное охлаждение: помпа на процессоре и радиатор с вентиляторами. размер радиатора пишут как 120, 240 или 360 мм — по числу вентиляторов. 240 мм хватает большинству процессоров, 360 мм — для топовых. проверьте, есть ли в корпусе место под радиатор. охлаждение"><h3>СЖО</h3><p>Жидкостное охлаждение: помпа на процессоре и радиатор с вентиляторами. Размер радиатора пишут как 120, 240 или 360 мм — по числу вентиляторов.</p><div class="tip"><b>Совет:</b> 240 мм хватает большинству процессоров, 360 мм — для топовых. Проверьте, есть ли в корпусе место под радиатор.</div></div>
-<div class="term" data-cat="Охлаждение" data-txt="pwm способ управления оборотами вентилятора по 4-контактному разъёму: скорость сама подстраивается под температуру. берите вентиляторы с pwm: тихие в простое и усердные под нагрузкой. охлаждение"><h3>PWM</h3><p>Способ управления оборотами вентилятора по 4-контактному разъёму: скорость сама подстраивается под температуру.</p><div class="tip"><b>Совет:</b> Берите вентиляторы с PWM: тихие в простое и усердные под нагрузкой.</div></div>
-<div class="term" data-cat="Охлаждение" data-txt="тепловые трубки медные стержни внутри кулера: забирают тепло от основания и отдают его рёбрам радиатора. больше трубок — обычно лучше охлаждение, но решает всё качество прижима и вентилятор. охлаждение"><h3>Тепловые трубки</h3><p>Медные стержни внутри кулера: забирают тепло от основания и отдают его рёбрам радиатора.</p><div class="tip"><b>Совет:</b> Больше трубок — обычно лучше охлаждение, но решает всё качество прижима и вентилятор.</div></div>
-<div class="term" data-cat="Накопители" data-txt="ssd твердотельный накопитель на чипах памяти: в разы быстрее старого hdd, без движущихся частей. для системы и игр берите только ssd. hdd оставьте на хранение больших файлов. накопители"><h3>SSD</h3><p>Твердотельный накопитель на чипах памяти: в разы быстрее старого HDD, без движущихся частей.</p><div class="tip"><b>Совет:</b> Для системы и игр берите только SSD. HDD оставьте на хранение больших файлов.</div></div>
-<div class="term" data-cat="Накопители" data-txt="hdd диск на магнитных пластинах: дёшево за большой объём, но медленно и с шумом. хороший вариант как «второй диск» для архива. под windows и игры — только ssd. накопители"><h3>HDD</h3><p>Диск на магнитных пластинах: дёшево за большой объём, но медленно и с шумом.</p><div class="tip"><b>Совет:</b> Хороший вариант как «второй диск» для архива. Под Windows и игры — только SSD.</div></div>
-<div class="term" data-cat="Накопители" data-txt="nvme самый быстрый вид ssd: работает напрямую через шину pcie, скорость в разы выше sata. любой современный nvme раскроет систему с головой; гнаться за топовыми скоростями ради игр смысла нет. накопители"><h3>NVMe</h3><p>Самый быстрый вид SSD: работает напрямую через шину PCIe, скорость в разы выше SATA.</p><div class="tip"><b>Совет:</b> Любой современный NVMe раскроет систему с головой; гнаться за топовыми скоростями ради игр смысла нет.</div></div>
-<div class="term" data-cat="Накопители" data-txt="m.2 формат «плашки», в которую делаются современные ssd. вставляется в слот m.2 на материнской плате. m.2 бывают sata и nvme — перед покупкой убедитесь, что берёте nvme, если хотите скорости. накопители"><h3>M.2</h3><p>Формат «плашки», в которую делаются современные SSD. Вставляется в слот M.2 на материнской плате.</p><div class="tip"><b>Совет:</b> M.2 бывают SATA и NVMe — перед покупкой убедитесь, что берёте NVMe, если хотите скорости.</div></div>
-<div class="term" data-cat="Накопители" data-txt="sata старый интерфейс для ssd и жёстких дисков: ограничен примерно 550 мб/с. годится для недорогих ssd и hdd. для системного диска лучше nvme. накопители"><h3>SATA</h3><p>Старый интерфейс для SSD и жёстких дисков: ограничен примерно 550 МБ/с.</p><div class="tip"><b>Совет:</b> Годится для недорогих SSD и HDD. Для системного диска лучше NVMe.</div></div>
-<div class="term" data-cat="Корпус_и_сборка" data-txt="продуваемость как воздух ходит через корпус: сетчатый фронт и пара вентиляторов дают температурам запас, «глухой» корпус — перегрев. базовая схема: 2–3 вентилятора спереди на вдув, 1 сзади на выдув. этого хватает большинству сборок. корпус и сборка"><h3>Продуваемость</h3><p>Как воздух ходит через корпус: сетчатый фронт и пара вентиляторов дают температурам запас, «глухой» корпус — перегрев.</p><div class="tip"><b>Совет:</b> Базовая схема: 2–3 вентилятора спереди на вдув, 1 сзади на выдув. Этого хватает большинству сборок.</div></div>
-<div class="term" data-cat="Корпус_и_сборка" data-txt="бутылочное горлышко ситуация, когда одна деталь сдерживает другую: например, слабый процессор не успевает за мощной видеокартой. баланс важнее топовых деталей по отдельности: хороший средний процессор + хорошая средняя видеокарта дадут больше fps, чем перекос. корпус и сборка"><h3>Бутылочное горлышко</h3><p>Ситуация, когда одна деталь сдерживает другую: например, слабый процессор не успевает за мощной видеокартой.</p><div class="tip"><b>Совет:</b> Баланс важнее топовых деталей по отдельности: хороший средний процессор + хорошая средняя видеокарта дадут больше FPS, чем перекос.</div></div>
-<div class="term" data-cat="Корпус_и_сборка" data-txt="pcie шина, по которой видеокарта и быстрые ssd общаются с материнской платой. версии 3.0, 4.0 и 5.0 отличаются скоростью. совместимость «снизу вверх» есть у всех плат: старая карта в новой плате заработает. главное — слот pcie x16. корпус и сборка"><h3>PCIe</h3><p>Шина, по которой видеокарта и быстрые SSD общаются с материнской платой. Версии 3.0, 4.0 и 5.0 отличаются скоростью.</p><div class="tip"><b>Совет:</b> Совместимость «снизу вверх» есть у всех плат: старая карта в новой плате заработает. Главное — слот PCIe x16.</div></div><div class="term" data-cat="Питание" data-txt="atx 3.0 / 3.1 поколение стандарта блоков питания: главная разница с прежним atx — штатная поддержка видеокарт с разъёмом 12v-2x6 и пиковых нагрузок. блок atx 3.x спокойно держит кратковременные скачки потребления видеокарты, из-за которых старый блок может выключиться. для новой сборки с мощной картой смотрите на atx 3.0 или 3.1 — это про запас по пикам, а не про лишние ватты. питание"><h3>ATX 3.0 / 3.1</h3><p>Поколение стандарта блоков питания: главная разница с прежним ATX — штатная поддержка видеокарт с разъёмом 12V-2x6 и пиковых нагрузок. Блок ATX 3.x спокойно держит кратковременные скачки потребления видеокарты, из-за которых старый блок может выключиться.</p><div class="tip"><b>Совет:</b> Для новой сборки с мощной картой смотрите на ATX 3.0 или 3.1 — это про запас по пикам, а не про лишние ватты.</div></div>
-<div class="term" data-cat="Питание" data-txt="12vhpwr (12v-2x6) разъём питания видеокарты, до 600 вт одним кабелем. встречается на старших картах nvidia и в блоках atx 3.0/3.1. внешне похож на 8-pin, но другой: вставлять 8-pin в 12vhpwr нельзя. если карта идёт с переходником на 12vhpwr, проверьте, что блок поддерживает atx 3.0/3.1 — иначе пики нагрузки будут проблемой. питание"><h3>12VHPWR (12V-2x6)</h3><p>Разъём питания видеокарты, до 600 Вт одним кабелем. Встречается на старших картах NVIDIA и в блоках ATX 3.0/3.1. Внешне похож на 8-pin, но другой: вставлять 8-pin в 12VHPWR нельзя.</p><div class="tip"><b>Совет:</b> Если карта идёт с переходником на 12VHPWR, проверьте, что блок поддерживает ATX 3.0/3.1 — иначе пики нагрузки будут проблемой.</div></div>
-<div class="term" data-cat="Питание" data-txt="кпд (эффективность) доля электроэнергии, которую блок питания превращает в работу, а не в тепло. чем выше кпд, тем меньше греется блок и тем меньше платите за лишнее тепло. не гонитесь за самым высоким сертификатом: для большинства сборок хватает gold — дальше плата растёт быстрее, чем экономия. питание"><h3>КПД (эффективность)</h3><p>Доля электроэнергии, которую блок питания превращает в работу, а не в тепло. Чем выше КПД, тем меньше греется блок и тем меньше платите за лишнее тепло.</p><div class="tip"><b>Совет:</b> Не гонитесь за самым высоким сертификатом: для большинства сборок хватает Gold — дальше плата растёт быстрее, чем экономия.</div></div>
-<div class="term" data-cat="Питание" data-txt="линия 12 в главный канал блока питания, от которого питаются процессор и видеокарта. у современных блоков почти вся мощность отдана именно сюда. при выборе бп смотрите на мощность по линии 12 в, а не только на общую цифру в названии. питание"><h3>Линия 12 В</h3><p>Главный канал блока питания, от которого питаются процессор и видеокарта. У современных блоков почти вся мощность отдана именно сюда.</p><div class="tip"><b>Совет:</b> При выборе БП смотрите на мощность по линии 12 В, а не только на общую цифру в названии.</div></div>
-<div class="term" data-cat="Питание" data-txt="пиковые нагрузки (transient spikes) кратковременные скачки потребления видеокарты на доли секунды. обычный блок может принять их за перегрузку и выключить пк. если карта «выключает» пк в играх при формально достаточном блоке — смотрите в сторону atx 3.x, а не только в сторону большей мощности. питание"><h3>Пиковые нагрузки (transient spikes)</h3><p>Кратковременные скачки потребления видеокарты на доли секунды. Обычный блок может принять их за перегрузку и выключить ПК.</p><div class="tip"><b>Совет:</b> Если карта «выключает» ПК в играх при формально достаточном блоке — смотрите в сторону ATX 3.x, а не только в сторону большей мощности.</div></div>
-<div class="term" data-cat="Процессор" data-txt="разгон (оверклокинг) работа процессора или памяти на частоте выше паспортной. даёт несколько процентов производительности ценой тепла и шума. для новичка почти всегда лучше оставить авторазгон (pbo / turbo) и не трогать вручную — выигрыш маленький, риск больше. процессор"><h3>Разгон (оверклокинг)</h3><p>Работа процессора или памяти на частоте выше паспортной. Даёт несколько процентов производительности ценой тепла и шума.</p><div class="tip"><b>Совет:</b> Для новичка почти всегда лучше оставить авторазгон (PBO / Turbo) и не трогать вручную — выигрыш маленький, риск больше.</div></div>
-<div class="term" data-cat="Память" data-txt="двухканальный режим работа двух планок памяти как одной пары: контроллер памяти видит вдвое больше каналов. на практике это несколько процентов fps против одной планки того же объёма. ставьте две планки в слоты одного цвета (обычно 2 и 4) — так двухканал включится сам, без настроек. память"><h3>Двухканальный режим</h3><p>Работа двух планок памяти как одной пары: контроллер памяти видит вдвое больше каналов. На практике это несколько процентов FPS против одной планки того же объёма.</p><div class="tip"><b>Совет:</b> Ставьте две планки в слоты одного цвета (обычно 2 и 4) — так двухканал включится сам, без настроек.</div></div>
-<div class="term" data-cat="Память" data-txt="частота памяти (мгц) скорость, с которой память передаёт данные. выше — быстрее, но после 6000 мгц на ddr5 прирост в играх почти не виден. смотрите на связку «частота + тайминги», а не на одно число: 6000 cl30 лучше, чем 6400 cl40. память"><h3>Частота памяти (МГц)</h3><p>Скорость, с которой память передаёт данные. Выше — быстрее, но после 6000 МГц на DDR5 прирост в играх почти не виден.</p><div class="tip"><b>Совет:</b> Смотрите на связку «частота + тайминги», а не на одно число: 6000 CL30 лучше, чем 6400 CL40.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="tbp (total board power) энергопотребление всей видеокарты в ваттах — то же, что tgp у многих производителей. по tbp считают, какой блок питания нужен и сколько кабелей тянуть. если в обзоре написано tbp, а в характеристиках tgp — это одно и то же число, не складывайте их. видеокарта"><h3>TBP (Total Board Power)</h3><p>Энергопотребление всей видеокарты в ваттах — то же, что TGP у многих производителей. По TBP считают, какой блок питания нужен и сколько кабелей тянуть.</p><div class="tip"><b>Совет:</b> Если в обзоре написано TBP, а в характеристиках TGP — это одно и то же число, не складывайте их.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="предел мощности (power limit) верхняя граница, которую видеокарта не переходит в обычной работе. поднять предел можно в драйвере, но вместе с ним растут тепло и шум. для новичка предел лучше не трогать — несколько процентов fps не стоят шума и температуры. видеокарта"><h3>Предел мощности (power limit)</h3><p>Верхняя граница, которую видеокарта не переходит в обычной работе. Поднять предел можно в драйвере, но вместе с ним растут тепло и шум.</p><div class="tip"><b>Совет:</b> Для новичка предел лучше не трогать — несколько процентов FPS не стоят шума и температуры.</div></div>
-<div class="term" data-cat="Видеокарта" data-txt="шина памяти (bit) ширина канала между чипом и памятью видеокарты: 128, 192, 256 бит и так далее. шире — больше данных за такт, но решает связка «ширина × частота». по одной цифре шину не выбирают — сравнивайте связку «шина × частота», а не биты отдельно. видеокарта"><h3>Шина памяти (bit)</h3><p>Ширина канала между чипом и памятью видеокарты: 128, 192, 256 бит и так далее. Шире — больше данных за такт, но решает связка «ширина × частота».</p><div class="tip"><b>Совет:</b> По одной цифре шину не выбирают — сравнивайте связку «шина × частота», а не биты отдельно.</div></div>
-<div class="term" data-cat="Накопители" data-txt="pcie 4.0 / 5.0 поколения шины pcie: каждое удваивает пропускную способность. для видеокарт разница между 4.0 и 5.0 в играх почти не видна; для ssd — это про скорость чтения. не переплачивайте за pcie 5.0 под видеокарту — в играх разницы нет, а вот под быстрый nvme он пригодится позже. накопители"><h3>PCIe 4.0 / 5.0</h3><p>Поколения шины PCIe: каждое удваивает пропускную способность. Для видеокарт разница между 4.0 и 5.0 в играх почти не видна; для SSD — это про скорость чтения.</p><div class="tip"><b>Совет:</b> Не переплачивайте за PCIe 5.0 под видеокарту — в играх разницы нет, а вот под быстрый NVMe он пригодится позже.</div></div>
-<div class="term" data-cat="Накопители" data-txt="tlc / qlc типы ячеек памяти в ssd. tlc — быстрее и живёт дольше, qlc — дешевле за гигабайт, но медленнее при долгой записи. для системного диска и игр берите tlc; qlc оставьте под архив, где скорость не важна. накопители"><h3>TLC / QLC</h3><p>Типы ячеек памяти в SSD. TLC — быстрее и живёт дольше, QLC — дешевле за гигабайт, но медленнее при долгой записи.</p><div class="tip"><b>Совет:</b> Для системного диска и игр берите TLC; QLC оставьте под архив, где скорость не важна.</div></div>
-<div class="term" data-cat="Накопители" data-txt="tbw (ресурс записи) сколько терабайт можно записать на ssd до того, как он начнёт изнашиваться. у бытовых моделей это сотни терабайт — на годы обычного использования. tbw смотрите только при выборе диска под торренты или базу данных; для игр и системы он не ограничивает. накопители"><h3>TBW (ресурс записи)</h3><p>Сколько терабайт можно записать на SSD до того, как он начнёт изнашиваться. У бытовых моделей это сотни терабайт — на годы обычного использования.</p><div class="tip"><b>Совет:</b> TBW смотрите только при выборе диска под торренты или базу данных; для игр и системы он не ограничивает.</div></div>
-
-  </div>
-
-  <div class="empty" id="empty">Ничего не нашлось. Попробуйте другое слово — например, «кулер» или «БП».</div>
-
-  <p class="note">Не нашли термин? Начните с основ сборки в <a href="guides.html#build-guide">пошаговом гайде</a> или откройте <a href="checklist.html">чек-лист сборки</a>.</p>
 </main>
-
-<footer><div class="wrap">ПК-Инструменты · каталог компонентов, конфигуратор и калькулятор БП</div></footer>
-
+<footer class="site">
+  <div class="wrap">ПК-Инструменты · каталог компонентов, конфигуратор и калькулятор БП</div>
+</footer>
 <script>
-(function(){
-  var q=document.getElementById('q'),chips=document.getElementById('chips'),
-      cards=document.querySelectorAll('.term'),cnt=document.getElementById('cnt'),
-      empty=document.getElementById('empty'),cat='all';
-  function upd(){
-    var s=q.value.trim().toLowerCase(),n=0;
-    for(var i=0;i<cards.length;i++){
-      var el=cards[i],ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!s||el.getAttribute('data-txt').indexOf(s)!==-1);
-      el.classList.toggle('hide',!ok); if(ok)n++;
-    }
-    cnt.textContent='Показано '+n+' из '+cards.length;
-    empty.style.display=n?'none':'block';
+(function () {
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var terms = Array.prototype.slice.call(document.querySelectorAll('.term'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var filter = 'all', query = '';
+  function upd() {
+    var shown = 0;
+    terms.forEach(function (t) {
+      var okF = filter === 'all' || (' ' + t.dataset.cat + ' ').indexOf(' ' + filter + ' ') !== -1;
+      var okQ = !query || (t.textContent.toLowerCase().indexOf(query) !== -1);
+      var show = okF && okQ;
+      t.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    count.textContent = 'Показано ' + shown + ' из ' + terms.length + ' терминов';
+    empty.style.display = shown ? 'none' : '';
   }
-  q.addEventListener('input',upd);
-  chips.addEventListener('click',function(e){
-    var b=e.target.closest('.chip'); if(!b)return;
-    for(var i=0;i<chips.children.length;i++)chips.children[i].classList.remove('on');
-    b.classList.add('on'); cat=b.getAttribute('data-cat'); upd();
+  q.addEventListener('input', function () { query = this.value.trim().toLowerCase(); upd(); });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('active'); });
+      c.classList.add('active');
+      filter = c.dataset.f;
+      upd();
+    });
   });
   upd();
 })();
