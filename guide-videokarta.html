@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как выбрать видеокарту — ПК-Инструменты</title>
+<meta name="description" content="Простой гайд: как выбрать видеокарту под своё разрешение, посчитать блок питания и не ошибиться с совместимостью. Для тех, кто собирает ПК впервые.">
+<style>
+:root{
+  --bg:#0f1116; --bg2:#161a22; --card:#1b2029; --line:#2a3040;
+  --text:#e8eaf0; --muted:#9aa3b2; --accent:#4da3ff; --accent2:#37c58f;
+  --warn:#f0b429; --danger:#e5734f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.65 "PT Sans",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* шапка */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px}
+.topbar .brand{font-weight:700;letter-spacing:.4px;color:var(--text);margin-right:12px}
+.topbar nav a{color:var(--muted);padding:4px 8px;border-radius:6px}
+.topbar nav a:hover{color:var(--text);background:var(--card);text-decoration:none}
+.topbar nav a[aria-current]{color:var(--accent)}
+/* хлебные крошки */
+.crumbs{color:var(--muted);font-size:14px;margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+.crumbs span{color:var(--muted)}
+/* статья */
+main.wrap{padding-top:8px;padding-bottom:40px}
+.kicker{color:var(--accent2);font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+h2{font-size:22px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin-bottom:6px}
+.lead{font-size:17.5px;color:var(--text)}
+/* карточки-блоки */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;margin:18px 0}
+.card h2{margin-top:4px;font-size:20px}
+.card.tldr{border-left:3px solid var(--accent2)}
+.card.warnc{border-left:3px solid var(--warn)}
+.card.goodc{border-left:3px solid var(--accent2)}
+.card.badc{border-left:3px solid var(--danger)}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);
+  color:var(--muted);border-radius:20px;padding:2px 10px;font-size:13px;margin:0 6px 6px 0}
+/* таблица */
+.tscroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--muted);font-weight:700}
+/* оглавление */
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:22px}
+/* чек-лист */
+.check{list-style:none;padding-left:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;
+  border-radius:2px;border:2px solid var(--accent2)}
+/* CTA */
+.cta{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+  border-radius:12px;padding:18px;margin:26px 0}
+.cta .btn{display:inline-block;background:var(--accent);color:#0b1220;font-weight:700;
+  padding:10px 18px;border-radius:8px;margin:4px 8px 4px 0}
+.cta .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta .btn:hover{text-decoration:none;filter:brightness(1.1)}
+/* фокус клавиатуры */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* подвал */
+footer{background:var(--bg2);border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{padding:16px 20px;color:var(--muted);font-size:14px;display:flex;gap:6px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+@media (max-width:600px){h1{font-size:24px}h2{font-size:19px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">ПК-Инструменты</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="build.html">Конфигуратор</a>
+      <a aria-current="page">Гайды</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumbs"><a href="index.html">Главная</a> › <span>Как выбрать видеокарту</span></p>
+
+  <span class="kicker">Гайды</span>
+  <h1>Как выбрать видеокарту</h1>
+  <p class="meta">Обновлено: 31.12.2026 · 8–10 минут чтения</p>
+
+  <p class="lead">Видеокарта — самая дорогая деталь типовой игровой сборки, и
+  именно она чаще всего определяет, что вы вообще сможете купить: под мощную
+  карту нужно и питание, и просторный корпус, и процессор, который её не
+  задушит. В этом гайде — короткий путь от «что мне вообще надо» до готовой
+  позиции в каталоге.</p>
+
+  <div class="toc">
+    <b>Содержание</b>
+    <ol>
+      <li><a href="#tldr">Коротко: главное</a></li>
+      <li><a href="#purpose">Шаг 1. Для чего карта и какое у вас разрешение</a></li>
+      <li><a href="#vram">Шаг 2. Сколько нужно видеопамяти</a></li>
+      <li><a href="#power">Шаг 3. Питание: карта тянет за собой блок питания</a></li>
+      <li><a href="#compat">Шаг 4. Совместимость: корпус, плата, процессор</a></li>
+      <li><a href="#mistakes">Частые ошибки</a></li>
+      <li><a href="#who">Кому что подойдёт</a></li>
+      <li><a href="#next">Что дальше</a></li>
+    </ol>
+  </div>
+
+  <div class="card tldr">
+    <h2 id="tldr">Коротко: главное</h2>
+    <ul class="check">
+      <li>Сначала решите, в каком разрешении играете (или планируете):
+        от этого зависит класс карты, а не наоборот.</li>
+      <li>Проверьте, что ваш блок питания справится: у каждой видеокарты в
+        каталоге указан рекомендуемый БП, а точную мощность можно посчитать
+        в калькуляторе.</li>
+      <li>Для карт верхнего сегмента важен разъём 12V-2x6 на блоке питания
+        — родной кабель надёжнее переходника.</li>
+      <li>Актуальные цены и наличие смотрите в
+        <a href="catalog.html">каталоге</a> — там же дата последнего
+        обновления цен по каждой позиции.</li>
+    </ul>
+  </div>
+
+  <h2 id="purpose">Шаг 1. Для чего карта и какое у вас разрешение</h2>
+  <p>Начинать надо не с «какая карта лучше», а с простой задачи: где карта
+  будет работать. От разрешения монитора зависит, какой класс карты вам
+  реально нужен, и переплата за класс выше — самая частая пустая трата.</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>Сценарий</th><th>Класс карты</th><th>На что смотреть</th></tr>
+    <tr><td>Игры в 1080p, офис и учёба</td>
+        <td>Бюджетные и средние карты</td>
+        <td>Цена, тихая работа, потребление</td></tr>
+    <tr><td>Игры в 1440p</td>
+        <td>Средний и верхний средний класс</td>
+        <td>Память (10 ГБ и больше), охлаждение</td></tr>
+    <tr><td>Игры в 4K, тяжёлые сцены</td>
+        <td>Топ-сегмент, например RTX 4090</td>
+        <td>Мощность БП, разъём 12V-2x6, корпус</td></tr>
+    <tr><td>Рендер, монтаж, 3D</td>
+        <td>Зависит от программы</td>
+        <td>Объём видеопамяти, поддержка нужного софта</td></tr>
+  </table>
+  </div>
+  <p>Если сомневаетесь между двумя классами, берите ниже: выигрыш в
+  разрешении легко уходит в шум и цену блока питания. Точные модели и цены
+  по каждому классу — в <a href="catalog.html">каталоге видеокарт</a>.</p>
+
+  <h2 id="vram">Шаг 2. Сколько нужно видеопамяти</h2>
+  <p>Видеопамять (VRAM) — это память, куда карта складывает текстуры и
+  кадры. Когда её не хватает, игра резко теряет скорость, и никакие
+  маркетинговые цифры этого не компенсируют.</p>
+  <ul>
+    <li><b>8 ГБ</b> — нижняя разумная планка для игр в 1080p на сегодня;
+      чем новее игра, тем она требовательнее.</li>
+    <li><b>10–12 ГБ</b> — комфортно для 1440p с запасом на пару лет.</li>
+    <li><b>16 ГБ и больше</b> — топ-игры в высоком разрешении, работа с
+      3D и нейросетями.</li>
+  </ul>
+  <p>Обратите внимание: в каталоге объём памяти указан для каждой карты, и
+  его удобно сравнивать прямо в таблице — без переходов по сайтам.</p>
+
+  <div class="card warnc">
+    <p><b>Важно:</b> не покупайте карту под блок питания, которого у вас нет
+    и который вы не планируете менять. Сначала посчитайте потребление всей
+    сборки в калькуляторе мощности, потом выбирайте карту и БП в паре.</p>
+  </div>
+
+  <h2 id="power">Шаг 3. Питание: карта тянет за собой блок питания</h2>
+  <p>Каждая карта потребляет мощность и требует свои разъёмы. У карт
+  верхнего сегмента (например, RTX 4090) используется новый разъём
+  12V-2x6: для них идеален блок питания с родным таким кабелем, например
+  DeepCool PN850M из каталога — он сертифицирован под ATX 3.1 и отдаёт
+  питание карте без переходников.</p>
+  <ul>
+    <li>В каталоге у каждой видеокарты уже указан <b>рекомендуемый блок
+      питания</b> — ориентируйтесь на эту цифру в первую очередь.</li>
+    <li>Блок лучше брать с запасом примерно 20–30% от потребления сборки:
+      с запасом он тише, холоднее и прослужит дольше.</li>
+    <li>Подробный разбор мощности, разъёмов и стандартов — в гайде
+      «Как выбрать блок питания» (готовится).</li>
+  </ul>
+  <!-- ПОДСКАЗКА: когда файл калькулятора встанет на сайт, добавьте сюда
+  кнопку: <a class="btn" href="ИМЯ_ФАЙЛА.html">Посчитать мощность БП</a> -->
+
+  <h2 id="compat">Шаг 4. Совместимость: корпус, плата, процессор</h2>
+  <p>Три вещи, которые проверяют редко и зря:</p>
+  <ul>
+    <li><b>Длина карты и корпус.</b> Большие карты не влезают в компактные
+      корпуса — смотрите габариты до покупки.</li>
+    <li><b>Процессор.</b> Слишком слабый процессор ограничит даже топовую
+      карту: деньги за производительность потратятся зря. Баланс сборки
+      помогает проверить конфигуратор.</li>
+    <li><b>Слот и вентиляция.</b> Тяжёлой карте нужен нормальный поток
+      воздуха; в узком корпусе она будет греться и шуметь.</li>
+  </ul>
+
+  <h2 id="mistakes">Частые ошибки</h2>
+  <div class="card badc">
+    <ul>
+      <li><b>Покупка «на будущее» без плана.</b> Переплата за класс выше
+        своего разрешения почти всегда не отыгрывается.</li>
+      <li><b>Гонка за объёмом памяти.</b> 8 ГБ у быстрой карты лучше,
+        чем 12 ГБ у медленной: сначала производительность, потом объём.</li>
+      <li><b>Карта без БП.</b> Мощный блок — не опция, а часть покупки;
+        смотрите шаг 3.</li>
+      <li><b>Игнор бренда-производителя карты.</b> Одна и та же модель у
+        разных производителей отличается охлаждением и шумом — читайте
+        описание в карточке.</li>
+    </ul>
+  </div>
+
+  <h2 id="who">Кому что подойдёт</h2>
+
+  <div class="card goodc">
+    <h3>Первый ПК или играете в 1080p</h3>
+    <p>Бюджетная или средняя карта с 8 ГБ памяти, спокойный блок питания
+    без излишеств. Не переплачивайте за топ — этот бюджет лучше вложить в
+    память и накопитель, разница в ощущениях от сборки будет больше.</p>
+  </div>
+
+  <div class="card goodc">
+    <h3>Играете в 1440p</h3>
+    <p>Средний и верхний средний класс с памятью от 10 ГБ. Проверьте,
+    что корпус продувается и БП имеет запас. Самый сбалансированный
+    сценарий по цене и сроку жизни сборки.</p>
+  </div>
+
+  <div class="card goodc">
+    <h3>4K и тяжёлые игры</h3>
+    <p>Топ-сегмент (в каталоге есть, например, ASUS TUF RTX 4090).
+    Обязательны: мощный БП, в идеале с родным разъёмом 12V-2x6, просторный
+    корпус и процессор, который не станет узким местом.</p>
+  </div>
+
+  <div class="card goodc">
+    <h3>Монтаж, рендер, 3D</h3>
+    <p>Смотрите не на игровые метрики, а на объём памяти и поддержку
+    вашего софта. Для 3D и нейросетей память решает больше, чем скорость
+    в играх.</p>
+  </div>
+
+  <h2 id="next">Что дальше</h2>
+  <p>Выбрали класс — переходите в <a href="catalog.html">каталог</a> и
+  отберите 2–3 карты по памяти и цене, а затем соберите их вместе с
+  процессором и блоком питания в <a href="build.html">конфигураторе</a>:
+  он проверит совместимость и посчитает итоговую мощность.</p>
+  <p>Следующий гайд серии — «Как выбрать блок питания»: разберём мощность,
+  разъёмы и стандарт ATX 3.1 простым языком. Он выйдет в этом же разделе.</p>
+
+  <div class="cta">
+    <p><b>Готовы выбрать карту?</b></p>
+    <a class="btn" href="catalog.html">Открыть каталог видеокарт</a>
+    <a class="btn ghost" href="build.html">Собрать ПК в конфигураторе</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Главная</a><span>·</span>
+    <a href="catalog.html">Каталог</a><span>·</span>
+    <a href="build.html">Конфигуратор</a><span>·</span>
+    <span>Гайды</span>
+  </div>
+</footer>
+
+</body>
+</html>

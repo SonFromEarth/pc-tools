@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ЗАГОЛОВОК ГАЙДА] — ПК-Инструменты</title>
+<meta name="description" content="[ОДНО ПРЕДЛОЖЕНИЕ: о чём гайд и кому он полезен]">
+<!-- ============================================================
+  ШАБЛОН СТАТЬИ ДЛЯ РАЗДЕЛА «ГАЙДЫ» — ПК-Инструменты
+  Как пользоваться (кратко):
+  1) Скопируйте этот файл, назовите по теме, например guide-bp.html.
+  2) Замените места вида [ ... ] на свой текст.
+  3) Блоки .card — это цветные вставки: tldr (коротко), warnc
+     (важно/осторожно), goodc (совет), badc (частая ошибка).
+  4) В «Что дальше» ставьте ссылки на другие гайды и на каталог.
+  5) Дату «Обновлено» меняйте при каждой правке статьи.
+  6) Цены в статьях не фиксируйте: пишите «актуальная цена —
+     в каталоге», чтобы цены на сайте и в гайдах не разъезжались.
+  ============================================================ -->
+<style>
+:root{
+  --bg:#0f1116; --bg2:#161a22; --card:#1b2029; --line:#2a3040;
+  --text:#e8eaf0; --muted:#9aa3b2; --accent:#4da3ff; --accent2:#37c58f;
+  --warn:#f0b429; --danger:#e5734f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.65 "PT Sans",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* шапка */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px}
+.topbar .brand{font-weight:700;letter-spacing:.4px;color:var(--text);margin-right:12px}
+.topbar nav a{color:var(--muted);padding:4px 8px;border-radius:6px}
+.topbar nav a:hover{color:var(--text);background:var(--card);text-decoration:none}
+.topbar nav a[aria-current]{color:var(--accent)}
+/* хлебные крошки */
+.crumbs{color:var(--muted);font-size:14px;margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+.crumbs span{color:var(--muted)}
+/* статья */
+main.wrap{padding-top:8px;padding-bottom:40px}
+.kicker{color:var(--accent2);font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+h2{font-size:22px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin-bottom:6px}
+.lead{font-size:17.5px;color:var(--text)}
+/* карточки-блоки */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;margin:18px 0}
+.card h2{margin-top:4px;font-size:20px}
+.card.tldr{border-left:3px solid var(--accent2)}
+.card.warnc{border-left:3px solid var(--warn)}
+.card.goodc{border-left:3px solid var(--accent2)}
+.card.badc{border-left:3px solid var(--danger)}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);
+  color:var(--muted);border-radius:20px;padding:2px 10px;font-size:13px;margin:0 6px 6px 0}
+/* таблица */
+.tscroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--muted);font-weight:700}
+/* оглавление */
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:22px}
+/* чек-лист */
+.check{list-style:none;padding-left:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;
+  border-radius:2px;border:2px solid var(--accent2)}
+/* CTA */
+.cta{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+  border-radius:12px;padding:18px;margin:26px 0}
+.cta .btn{display:inline-block;background:var(--accent);color:#0b1220;font-weight:700;
+  padding:10px 18px;border-radius:8px;margin:4px 8px 4px 0}
+.cta .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta .btn:hover{text-decoration:none;filter:brightness(1.1)}
+/* фокус клавиатуры */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* подвал */
+footer{background:var(--bg2);border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{padding:16px 20px;color:var(--muted);font-size:14px;display:flex;gap:6px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+@media (max-width:600px){h1{font-size:24px}h2{font-size:19px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">ПК-Инструменты</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="build.html">Конфигуратор</a>
+      <a aria-current="page">Гайды</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumbs"><a href="index.html">Главная</a> › <span>[Название гайда]</span></p>
+
+  <span class="kicker">Гайды</span>
+  <h1>[ЗАГОЛОВОК ГАЙДА]</h1>
+  <p class="meta">Обновлено: [ДД.ММ.ГГГГ] · 8–10 минут чтения</p>
+
+  <p class="lead">[Первый абзац: 2–3 предложения о том, кому статья и что
+  она даёт. Без обещаний и рекламы — по делу.]</p>
+
+  <div class="toc">
+    <b>Содержание</b>
+    <ol>
+      <li><a href="#tldr">Коротко: главное</a></li>
+      <li><a href="#s1">[Раздел 1]</a></li>
+      <li><a href="#s2">[Раздел 2]</a></li>
+      <li><a href="#mistakes">Частые ошибки</a></li>
+      <li><a href="#next">Что дальше</a></li>
+    </ol>
+  </div>
+
+  <div class="card tldr">
+    <h2 id="tldr">Коротко: главное</h2>
+    <ul class="check">
+      <li>[Вывод 1 — самое важное решение из статьи.]</li>
+      <li>[Вывод 2.]</li>
+      <li>[Вывод 3 — ссылка: смотрите актуальные цены в
+        <a href="catalog.html">каталоге</a>.]</li>
+    </ul>
+  </div>
+
+  <h2 id="s1">[Раздел 1]</h2>
+  <p>[Текст раздела: 2–4 абзаца или список.]</p>
+
+  <div class="card warnc">
+    <p><b>Важно:</b> [предостережение по теме раздела.]</p>
+  </div>
+
+  <h2 id="s2">[Раздел 2]</h2>
+  <p>[Текст. Если уместна таблица — оберните её в &lt;div class="tscroll"&gt;,
+  чтобы на телефоне она прокручивалась, а не ломала вёрстку.]</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th>[Параметр]</th><th>[Вариант A]</th><th>[Вариант B]</th></tr>
+    <tr><td>[Строка]</td><td>[Значение]</td><td>[Значение]</td></tr>
+  </table>
+  </div>
+
+  <h2 id="mistakes">Частые ошибки</h2>
+  <div class="card badc">
+    <ul>
+      <li><b>[Ошибка]:</b> [почему это ошибка и как правильно.]</li>
+      <li><b>[Ошибка]:</b> [пояснение.]</li>
+    </ul>
+  </div>
+
+  <h2 id="next">Что дальше</h2>
+  <p>[Связка с другими материалами сайта: 1–2 предложения.]</p>
+
+  <div class="cta">
+    <p><b>[Призыв к действию]</b></p>
+    <a class="btn" href="catalog.html">Открыть каталог</a>
+    <a class="btn ghost" href="build.html">Собрать ПК в конфигураторе</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Главная</a><span>·</span>
+    <a href="catalog.html">Каталог</a><span>·</span>
+    <a href="build.html">Конфигуратор</a><span>·</span>
+    <span>Гайды</span>
+  </div>
+</footer>
+
+</body>
+</html>
