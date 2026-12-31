@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первое включение ПК: BIOS без страха — ПК-Инструменты</title>
+<meta name="description" content="Первый запуск собранного ПК: как зайти в BIOS, три обязательные проверки, профиль памяти XMP и EXPO и что новичку в BIOS не трогать.">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#11141b;--bg2:#171b24;--card:#1e2432;--card2:#242b3c;--line:#2d3548;--text:#e8ecf4;--muted:#9aa6bc;--accent:#4f9dff;--accent2:#35d668;--warn:#ff8b4f;--radius:14px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(17,20,27,.94);border-bottom:1px solid var(--line);z-index:10}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:var(--text)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--text);background:var(--card)}
+nav a.on{color:var(--text);background:var(--card2)}
+main{padding:32px 0 48px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin-bottom:10px}
+h2{font-size:clamp(20px,3vw,26px);margin:34px 0 12px}
+h3{font-size:18px;margin:22px 0 8px;color:var(--text)}
+p{margin:0 0 12px}
+.sub{color:var(--muted);margin-bottom:8px}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin:18px 0}
+.toc ol{margin:8px 0 0 20px}
+.toc a{color:var(--text)}
+ul.list,ol.list{margin:8px 0 14px 20px}
+ul.list li,ol.list li{margin:6px 0}
+ul.stop{list-style:none;margin:10px 0}
+ul.stop li{background:rgba(255,139,79,.08);border-left:3px solid var(--warn);border-radius:8px;padding:10px 14px;margin:8px 0}
+.tips{list-style:none;margin:10px 0}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.note{border-left:3px solid var(--accent);background:rgba(79,157,255,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(255,139,79,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.cta a{background:var(--accent);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600}
+.cta a.alt{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0;text-align:center}
+footer a{color:var(--muted)}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent2);flex:none}
+.total-wrap{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}
+.total{background:var(--card2);border-radius:10px;padding:8px 14px;font-size:15px}
+button.reset{background:var(--card2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+button.reset:hover{color:var(--text)}
+.bar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .25s}
+.bar.big{height:12px}
+.stage{margin:26px 0}
+.stage-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage-h .st{color:var(--muted);font-size:14px}
+@media(max-width:640px){.header-in{justify-content:center}nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap header-in"><a class="logo" href="index.html">ПК<span>ИНСТРУМЕНТЫ</span></a>
+<nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="builds.html">Сборки</a><a href="guides.html" class="on">Гайды</a><a href="checklist.html">Чек-лист</a><a href="glossary.html">Словарь</a><a href="faq.html">FAQ</a></nav></div></header>
+<main class="wrap"><div class="crumb"><a href="index.html">Главная</a> › <a href="guides.html">Гайды</a> › Первое включение ПК</div><h1>⚡ Первое включение ПК: BIOS без страха</h1><div class="meta">Обновлено: 31.12.2026 · 7 минут чтения</div><p>Вы собрали компьютер. Нажали кнопку — и вместо рабочего стола белые буквы на чёрном фоне. Это BIOS. Он не страшный. Он спрашивает, что делать с вашим железом. В первый раз — проверить три вещи и включить одну настройку. Дальше — как это сделать без страха.</p><nav class="toc"><b>Содержание</b><ol><li><a href="#b1">Зачем вообще заходить в BIOS после сборки</a></li><li><a href="#b2">Как зайти: Del и F2</a></li><li><a href="#b3">Три обязательные проверки после первой сборки</a></li><li><a href="#b4">Профиль памяти: XMP и EXPO</a></li><li><a href="#b5">Чего в BIOS НЕ трогать новичку</a></li><li><a href="#b6">Резюме</a></li></ol></nav><h2 id="b1">1. Зачем вообще заходить в BIOS после сборки</h2><p>Три причины. Простым языком.</p><p><b>Плата должна увидеть железо.</b> Вы поставили память и процессор — плата про них не знает. Первый запуск единственный момент, когда она честно рассказывает, что увидела. Не всё увидела — узнаете сейчас, а не через месяц тихих глюков.</p><p><b>Порядок загрузки.</b> Первым стоит не тот накопитель — компьютер крутит вентиляторы и показывает чёрный экран. Вы думаете, что сломали сборку. А надо просто сказать, с какого диска стартовать. Одна строка.</p><p><b>Скорость памяти.</b> Память из коробки работает медленнее, чем на упаковке. Не брак — плата запускает её на безопасной скорости. Настоящую скорость возвращает профиль, о нём в разделе 4.</p><p>Ни одна не про разгон.</p><h2 id="b2">2. Как зайти: Del и F2</h2><p>Сразу после включения, до картинки системы, на секунду мелькает надпись с клавишей. Чаще всего Del. На части плат — F2. Не увидели — не страшно. Просто жмите.</p><p>Почему несколько раз. Окно короткое — доля секунды. Одно нажатие легко не попадает: клавиатура ещё не проснулась. Жмите подряд с самого старта: нажали кнопку — и сразу много раз Del, пока не появится экран.</p><p>Появилась система — опоздали. Попробуйте снова.</p><h2 id="b3">3. Три обязательные проверки после первой сборки</h2><p>Экран открылся. Правило: пока не прошли три проверки — только смотрите.</p><p><b>Плата видит всю память.</b> Найдите строку с объёмом памяти — число гигабайт. Сравните с тем, что поставили. Совпало — дальше. Меньше — планка не опозналась: чаще всего она села не до конца. Выключите, дожмите до щелчка, включите, проверьте снова.</p><p><b>Процессор определился правильно.</b> Найдите строку, где назван процессор. Там должно быть то, что на коробке: не пустая строка, не «неизвестное устройство», не чужая модель. Название другое — проверьте, что процессор сел ровно и рычажок защёлкнут. Плата совсем не знает новую модель — отдельная задача, не сегодняшняя.</p><p><b>Порядок загрузки на нужном накопителе.</b> Найдите список загрузки. Первым — накопитель, куда ставите систему: не флешка, с которой ставили, не старый диск со второго компьютера. Первым стоит не тот — поставьте нужный на первое место. Единственная настройка, которую вы меняете.</p><p>Проверки пройдены. Ничего не меняли — выходите без сохранения. Поменяли порядок — сохраните и выйдите.</p><h2 id="b4">4. Профиль памяти: XMP и EXPO</h2><p>Что это. На коробке написана скорость, которую память умеет держать. Не та, на которой она запускается. С завода плата запускает память медленно и безопасно — после сборки память работает тише, чем обещала коробка. Плата осторожничает.</p><p>Профиль — готовый набор настроек скорости, который производитель уже проверил. Одна настройка включает его целиком. Два имени одного и того же: XMP и EXPO. Включите тот, что плата предлагает. Один. Не оба сразу.</p><p>Как включить. Найдите настройку профиля памяти — она так и называется, или в строке стоит XMP / EXPO. Включите один профиль, сохраните, выйдите.</p><div class="warnbox"><b>Честный риск.</b> Иногда после включения профиля компьютер не стартует: чёрный экран, вентиляторы крутятся, система не грузится. Страшно выглядит, но это не поломка — память не держит выбранную скорость на вашей плате. Так бывает.</div><p>Что делать — сразу, без паники. Верните настройку обратно: зайдите снова (Del, несколько нажатий с самого старта), выключите профиль — «выключено» или «авто», сохраните, выйдите. Компьютер заработает на медленной, но честной скорости. Ничего не сгорело.</p><p>Не смогли войти — выключите питание кнопкой на задней стенке, подождите десять секунд, включите и сразу жмите Del. Крайний случай.</p><p>Не пытайтесь дожать скорость. Не получилось — верните на место. Это весь выход.</p><h2 id="b5">5. Чего в BIOS НЕ трогать новичку</h2><p>Список короткий. «Не моё».</p><ul class="list"><li><b>Напряжения.</b> Строки со словом «вольт» и цифрой. Не менять. Лишний вольт — не «чуть быстрее», а способ не включиться утром.</li><li><b>Частоты процессора.</b> Не менять. Процессор работает сам.</li><li><b>Любой разгон вручную.</b> Сами поднимаете скорость выше заводской. Не надо. Плата и память уже на заводских значениях. Вручную — лотерея: вы платите нестабильностью за скорость, которой не заметите.</li><li><b>Кнопки «авторазгон», «турбо», «ускорение» от платы.</b> Тот же разгон за кнопкой. Не трогать.</li><li><b>Настройки, смысла которых не знаете.</b> Не понимаете строку — не заходите. Не «посмотреть, что будет». Не заходите.</li></ul><p>За первый заход вы меняете две вещи: порядок загрузки, если он был не тот, и один профиль памяти. Всё остальное — не ваше.</p><h2 id="b6">6. Резюме</h2><ol class="list"><li><b>BIOS — не страшно и не разгон.</b> Три проверки и одна настройка. Зашли, посмотрели, вышли.</li><li><b>Включите профиль памяти — XMP или EXPO.</b> Вернёт обещанную коробкой скорость — если плата её держит; не держит — верните настройку обратно. Не поломка. Так бывает.</li><li><b>Напряжения, частоты процессора, ручной разгон — не трогать.</b> Не знаете строку — не заходите.</li></ol><p>Закройте BIOS и собирайте дальше. Первый запуск — десять минут внимания, а не экзамен.</p><h2 id="next">Что дальше</h2><p>BIOS пройден — дальше установка системы и настройка: держите под рукой чек-лист сборки, там всё по шагам. Хотите понять, что вы увидели в строках про память и накопители — загляните в словарь новичка.</p><div class="cta"><a href="checklist.html">Чек-лист сборки</a><a class="alt" href="glossary.html">Словарь новичка</a></div></main>
+<footer><div class="wrap"><a href="index.html">Главная</a> · <a href="catalog.html">Каталог</a> · <a href="build.html">Конфигуратор</a> · <a href="guides.html">Гайды</a></div></footer>
+</body>
+</html>

@@ -4,119 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чек-лист сборки ПК — ПК-Инструменты</title>
-<meta name="description" content="Пошаговый интерактивный чек-лист сборки компьютера: подготовка, сборка, первый запуск и настройка. Прогресс сохраняется.">
-<style> :root{  --bg:#11141b; --bg2:#171b24; --card:#1e2432; --card2:#242b3c;  --line:#2d3548; --text:#e8ecf4; --muted:#9aa6bc; --accent:#4f9dff; --accent2:#35d6a8;  --warn:#ffb84f; --radius:14px; } *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{background:var(--bg);color:var(--text);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.55} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} .wrap{max-width:960px;margin:0 auto;padding:0 16px} header{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10} .hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0} .logo{font-weight:bold;font-size:19px;color:var(--text);white-space:nowrap} .logo span{color:var(--accent)} nav{display:flex;gap:4px;flex-wrap:wrap} nav a{color:var(--muted);padding:6px 10px;border-radius:8px;font-size:15px} nav a:hover{background:var(--card);color:var(--text);text-decoration:none} nav a.on{color:var(--accent);background:var(--card)} .hero{padding:34px 0 10px} h1{font-size:30px;line-height:1.2;margin-bottom:8px} .sub{color:var(--muted);max-width:640px;font-size:17px} .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px} .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px} .search{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px;font-size:16px} .search:focus{outline:2px solid var(--accent);outline-offset:-2px;border-color:var(--accent)} .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px} .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;transition:background .2s,color .2s} .chip:hover{color:var(--text)} .chip.on{background:var(--accent);border-color:var(--accent);color:#fff} .count{color:var(--muted);font-size:14px;margin-left:auto} .cat-h{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin:26px 0 10px;font-weight:bold} .terms{display:grid;grid-template-columns:1fr;gap:12px} @media(min-width:700px){.terms{grid-template-columns:1fr 1fr}} .term{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:border-color .2s,transform .2s} .term:hover{border-color:var(--accent);transform:translateY(-2px)} .term h3{font-size:17px;margin-bottom:6px;color:var(--text)} .term p{color:var(--muted);font-size:15.5px} .tip{margin-top:10px;font-size:14.5px;color:var(--text);background:var(--card2);border-left:3px solid var(--accent2);padding:8px 10px;border-radius:0 8px 8px 0} .tip b{color:var(--accent2)} .term .go{display:inline-block;margin-top:10px;font-size:14px} .term.hide{display:none} .empty{display:none;color:var(--muted);padding:30px 0;text-align:center} .note{margin:34px 0 20px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:16px} footer{border-top:1px solid var(--line);margin-top:10px;padding:18px 0 30px;color:var(--muted);font-size:14px} /* чек-лист */ .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px} .stage-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px} .stage-h h2{font-size:20px} .stage-h .st{margin-left:auto;color:var(--muted);font-size:14px;font-weight:bold} .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:14px} .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s} .item{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s} .item:last-child{border-bottom:none} .item:hover{background:var(--card2)} .item input{margin-top:4px;width:19px;height:19px;accent-color:var(--accent2);flex:none;cursor:pointer} .item span{font-size:16px} .item.done span{color:var(--muted);text-decoration:line-through} .total-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px} .total{font-weight:bold;font-size:17px} .total b{color:var(--accent2)} .reset{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;transition:color .2s,border-color .2s} .reset:hover{color:var(--warn);border-color:var(--warn)} .big{height:12px} @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}} </style>
+<meta name="description" content="Пошаговый интерактивный чек-лист сборки компьютера: подготовка, сборка, первый запуск и настройка. Прогресс сохраняется в браузере.">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#11141b;--bg2:#171b24;--card:#1e2432;--card2:#242b3c;--line:#2d3548;--text:#e8ecf4;--muted:#9aa6bc;--accent:#4f9dff;--accent2:#35d668;--warn:#ff8b4f;--radius:14px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(17,20,27,.94);border-bottom:1px solid var(--line);z-index:10}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:var(--text)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--text);background:var(--card)}
+nav a.on{color:var(--text);background:var(--card2)}
+main{padding:32px 0 48px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin-bottom:10px}
+h2{font-size:clamp(20px,3vw,26px);margin:34px 0 12px}
+h3{font-size:18px;margin:22px 0 8px;color:var(--text)}
+p{margin:0 0 12px}
+.sub{color:var(--muted);margin-bottom:8px}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin:18px 0}
+.toc ol{margin:8px 0 0 20px}
+.toc a{color:var(--text)}
+ul.list,ol.list{margin:8px 0 14px 20px}
+ul.list li,ol.list li{margin:6px 0}
+ul.stop{list-style:none;margin:10px 0}
+ul.stop li{background:rgba(255,139,79,.08);border-left:3px solid var(--warn);border-radius:8px;padding:10px 14px;margin:8px 0}
+.tips{list-style:none;margin:10px 0}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.note{border-left:3px solid var(--accent);background:rgba(79,157,255,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(255,139,79,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.cta a{background:var(--accent);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600}
+.cta a.alt{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0;text-align:center}
+footer a{color:var(--muted)}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent2);flex:none}
+.total-wrap{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}
+.total{background:var(--card2);border-radius:10px;padding:8px 14px;font-size:15px}
+button.reset{background:var(--card2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+button.reset:hover{color:var(--text)}
+.bar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .25s}
+.bar.big{height:12px}
+.stage{margin:26px 0}
+.stage-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage-h .st{color:var(--muted);font-size:14px}
+@media(max-width:640px){.header-in{justify-content:center}nav{justify-content:center}}
+</style>
 </head>
 <body>
-<header><div class="wrap hrow">
-  <a class="logo" href="index.html">ПК-<span>Инструменты</span></a>
-  <nav>
-    <a href="index.html">Главная</a>
-    <a href="catalog.html">Каталог</a>
-    <a href="build.html">Конфигуратор</a>
-    <a href="calculator.html">Калькулятор БП</a>
-    <a href="builds.html">Сборки</a>
-    <a href="guides.html">Гайды</a>
-    <a href="checklist.html" class="on">Чек-лист</a>
-    <a href="glossary.html">Словарь</a>
-    <a href="faq.html">FAQ</a>
-  </nav>
-</div></header>
-
-<main class="wrap">
-  <div class="hero">
-    <h1>Чек-лист сборки ПК</h1>
-    <p class="sub">Ставьте галочки по ходу работы — прогресс сохраняется в браузере и не пропадёт после закрытия страницы. Слева направо: от подготовки до готового ПК.</p>
-  </div>
-
-  <div class="total-wrap">
-    <span class="total">Готово: <b id="total">0 из 30</b></span>
-    <button class="reset" id="reset" type="button">Сбросить всё</button>
-  </div>
-  <div class="bar big" style="margin-bottom:24px"><i id="bigbar"></i></div>
-
-  <section class="stage" id="stage0"><div class="stage-h"><h2>1. Подготовка</h2><span class="st" id="st0"></span></div><div class="bar"><i id="bar0"></i></div><label class="item" data-s="0"><input type="checkbox" data-id="0-0"><span>Проверена совместимость: сокет процессора и платы, тип памяти, размеры кулера и видеокарты</span></label>
-<label class="item" data-s="0"><input type="checkbox" data-id="0-1"><span>Составлен список всех деталей — ничего не докупается по ходу сборки</span></label>
-<label class="item" data-s="0"><input type="checkbox" data-id="0-2"><span>Подготовлено рабочее место: просторный стол, хорошее освещение, лишнее убрано</span></label>
-<label class="item" data-s="0"><input type="checkbox" data-id="0-3"><span>Есть отвёртка с крестовым жалом PH2 (лучше с магнитным наконечником)</span></label>
-<label class="item" data-s="0"><input type="checkbox" data-id="0-4"><span>Соблюдается антистатика: работаем не на ковре, перед деталями касаемся корпуса</span></label>
-<label class="item" data-s="0"><input type="checkbox" data-id="0-5"><span>Коробки вскрыты аккуратно, упаковка сохранена на случай возврата</span></label></section>
-<section class="stage" id="stage1"><div class="stage-h"><h2>2. Сборка</h2><span class="st" id="st1"></span></div><div class="bar"><i id="bar1"></i></div><label class="item" data-s="1"><input type="checkbox" data-id="1-0"><span>Процессор установлен в сокет: ключи совпали, вставляется без нажима</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-1"><span>Термопаста нанесена (если кулер не идёт с уже нанесённой)</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-2"><span>Память вставлена в правильные слоты — смотрите в мануале платы (обычно 2-й и 4-й)</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-3"><span>M.2 SSD установлен в слот и закреплён винтом</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-4"><span>Кулер закреплён, его кабель подключён в разъём CPU_FAN на плате</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-5"><span>Блок питания установлен, кабели подобраны: кабели PCIe и CPU — не перепутать!</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-6"><span>Материнская плата закреплена на стойках корпуса</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-7"><span>Подключено питание платы: 24-pin и 8-pin CPU</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-8"><span>Видеокарта вставлена в верхний слот PCIe x16 и запитана кабелями</span></label>
-<label class="item" data-s="1"><input type="checkbox" data-id="1-9"><span>Подключена передняя панель корпуса: POWER, USB, аудио</span></label></section>
-<section class="stage" id="stage2"><div class="stage-h"><h2>3. Первый запуск</h2><span class="st" id="st2"></span></div><div class="bar"><i id="bar2"></i></div><label class="item" data-s="2"><input type="checkbox" data-id="2-0"><span>Монитор подключён к видеокарте, а не к материнской плате</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-1"><span>Подключены питание 220 В и клавиатура</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-2"><span>Включение: вентиляторы крутятся, на экране появилось изображение</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-3"><span>Если экрана нет — ПК выключен и перепроверены память и питание платы</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-4"><span>Вход в BIOS: клавиша Del или F2 при старте</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-5"><span>Температура процессора в BIOS в норме: примерно 30–60 °C в простое</span></label>
-<label class="item" data-s="2"><input type="checkbox" data-id="2-6"><span>Вентиляторы крутятся в правильную сторону, поток воздуха через корпус в порядке</span></label></section>
-<section class="stage" id="stage3"><div class="stage-h"><h2>4. Настройка</h2><span class="st" id="st3"></span></div><div class="bar"><i id="bar3"></i></div><label class="item" data-s="3"><input type="checkbox" data-id="3-0"><span>В BIOS включён профиль памяти XMP (DDR4) или EXPO (DDR5)</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-1"><span>Сделана загрузочная флешка Windows (Media Creation Tool или Rufus)</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-2"><span>Windows установлена, системный диск размечен</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-3"><span>Установлены драйверы: чипсет, видеокарта (NVIDIA или AMD), сеть</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-4"><span>Обновления Windows скачаны и установлены</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-5"><span>Температуры проверены под нагрузкой: стресс-тест 10–15 минут</span></label>
-<label class="item" data-s="3"><input type="checkbox" data-id="3-6"><span>Установлены игры и программы — ПК готов к работе</span></label></section>
-
-  <p class="note">Если какой-то пункт вызывает вопросы — загляните в <a href="guides.html">гайды</a> или в <a href="glossary.html">словарь новичка</a>. Останется только собрать конфигурацию в <a href="build.html">конфигураторе</a>.</p>
+<header><div class="wrap header-in"><a class="logo" href="index.html">ПК<span>ИНСТРУМЕНТЫ</span></a>
+<nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="builds.html">Сборки</a><a href="guides.html">Гайды</a><a href="checklist.html" class="on">Чек-лист</a><a href="glossary.html">Словарь</a><a href="faq.html">FAQ</a></nav></div></header>
+<main class="wrap"><h1>Чек-лист сборки ПК</h1><p class="sub">Ставьте галочки по ходу работы — прогресс сохраняется в браузере и не пропадёт после закрытия страницы. Слева направо: от подготовки до готового ПК.</p><div class="total-wrap"><span class="total">Готово: <b id="total">0 из 30</b></span><button class="reset" id="reset" type="button">Сбросить всё</button></div><div class="bar big" style="margin-bottom:24px"><i id="bigbar"></i></div><section class="stage" data-sec="0"><div class="stage-h"><h2>1. Подготовка</h2><span class="st" id="st0"></span></div><div class="bar"><i id="bar0"></i></div><label class="item"><input type="checkbox" data-s="0" data-id="0-0"><span>Проверена совместимость: сокет процессора и платы, тип памяти, размеры кулера и видеокарты</span></label>
+<label class="item"><input type="checkbox" data-s="0" data-id="0-1"><span>Составлен список всех деталей — ничего не докупается по ходу сборки</span></label>
+<label class="item"><input type="checkbox" data-s="0" data-id="0-2"><span>Подготовлено рабочее место: просторный стол, хорошее освещение, лишнее убрано</span></label>
+<label class="item"><input type="checkbox" data-s="0" data-id="0-3"><span>Есть отвёртка с крестовым жалом PH2 (лучше с магнитным наконечником)</span></label>
+<label class="item"><input type="checkbox" data-s="0" data-id="0-4"><span>Соблюдается антистатика: работаем не на ковре, перед деталями касаемся корпуса</span></label>
+<label class="item"><input type="checkbox" data-s="0" data-id="0-5"><span>Коробки вскрыты аккуратно, упаковка сохранена на случай возврата</span></label>
+</section>
+<section class="stage" data-sec="1"><div class="stage-h"><h2>2. Сборка</h2><span class="st" id="st1"></span></div><div class="bar"><i id="bar1"></i></div><label class="item"><input type="checkbox" data-s="1" data-id="1-0"><span>Процессор установлен в сокет: ключи совпали, вставляется без нажима</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-1"><span>Термопаста нанесена (если кулер не идёт с уже нанесённой)</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-2"><span>Память вставлена в правильные слоты — смотрите в мануале платы (обычно 2-й и 4-й)</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-3"><span>M.2 SSD установлен в слот и закреплён винтом</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-4"><span>Кулер закреплён, его кабель подключён в разъём CPU_FAN на плате</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-5"><span>Блок питания установлен, кабели подобраны: кабели PCIe и CPU — не перепутать!</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-6"><span>Материнская плата закреплена на стойках корпуса</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-7"><span>Подключено питание платы: 24-pin и 8-pin CPU</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-8"><span>Видеокарта вставлена в верхний слот PCIe x16 и запитана кабелями</span></label>
+<label class="item"><input type="checkbox" data-s="1" data-id="1-9"><span>Подключена передняя панель корпуса: POWER, USB, аудио</span></label>
+</section>
+<section class="stage" data-sec="2"><div class="stage-h"><h2>3. Первый запуск</h2><span class="st" id="st2"></span></div><div class="bar"><i id="bar2"></i></div><label class="item"><input type="checkbox" data-s="2" data-id="2-0"><span>Монитор подключён к видеокарте, а не к материнской плате</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-1"><span>Подключены питание 220 В и клавиатура</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-2"><span>Включение: вентиляторы крутятся, на экране появилось изображение</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-3"><span>Если экрана нет — ПК выключен и перепроверены память и питание платы</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-4"><span>Вход в BIOS: клавиша Del или F2 при старте</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-5"><span>Температура процессора в BIOS в норме: примерно 30–60 °C в простое</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-6"><span>Вентиляторы крутятся в правильную сторону, поток воздуха через корпус в порядке</span></label>
+</section>
+<section class="stage" data-sec="3"><div class="stage-h"><h2>4. Настройка</h2><span class="st" id="st3"></span></div><div class="bar"><i id="bar3"></i></div><label class="item"><input type="checkbox" data-s="3" data-id="3-0"><span>В BIOS включён профиль памяти XMP (DDR4) или EXPO (DDR5)</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-1"><span>Сделана загрузочная флешка Windows (Media Creation Tool или Rufus)</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-2"><span>Windows установлена, системный диск размечен</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-3"><span>Установлены драйверы: чипсет, видеокарта (NVIDIA или AMD), сеть</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-4"><span>Обновления Windows скачаны и установлены</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-5"><span>Температуры проверены под нагрузкой: стресс-тест 10–15 минут</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-6"><span>Установлены игры и программы — ПК готов к работе</span></label>
+</section>
+<p class="sub" style="margin-top:26px">Если какой-то пункт вызывает вопросы — загляните в гайды или в словарь новичка. Останется только собрать конфигурацию в конфигураторе.</p><section class="card" id="pam-videokarta"><h2>🛒 Памятка: покупка б/у видеокарты</h2><p class="sub">Короткая памятка для тех, кто впервые берёт видеокарту с рук или б/у в магазине. Один пункт — одно действие. Двигайтесь по порядку: от переписки к осмотру, от осмотра к проверке в работе, и только потом к деньгам.</p><h3>До встречи</h3><ul class="list"><li>Спросите, почему карту продают.</li><li>Уточните, где её купили: в магазине или с рук.</li><li>Попросите назвать магазин и уточните условия гарантии у продавца.</li><li>Спросите, как долго карта была в работе.</li><li>Спросите, для чего её использовали: игры, работа, майнинг.</li><li>Попросите фото карты со всех сторон при дневном свете.</li><li>Попросите отдельно фото разъёмов питания и винтов крупным планом.</li><li>Попросите фото коробки и всего, что лежит в ней.</li><li>Уточните, есть ли чек и гарантийный талон.</li><li>Спросите, вскрывали ли карту: меняли термопасту, ремонтировали, паяли.</li><li>Договоритесь о встрече там, где карту можно включить в тестовой сборке.</li><li>Откажитесь от встречи, где проверку в работе обещают «потом» или «дома».</li></ul><h3>При встрече до оплаты</h3><ul class="list"><li>Осмотрите корпус: вмятины, сколы, трещины, следы падения.</li><li>Проверьте винты крепления: сорванные шлицы — след вскрытия.</li><li>Посмотрите на пломбы и наклейки: переклеенные или повреждённые — спросите, зачем вскрывали.</li><li>Осмотрите разъёмы питания: потемнение, оплавление, белый или зелёный налёт — стоп.</li><li>Проверьте контакты внутри разъёмов: погнутые, подгоревшие, утопленные.</li><li>Понюхайте карту: запах гари, химии, резкий чужой запах — отказ.</li><li>Осмотрите плату: тёмные пятна, вздутые элементы, следы флюса.</li><li>Покрутите каждый вентилятор рукой: ход свободный, без люфта и заеданий.</li><li>Проверьте лопасти: трещины, сколы, погнутые края.</li><li>Покачайте кожух: он не должен болтаться и греметь.</li><li>Осмотрите радиатор: грязь, забитые рёбра, подтёки от термопрокладок.</li><li>Сверьте номер на карте с номером на коробке, если коробка есть.</li></ul><h3>Проверка в работе</h3><ul class="list"><li>Попросите включить карту в тестовой сборке с экраном, а не «просто подать питание».</li><li>Дождитесь, пока система загрузится и покажет изображение.</li><li>Посмотрите на экран: полосы, рябь, точки, цветные квадраты — стоп-сигнал.</li><li>Попросите запустить нагрузку на десять–пятнадцать минут.</li><li>Следите за температурой: она должна расти плавно и держаться ровно.</li><li>Смотрите на скачки: температура дёргается вверх-вниз — насторожитесь.</li><li>Смотрите на частоту: под нагрузкой она не должна падать ступенями.</li><li>Попросите показать карту под нагрузкой без вылетов, перезагрузок и чёрного экрана.</li><li>Послушайте вентиляторы: писк, треск, скрежет, стук — стоп.</li><li>Проверьте, что вентиляторы раскручиваются под нагрузкой и затихают в простое.</li><li>После нагрузки осторожно потрогайте область разъёмов питания: горячий разъём — плохой знак.</li><li>Попросите вынуть карту и показать контакты после теста: потемнение, оплавление — отказ.</li></ul><h3>Оплата</h3><ul class="list"><li>Проведите все проверки до того, как достанете деньги.</li><li>Не переводите деньги за «бронь» до осмотра и теста.</li><li>Не платите за «проверку дома» — проверка только при вас.</li><li>Передавайте деньги только после того, как тест пройден и осмотр закончен.</li><li>Попросите чек, квитанцию или расписку: что куплено, когда, у кого.</li><li>Сохраните описание объявления и всю переписку.</li><li>Сфотографируйте карту, коробку и документы в момент передачи.</li><li>Уточните условия гарантии у продавца ещё раз — до оплаты, а не после.</li><li>Не уходите, пока сами не увидите карту работающей.</li></ul><h3>Когда разворачиваться и уходить</h3><ol class="list"><li>Продавец отказывается включить карту в тестовой сборке или переносит проверку «на потом».</li><li>На разъёмах питания видны потемнение, оплавление или налёт, а на винтах — следы вскрытия, которые не объясняют.</li><li>Под нагрузкой температура скачет, частота падает ступенями, вентиляторы пищат, трещат или останавливаются.</li><li>На экране при проверке появились полосы, рябь, точки или другие артефакты.</li><li>Продавец торопит с оплатой, не даёт спокойно осмотреть карту или снимает вопросы словами «так и должно быть».</li></ol><div class="warnbox">Если сомневаетесь хотя бы в одном пункте — не платите. Карта, от которой отказались сегодня, не стоит денег, потраченных на ремонт завтра.</div></section>
 </main>
-
-<footer><div class="wrap">ПК-Инструменты · каталог компонентов, конфигуратор и калькулятор БП</div></footer>
 
 <script>
 (function(){
-  var KEY='pc-checklist-v1';
-  var saved={};
-  try{ saved=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
-  var boxes=document.querySelectorAll('.item input');
-  var stages=4;
-
-  function upd(){
-    var done=0;
-    for(var s=0;s<stages;s++){
-      var items=document.querySelectorAll('.item[data-s="'+s+'"]'),
-          d=0;
-      for(var i=0;i<items.length;i++){
-        if(items[i].querySelector('input').checked){d++;done++;}
-      }
-      var pct=items.length?Math.round(d/items.length*100):0;
-      document.getElementById('bar'+s).style.width=pct+'%';
-      document.getElementById('st'+s).textContent=d+'/'+items.length;
-    }
-    document.getElementById('total').textContent=done+' из '+boxes.length;
-    document.getElementById('bigbar').style.width=(done/boxes.length*100)+'%';
-    try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+var KEY='pctools-checklist';
+var boxes=[].slice.call(document.querySelectorAll('.item input'));
+function upd(){
+  var n=0;boxes.forEach(function(b){if(b.checked)n++});
+  document.getElementById('total').textContent=n+' из '+boxes.length;
+  var big=document.getElementById('bigbar');if(big)big.style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  var s=document.querySelectorAll('.stage');
+  for(var i=0;i<s.length;i++){
+    var bs=s[i].querySelectorAll('.item input');var m=0;
+    bs.forEach(function(b){if(b.checked)m++});
+    var st=document.getElementById('st'+i);if(st)st.textContent=m+' из '+bs.length;
+    var bar=document.getElementById('bar'+i);if(bar)bar.style.width=(bs.length?m/bs.length*100:0)+'%';
   }
-  for(var i=0;i<boxes.length;i++){
-    var id=boxes[i].getAttribute('data-id');
-    if(saved[id])boxes[i].checked=true;
-    (function(box){
-      box.addEventListener('change',function(){
-        var id=box.getAttribute('data-id');
-        saved[id]=box.checked;
-        box.closest('.item').classList.toggle('done',box.checked);
-        upd();
-      });
-      box.closest('.item').classList.toggle('done',box.checked);
-    })(boxes[i]);
-  }
-  document.getElementById('reset').addEventListener('click',function(){
-    if(!confirm('Сбросить все галочки? Прогресс будет удалён.'))return;
-    saved={};
-    for(var i=0;i<boxes.length;i++){boxes[i].checked=false;boxes[i].closest('.item').classList.remove('done');}
-    try{ localStorage.removeItem(KEY); }catch(e){}
-    upd();
-  });
-  upd();
+  try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+}
+boxes.forEach(function(b){b.addEventListener('change',upd)});
+document.getElementById('reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()});
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'[]');sv.forEach(function(v,i){if(boxes[i])boxes[i].checked=!!v})}catch(e){}
+upd();
 })();
 </script>
+<footer><div class="wrap"><a href="index.html">Главная</a> · <a href="catalog.html">Каталог</a> · <a href="build.html">Конфигуратор</a> · <a href="guides.html">Гайды</a></div></footer>
 </body>
 </html>
