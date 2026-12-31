@@ -330,6 +330,22 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="mini" id="connwarn" aria-live="polite" style="display:none;margin:10px 0 0;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:8px 10px"></div>
 <div class="psu-grid" id="psugrid"></div>
 </section>
+
+<section class="section">
+<h2>Сколько электричества тратит ПК</h2>
+<p class="sub">Считает от ватт и часов работы: сколько кВт·ч набегает и во сколько это обходится в год. Ориентир — реальный счёт зависит от вашего тарифа и режима работы.</p>
+<form class="panel" autocomplete="off" onsubmit="return false">
+<div class="row"><label for="sw-watts">Мощность ПК, Вт</label><input type="number" id="sw-watts" min="50" max="1600" step="1" inputmode="numeric" placeholder="100"></div>
+<div class="row"><label for="sw-hours">Работает в сутки, часов</label><input type="number" id="sw-hours" min="1" max="24" step="0.5" inputmode="numeric" value="4"></div>
+<div class="row"><label for="sw-tariff">Тариф, ₽ за кВт·ч</label><input type="number" id="sw-tariff" min="0.1" step="0.01" inputmode="decimal" value="5"></div>
+<div class="btnrow" style="justify-content:flex-start">
+<button class="btn" type="button" id="sw-calc">Рассчитать</button>
+<button class="btn ghost" type="button" id="sw-fromcalc">Взять потребление из расчёта выше</button>
+</div>
+<div id="sw-out" style="margin-top:12px"></div>
+<p class="mini" style="margin-top:10px">Ориентир для прикидки: 100 Вт, 4 часа в день при тарифе 5 ₽ за кВт·ч — около 730 ₽ в год. Монитор и колонки питаются от розетки, в расчёт их не берём.</p>
+</form>
+</section>
 </div>
 
 <footer><div class="container">
@@ -338,6 +354,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </div></footer>
 <div class="toast" id="toast">Расчёт скопирован</div>
 
+<script src="savings.js"></script>
 <script>
 const CPUS=[
 {n:'AMD Ryzen 5 7600',w:65},{n:'AMD Ryzen 5 7600X',w:105},{n:'AMD Ryzen 7 7800X3D',w:120},
@@ -527,6 +544,34 @@ const url=buildLink();
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')});
 else{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')}});
 if(!loadFromUrl())calc();
+</script>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var out=$('sw-out');
+function line(lab,val){return '<div class="rline"><span>'+lab+'</span><b aria-live="polite">'+val+'</b></div>'}
+function kwh(v){return v.toLocaleString('ru-RU',{maximumFractionDigits:2})}
+function money(v){return Math.round(v).toLocaleString('ru-RU')+' \u20bd'}
+function warn(msg){out.innerHTML='<p class="mini" style="color:var(--warn);margin:0">'+msg+'</p>'}
+function run(){
+var w=+$('sw-watts').value,h=+$('sw-hours').value,t=+$('sw-tariff').value;
+if(!w||!h||!t){warn('Заполните все три поля: мощность, часы и тариф.');return}
+if(t<=0){warn('Тариф должен быть больше нуля.');return}
+var r;
+try{r=estimatePowerCost({watts:w,hoursPerDay:h,tariffPerKwh:t})}
+catch(e){warn('Вне разумных пределов: мощность 50–1600 Вт, часы 1–24, тариф больше нуля.');return}
+out.innerHTML=line('В сутки',kwh(r.perDay)+' кВт\u00b7ч')
++line('В год (365 дней)',kwh(r.perYear)+' кВт\u00b7ч')
++line('Стоимость в год',money(r.costYear))
++line('Если тариф вырастет на 10%',money(r.costAfter10))
++line('Если тариф вырастет на 20%',money(r.costAfter20));
+}
+$('sw-calc').addEventListener('click',run);
+$('sw-fromcalc').addEventListener('click',function(){
+var m=String($('rload').textContent).match(/-?\d+/);
+if(m){$('sw-watts').value=m[0];run()}else{warn('Сначала заполните расчёт слева — тогда возьму потребление оттуда.')}
+});
+})();
 </script>
 </body>
 </html>
