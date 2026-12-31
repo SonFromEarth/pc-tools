@@ -103,7 +103,7 @@ def gen_mb(mbs):
         out.append({"id": i["id"], "n": i["name"], "soc": s.get("Сокет"),
                     "form": s.get("Форм-фактор"), "ddr": s.get("Память"),
                     "slots": num(s.get("Слотов памяти")), "m2": num(s.get("Разъёмов M.2")),
-                    "sata": num(s.get("SATA-порты")), "bio": i.get("bio"),
+                    "sata": num(s.get("SATA-порты", s.get("SATA-портов"))), "bio": i.get("bio"),
                     "price": i.get("price")})
     return out
 
@@ -296,6 +296,31 @@ def main():
     if not os.path.exists(SRC):
         sys.exit(f"Не найден {SRC} — запустите из корня репозитория.")
     data = json.load(open(SRC, encoding="utf-8"))
+
+    for item in find(data["items"], "gpu"):
+        build = item.get("build") or {}
+        missing = [k for k in ("rec", "conn", "len") if build.get(k) is None]
+        if missing:
+            raise ValueError(
+                f"{item['id']}: не заполнены build.{', build.'.join(missing)}"
+            )
+
+    for item in find(data["items"], "psu"):
+        if not item.get("build"):
+            raise ValueError(f"{item['id']}: отсутствует объект build")
+
+    by_id = {item["id"]: item for item in data["items"]}
+
+    if os.path.exists("prices.json"):
+        price_data = json.load(open("prices.json", encoding="utf-8"))
+        for item_id, record in price_data.get("prices", {}).items():
+            # Применяем только записи, явно подтверждённые ботом
+            if record.get("stale") is not False:
+                continue
+            price = record.get("price")
+            if item_id in by_id and isinstance(price, (int, float)) and price > 0:
+                by_id[item_id]["price"] = price
+
     updated = data.get("updated")
 
     print("1) config-data.js")
