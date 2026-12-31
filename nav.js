@@ -1,150 +1,191 @@
-/* Единая навигация сайта «ПК-Инструменты».
-   Подключение: <script src="nav.js"></script> перед закрывающим </body>,
-   на странице должен быть контейнер <div id="site-nav"></div> (может быть пустым).
-   Новые категории добавляются в массив GROUPS, будущие — в SOON. */
+/* ============================================================
+   ПК-Инструменты — единая навигация для всех страниц
+   Файл: nav.js
+   Что делает:
+   1) рисует тёмную шапку с логотипом, кнопкой «Каталог»,
+      бургером (выезжающее меню) и переключателем темы;
+   2) подсвечивает текущий раздел в меню;
+   3) запоминает выбор темы (светлая/тёмная) в localStorage —
+       тот же механизм, что был в layout.js, но с защитой
+       от ошибок, если браузер блокирует хранилище.
+   Подключение: <script src="nav.js"></script> перед </body>.
+   Скрипт самодостаточный: стили вшиты внутрь, ничего
+   дополнительно подключать не нужно.
+   ============================================================ */
 
 (function () {
   'use strict';
 
-  /* Защита от повторного запуска при случайном двойном подключении скрипта */
-  if (window.__pcnNavLoaded) { return; }
-  window.__pcnNavLoaded = true;
+  /* Защита от двойного запуска (если скрипт подключён дважды) */
+  if (window.__PC_TOOLS_NAV__) return;
+  window.__PC_TOOLS_NAV__ = true;
 
-  /* Действующие разделы. Новая готовая категория добавляется сюда одной строкой. */
-  var GROUPS = [
-    { title: 'Компьютеры', items: [
-      { name: 'Главная', href: 'index.html' },
-      { name: 'Каталог', href: 'catalog.html' },
-      { name: 'Конфигуратор', href: 'build.html' },
-      { name: 'Сборки', href: 'builds.html' },
-      { name: 'Калькулятор БП', href: 'calculator.html' },
-      { name: 'Гайды', href: 'guides.html' },
-      { name: 'Словарь', href: 'glossary.html' },
-      { name: 'Чек-лист', href: 'checklist.html' },
-      { name: 'FAQ', href: 'faq.html' }
-    ]}
+  /* ---------- Список разделов ---------- */
+  var LINKS = [
+    { href: 'index.html',                    title: 'Главная' },
+    { href: 'catalog.html',                  title: 'Каталог' },
+    { href: 'build.html',                    title: 'Конфигуратор' },
+    { href: 'calculator.html',               title: 'Калькулятор БП' },
+    { href: 'builds.html',                   title: 'Сборки' },
+    { href: 'guides.html',                   title: 'Гайды' },
+    { href: 'checklist.html',                title: 'Чек-лист' },
+    { href: 'glossary.html',                 title: 'Словарь' },
+    { href: 'faq.html',                      title: 'FAQ' }
   ];
 
-  /* Будущие категории: показываются некликабельными с пометкой «скоро».
-     Когда раздел готов — перенести объект в GROUPS с полем href. */
-  var SOON = [
-    { name: 'Телевизоры' },
-    { name: 'Смартфоны' },
-    { name: 'Периферия' },
-    { name: 'Технологии' },
-    { name: 'Боты' }
-  ];
-
-  /* Все селекторы навешены на класс .pcn-root, чтобы не зависеть
-     от id контейнера на странице и не конфликтовать со стилями страниц. */
-  var css = [
-    '.pcn-root{position:sticky;top:0;z-index:1000}',
-    '.pcn-root .pcn-header{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;background:var(--panel,#161b26);border-bottom:1px solid var(--border,#2a3244);position:relative;z-index:1001}',
-    '.pcn-root .pcn-burger{display:flex;flex-direction:column;justify-content:center;gap:4px;width:38px;height:38px;padding:0;border:none;background:transparent;cursor:pointer;border-radius:8px}',
-    '.pcn-root .pcn-burger span{display:block;width:20px;height:2px;margin:0 auto;background:var(--text,#e8ecf3);border-radius:2px}',
-    '.pcn-root .pcn-burger:hover{background:var(--panel2,#1d2433)}',
-    '.pcn-root .pcn-brand{color:var(--text,#e8ecf3);font-weight:700;text-decoration:none;font-size:17px;white-space:nowrap}',
-    '.pcn-root .pcn-topbtn{margin-left:auto;display:inline-block;padding:8px 16px;border:1px solid var(--border,#2a3244);border-radius:10px;color:var(--text,#e8ecf3);text-decoration:none;font-size:14px;white-space:nowrap}',
-    '.pcn-root .pcn-topbtn:hover{border-color:var(--accent,#4a8dff);color:var(--accent,#4a8dff)}',
-    '.pcn-root .pcn-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:1100;touch-action:none}',
-    '.pcn-root .pcn-panel{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:var(--panel,#161b26);border-right:1px solid var(--border,#2a3244);transform:translateX(-102%);visibility:hidden;overscroll-behavior:contain;transition:transform .25s,visibility .25s;z-index:1200;overflow-y:auto;padding-bottom:24px}',
-    '.pcn-root .pcn-panel-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--panel,#161b26);border-bottom:1px solid var(--border,#2a3244)}',
-    '.pcn-root .pcn-panel-title{font-weight:600;font-size:15px;color:var(--text,#e8ecf3)}',
-    '.pcn-root .pcn-close{width:32px;height:32px;flex:none;border:none;background:transparent;color:var(--text,#e8ecf3);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}',
-    '.pcn-root .pcn-close:hover{background:var(--panel2,#1d2433)}',
-    '.pcn-root .pcn-group-title{padding:16px 18px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9aa4b5)}',
-    '.pcn-root .pcn-item{display:block;padding:9px 18px;color:var(--text,#e8ecf3);text-decoration:none;font-size:15px}',
-    '.pcn-root .pcn-item:hover{background:var(--panel2,#1d2433);color:var(--accent,#4a8dff)}',
-    '.pcn-root .pcn-item.active{color:var(--accent,#4a8dff);font-weight:600}',
-    '.pcn-root .pcn-soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 18px;color:var(--muted,#9aa4b5);font-size:15px;cursor:default}',
-    '.pcn-root .pcn-soon em{font-style:normal;font-size:11px;border:1px solid var(--border,#2a3244);border-radius:8px;padding:2px 8px;white-space:nowrap}',
-    '.pcn-root .pcn-hint{padding:16px 18px;color:var(--muted,#9aa4b5);font-size:12px;line-height:1.5}',
-    'body.pcn-open{overflow:hidden}',
-    'body.pcn-open .pcn-root .pcn-overlay{opacity:1;visibility:visible}',
-    'body.pcn-open .pcn-root .pcn-panel{transform:none;visibility:visible}',
-    '@media(max-width:600px){.pcn-root .pcn-panel{width:280px}}'
-  ].join('\n');
-
-  if (!document.getElementById('pcn-style')) {
-    var styleEl = document.createElement('style');
-    styleEl.id = 'pcn-style';
-    styleEl.textContent = css;
-    document.head.appendChild(styleEl);
+  /* ---------- Безопасные помощники ---------- */
+  function safeStore(key, value) {
+    try {
+      if (value === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, value);
+    } catch (e) { /* приватный режим — просто игнорируем */ }
+    return null;
   }
 
-  /* Подсветка активной страницы: сравнение по полному пути, без запроса и хэша. */
-  var path = location.pathname.split('?')[0].split('#')[0].replace(/\/+$/, '/index.html').toLowerCase();
-  function isActiveHref(href) {
-    if (!href) { return false; }
-    var target = String(href).toLowerCase();
-    return path === target || path === '/' + target || path.slice(-('/' + target).length) === '/' + target;
-  }
-  function itemHTML(it) {
-    var active = isActiveHref(it.href);
-    return '<a class="pcn-item' + (active ? ' active' : '') + '"'
-      + (active ? ' aria-current="page"' : '')
-      + ' href="' + it.href + '">' + it.name + '</a>';
+  /* ---------- Стили (вшиты, чтобы меню не было «голым») ---------- */
+  var CSS = [
+    '.pcnav-header{position:fixed;top:0;left:0;right:0;z-index:9990;',
+    'height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;',
+    'background:#16181d;color:#e8eaed;box-shadow:0 2px 8px rgba(0,0,0,.4);',
+    'box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}',
+    '.pcnav-header a{color:inherit;text-decoration:none;}',
+    '.pcnav-burger{display:inline-flex;flex-direction:column;justify-content:center;',
+    'gap:5px;width:40px;height:40px;padding:8px;border:0;border-radius:8px;',
+    'background:transparent;cursor:pointer;box-sizing:border-box;flex:0 0 auto;}',
+    '.pcnav-burger span{display:block;height:2px;width:100%;background:#e8eaed;border-radius:2px;}',
+    '.pcnav-burger:hover{background:#262a33;}',
+    '.pcnav-logo{font-weight:700;font-size:17px;letter-spacing:.3px;white-space:nowrap;}',
+    '.pcnav-logo .pcnav-logo-acc{color:#4da3ff;}',
+    '.pcnav-catalog{margin-left:auto;display:inline-block;padding:8px 14px;border-radius:8px;',
+    'background:#2f6fed;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;}',
+    '.pcnav-catalog:hover{background:#3b7bff;}',
+    '.pcnav-theme{display:inline-flex;align-items:center;justify-content:center;width:40px;',
+    'height:40px;border:0;border-radius:8px;background:transparent;cursor:pointer;',
+    'font-size:18px;line-height:1;flex:0 0 auto;color:#e8eaed;}',
+    '.pcnav-theme:hover{background:#262a33;}',
+    /* шторка меню */
+    '.pcnav-drawer{position:fixed;top:0;left:0;bottom:0;z-index:9989;width:260px;',
+    'max-width:82vw;box-sizing:border-box;padding:72px 12px 24px;overflow-y:auto;',
+    'background:#1b1e25;color:#e8eaed;transform:translateX(-102%);',
+    'transition:transform .22s ease;box-shadow:4px 0 18px rgba(0,0,0,.45);}',
+    '.pcnav-drawer.pcnav-open{transform:translateX(0);}',
+    '.pcnav-drawer ul{list-style:none;margin:0;padding:0;}',
+    '.pcnav-drawer a{display:block;padding:11px 14px;margin:2px 0;border-radius:8px;',
+    'color:#c9cdd6;text-decoration:none;font-size:15px;}',
+    '.pcnav-drawer a:hover{background:#262a33;color:#fff;}',
+    '.pcnav-drawer a.pcnav-active{background:#2f6fed;color:#fff;font-weight:600;}',
+    '.pcnav-overlay{position:fixed;inset:0;z-index:9988;background:rgba(0,0,0,.45);',
+    'opacity:0;pointer-events:none;transition:opacity .2s ease;}',
+    '.pcnav-overlay.pcnav-open{opacity:1;pointer-events:auto;}',
+    /* светлая тема шапки и меню */
+    'html.pcnav-light .pcnav-header{background:#f2f3f5;color:#1d2026;box-shadow:0 2px 8px rgba(0,0,0,.15);}',
+    'html.pcnav-light .pcnav-burger span{background:#1d2026;}',
+    'html.pcnav-light .pcnav-theme{color:#1d2026;}',
+    'html.pcnav-light .pcnav-burger:hover,html.pcnav-light .pcnav-theme:hover{background:#e2e4e9;}',
+    'html.pcnav-light .pcnav-drawer{background:#fafbfc;color:#1d2026;}',
+    'html.pcnav-light .pcnav-drawer a{color:#3d4450;}',
+    'html.pcnav-light .pcnav-drawer a:hover{background:#eceef2;color:#111;}',
+    'html.pcnav-light .pcnav-drawer a.pcnav-active{background:#2f6fed;color:#fff;}'
+  ].join('');
+
+  var styleEl = document.createElement('style');
+  styleEl.id = 'pcnav-style';
+  styleEl.textContent = CSS;
+  document.head.appendChild(styleEl);
+
+  /* ---------- Тема ---------- */
+  function applyTheme(light) {
+    document.documentElement.classList.toggle('pcnav-light', !!light);
+    safeStore('pcToolsTheme', light ? 'light' : 'dark');
+    var btn = document.getElementById('pcnav-theme-btn');
+    if (btn) {
+      btn.textContent = light ? '\u263C' : '\u263E';
+      btn.title = light ? 'Тёмная тема' : 'Светлая тема';
+      btn.setAttribute('aria-label', btn.title);
+    }
   }
 
-  var panel = '<div class="pcn-panel-head"><span class="pcn-panel-title">Разделы сайта</span>'
-    + '<button type="button" class="pcn-close" aria-label="Закрыть меню">&times;</button></div>';
-  GROUPS.forEach(function (g) {
-    panel += '<div class="pcn-group-title">' + g.title + '</div>';
-    g.items.forEach(function (it) { panel += itemHTML(it); });
+  var saved = safeStore('pcToolsTheme');
+  if (saved === 'light') applyTheme(true);
+
+  /* ---------- Разметка ---------- */
+  var header = document.createElement('header');
+  header.className = 'pcnav-header';
+
+  var burger = document.createElement('button');
+  burger.className = 'pcnav-burger';
+  burger.id = 'pcnav-burger';
+  burger.setAttribute('aria-label', 'Открыть меню');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.innerHTML = '<span></span><span></span><span></span>';
+
+  var logo = document.createElement('a');
+  logo.className = 'pcnav-logo';
+  logo.href = 'index.html';
+  logo.innerHTML = 'ПК-<span class="pcnav-logo-acc">Инструменты</span>';
+
+  var themeBtn = document.createElement('button');
+  themeBtn.className = 'pcnav-theme';
+  themeBtn.id = 'pcnav-theme-btn';
+  themeBtn.addEventListener('click', function () {
+    applyTheme(!document.documentElement.classList.contains('pcnav-light'));
   });
-  panel += '<div class="pcn-group-title">Скоро на сайте</div>';
-  SOON.forEach(function (it) {
-    panel += '<span class="pcn-soon">' + it.name + '<em>скоро</em></span>';
+
+  var catalogLink = document.createElement('a');
+  catalogLink.className = 'pcnav-catalog';
+  catalogLink.href = 'catalog.html';
+  catalogLink.textContent = 'Каталог';
+
+  header.appendChild(burger);
+  header.appendChild(logo);
+  header.appendChild(catalogLink);
+  header.appendChild(themeBtn);
+
+  /* ---------- Шторка с пунктами ---------- */
+  var drawer = document.createElement('nav');
+  drawer.className = 'pcnav-drawer';
+  drawer.id = 'pcnav-drawer';
+
+  var ul = document.createElement('ul');
+  var path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  LINKS.forEach(function (l) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = l.href;
+    a.textContent = l.title;
+    if (path === l.href.toLowerCase()) a.className = 'pcnav-active';
+    li.appendChild(a);
+    ul.appendChild(li);
   });
-  panel += '<div class="pcn-hint">Каталог пополняется: новые разделы появятся здесь автоматически по мере готовности страниц.</div>';
+  drawer.appendChild(ul);
 
-  var header = '<button type="button" class="pcn-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="pcn-panel"><span></span><span></span><span></span></button>'
-    + '<a class="pcn-brand" href="index.html">ПК-Инструменты</a>'
-    + '<a class="pcn-topbtn" href="catalog.html">Каталог</a>';
+  var overlay = document.createElement('div');
+  overlay.className = 'pcnav-overlay';
+  overlay.id = 'pcnav-overlay';
 
-  /* Контейнер: если #site-nav занят чужим содержимым — создаём свой блок рядом,
-     чужое не трогаем. Пустой или отсутствующий — используем и наполняем. */
-  var host = document.getElementById('site-nav');
-  if (host && host.children.length > 0) {
-    var wrap = document.createElement('div');
-    host.parentNode.insertBefore(wrap, host.nextSibling);
-    host = wrap;
-  } else if (!host) {
-    host = document.createElement('div');
-    document.body.insertBefore(host, document.body.firstChild);
-  }
-  host.id = 'site-nav';
-  host.classList.add('pcn-root');
-  host.innerHTML = '<div class="pcn-header">' + header + '</div>'
-    + '<div class="pcn-overlay" aria-hidden="true"></div>'
-    + '<aside class="pcn-panel" id="pcn-panel" role="dialog" aria-label="Разделы сайта">' + panel + '</aside>';
-
-  var burger = host.querySelector('.pcn-burger');
-  var overlay = host.querySelector('.pcn-overlay');
-  var panelEl = host.querySelector('.pcn-panel');
-  var closeBtn = host.querySelector('.pcn-close');
-
-  function openMenu() {
-    document.body.classList.add('pcn-open');
-    burger.setAttribute('aria-expanded', 'true');
-    closeBtn.focus();
-  }
-  function closeMenu() {
-    if (!document.body.classList.contains('pcn-open')) { return; }
-    document.body.classList.remove('pcn-open');
+  function closeDrawer() {
+    drawer.classList.remove('pcnav-open');
+    overlay.classList.remove('pcnav-open');
     burger.setAttribute('aria-expanded', 'false');
-    burger.focus();
   }
 
-  burger.addEventListener('click', openMenu);
-  overlay.addEventListener('click', closeMenu);
-  closeBtn.addEventListener('click', closeMenu);
+  burger.addEventListener('click', function () {
+    var open = !drawer.classList.contains('pcnav-open');
+    drawer.classList.toggle('pcnav-open', open);
+    overlay.classList.toggle('pcnav-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeMenu(); }
+    if (e.key === 'Escape') closeDrawer();
   });
 
-  /* Клик по пункту меню закрывает панель перед переходом. */
-  panelEl.addEventListener('click', function (e) {
-    if (e.target.closest('.pcn-item')) { closeMenu(); }
-  });
+  /* ---------- Вставка ---------- */
+  document.body.insertBefore(overlay, document.body.firstChild);
+  document.body.insertBefore(drawer, document.body.firstChild);
+  document.body.insertBefore(header, document.body.firstChild);
+
+  /* Отодвигаем содержимое страницы вниз, чтобы шапка не накрывала контент */
+  document.body.style.paddingTop = '56px';
+  document.body.style.boxSizing = 'border-box';
 })();
