@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Конфигуратор ПК: выберите процессор, материнскую плату, память, видеокарту и блок питания — сайт проверит совместимость и посчитает потребление сборки.">
+<meta property="og:title" content="Конфигуратор ПК — ПК-Инструменты">
+<meta property="og:description" content="Конфигуратор ПК: выберите процессор, материнскую плату, память, видеокарту и блок питания — сайт проверит совместимость и посчитает потребление сборки.">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:type" content="website">
 <title>Конфигуратор ПК — ПК-Инструменты</title>
 <style>
-:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
+:root{--accent-ink:#06231d;--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--accent-ink:#ffffff;--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -26,7 +31,7 @@ a{color:var(--accent2)}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
 .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--accent);color:#06231d;font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .btn.ghost:hover{border-color:var(--accent2)}
@@ -54,14 +59,21 @@ footer b{color:var(--text)}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
 fieldset{border:1px solid var(--border);border-radius:12px;padding:14px 16px 16px;margin:0 0 16px}
 legend{color:var(--accent);font-weight:700;font-size:14px;padding:0 6px}
-.row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;margin:10px 0}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0}
+.row .catlink{justify-self:start;margin-left:0}
+
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:4px;align-items:start}
+  .row label{font-size:13px}
+  select,input[type=number]{font-size:16px}
+}
 .row label{color:var(--muted);font-size:14px}
 select,input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
 select:hover,input:hover{border-color:var(--accent2)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
 .seg button:hover{color:var(--text)}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:#06231d;font-weight:700}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .chk{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);cursor:pointer;transition:border-color .2s}
 .chk:hover{border-color:var(--accent2)}
 .chk input{accent-color:var(--accent);margin:0}
@@ -98,7 +110,7 @@ td b{color:var(--accent)}
 .convout b{color:var(--accent)}
 .sticky{position:sticky;top:74px}
 @media (max-width:900px){.sticky{position:static}}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06231d;font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 .toast.show{opacity:1}
 @media print{.top,.tbtn,.btn,.presets{display:none}body{background:#fff;color:#000}}
 /* --- Общая шапка с навигацией --- */
@@ -147,10 +159,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .oshops{display:flex;flex-wrap:wrap;gap:8px}
 .oshops a{display:inline-block;padding:7px 14px;border:1px solid var(--accent);border-radius:9px;color:var(--accent);text-decoration:none;font-size:14px;transition:filter .2s}
 .oshops a:hover{filter:brightness(1.12)}
-</style></head>
+</style><script src="layout.js"></script>
+</head>
 <body>
 <div id="site-header"></div>
-<script src="layout.js"></script>
 
 <div class="container">
 <section class="hero in" style="padding:40px 0 20px">
@@ -160,7 +172,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </section>
 </div>
 
-<main>
+<main class="container">
 <div class="cgrid">
 <form class="panel" id="cfg" autocomplete="off" onsubmit="return false">
 <fieldset>
@@ -176,6 +188,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </fieldset>
 <p class="mini" style="margin:10px 0 0;color:var(--muted)">Расчёт ведётся как в калькуляторе БП. Если плата, память, накопитель или кулер не выбраны, берутся допущения по умолчанию: ATX-плата, 2 планки DDR5, один M.2, 3 корпусных вентилятора, воздушная башня. Запас на старение — 0%, на апгрейд — 20%. Цены ориентировочные — финальную сверяйте в магазине.</p>
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
+<button class="btn ghost" type="button" id="checkbtn">Проверить сборку</button>
 <button class="btn" type="button" id="copy">Скопировать сборку</button>
 <button class="btn" type="button" id="order">Готово к заказу</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
@@ -184,6 +197,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </form>
 
 <aside class="panel sticky">
+<div id="pricebox">
+<h2 style="font-size:18px;margin:0 0 4px">Сборка за <span id="ptotal" style="color:var(--accent);font-variant-numeric:tabular-nums">—</span></h2>
+<div class="rline"><span>Процессор</span><b id="pcpu">—</b></div>
+<div class="rline"><span>Видеокарта</span><b id="pgpu">—</b></div>
+<div class="rline"><span>Блок питания</span><b id="ppsu">—</b></div>
+<div class="btnrow" style="justify-content:flex-start;margin-top:12px"><button class="btn" type="button" id="pick">Подобрать сборку</button></div>
+<div class="mini" id="pricehint" style="margin-top:8px;color:var(--muted)">Цены — ориентировочные, берутся из каталога по id модели.</div>
+</div>
 <h2 style="font-size:18px;margin:0 0 4px">Проверка сборки</h2>
 <div class="rline"><span>Потребление под нагрузкой</span><b id="rload" aria-live="polite">— Вт</b></div>
 <div class="rline"><span>Пик (пуск накопителей)</span><b id="rpeak" aria-live="polite">— Вт</b></div>
@@ -212,6 +233,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </div>
 <div class="toast" id="toast">Сборка скопирована</div>
 
+<div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="order-sheet">
+    <button class="order-close" id="cclose" type="button">Закрыть ✕</button>
+    <h2 id="ctitle" style="font-size:22px;margin:0 0 6px">Сводка проверки сборки</h2>
+    <p class="mini" id="csum"></p>
+    <div id="clist" class="bchecks" style="margin-top:10px"></div>
+  </div>
+</div>
 <script src="config-data.js"></script>
 <script>
 const CPUS=[{n:"AMD Ryzen 5 7600",w:65,id:"r5-7600"},{n:"AMD Ryzen 5 7600X",w:105,id:"r5-7600x"},{n:"AMD Ryzen 7 7800X3D",w:120,id:"r7-7800x3d"},{n:"AMD Ryzen 5 9600X",w:65,id:"r5-9600x"},{n:"AMD Ryzen 7 9700X",w:65,id:"r7-9700x"},{n:"AMD Ryzen 7 9800X3D",w:120,id:"r7-9800x3d"},{n:"AMD Ryzen 9 9950X",w:170,id:"r9-9950x"},{n:"Intel Core i5-12400F",w:65,id:"i5-12400f"},{n:"Intel Core i5-14600K",w:125,id:"i5-14600k",tpl:181},{n:"Intel Core i7-13700K",w:125,id:"i7-13700k",tpl:253},{n:"Intel Core i9-14900K",w:125,id:"i9-14900k",tpl:253},{n:"Intel Core Ultra 7 265K",w:125,id:"ultra7-265k",tpl:250}];
@@ -249,11 +278,41 @@ function psuFit(rec,conn){
     .sort((a,b)=>a.p.w-b.p.w).slice(0,2);
 }
 function catLink(id){return id?'catalog.html?item='+id:'catalog.html'}
+const PRICE={};
+function parsePrice(v){if(typeof v==='number')return v;const n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n;}
+function fmtPrice(n){return n.toLocaleString('ru-RU')+' ₽';}
+if(location.protocol==='https:'||location.protocol==='http:'){
+  fetch('catalog.json').then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&Array.isArray(j.items)){
+      j.items.forEach(it=>{if(it&&it.id)PRICE[it.id]=parsePrice(it.price);});
+      updatePrice();
+    }
+  }).catch(()=>{});
+}
+function updatePrice(){
+  const c=CPUS[+cpu.value]||CPUS[0];
+  const g=GPUS[+gpu.value]||GPUS[0];
+  const p=(+psu.value>=0)?PSUS[+psu.value]:null;
+  const pc=(c.id&&PRICE[c.id]!==undefined)?PRICE[c.id]:null;
+  const pg=(g.id&&PRICE[g.id]!==undefined)?PRICE[g.id]:null;
+  const pp=(p&&p.id&&PRICE[p.id]!==undefined)?PRICE[p.id]:null;
+  $('pcpu').textContent=pc===null?'—':fmtPrice(pc);
+  $('pgpu').textContent=g.id?(pg===null?'—':fmtPrice(pg)):'0 ₽ (встроенная)';
+  $('ppsu').textContent=p?(pp===null?'—':fmtPrice(pp)):'—';
+  const have=[pc,pg,pp].filter(v=>v!==null);
+  $('ptotal').textContent=have.length?fmtPrice(have.reduce((a,b)=>a+b,0)):'—';
+  const hint=$('pricehint');
+  if(!Object.keys(PRICE).length){hint.textContent='Цены подтягиваются из catalog.json: откройте сайт онлайн — и блок посчитается.';}
+  else if(pc===null||pg===null||(p&&pp===null)){hint.textContent='Часть позиций не нашлась в каталоге по id — итог посчитан по найденным. Цены ориентировочные, сверяйте в магазине.';}
+  else{hint.textContent='Цены — ориентировочные, из каталога. Финальную цену сверяйте в магазине.';}
+}
+
 
 function pl(n,forms){const m10=n%10,m100=n%100;return forms[(m10===1&&m100!==11)?0:(m10>=2&&m10<=4&&(m100<10||m100>=20))?1:2];}
 function compatChecks(c){
   const box=$('checks');
-  const row=(ok,msg)=>{const d=el('div','bcheck '+(ok===true?'ok':ok===false?'bad':''));d.append(el('span','st',ok===true?'✓':ok===false?'✗':'—'));d.append(el('span',null,msg));box.append(d)};
+  const log=[];
+  const row=(ok,msg)=>{log.push({ok:ok,msg:msg});const d=el('div','bcheck '+(ok===true?'ok':ok===false?'bad':''));d.append(el('span','st',ok===true?'✓':ok===false?'✗':'—'));d.append(el('span',null,msg));box.append(d)};
   const mb=(+mbEl.value>=0)?MB[+mbEl.value]:null;
   const r=(+ramEl.value>=0)?RAM[+ramEl.value]:null;
   const drv=(+driveEl.value>=0)?STOR[+driveEl.value]:null;
@@ -296,7 +355,7 @@ function compatChecks(c){
     else{row(true,'Видеокарта: '+gdl+' мм при лимите корпуса '+glim+' мм.');}
   }
   if(c.id==='i5-12400f'&&+gpu.value===0){row(false,'У i5-12400F нет встроенной графики — без видеокарты изображения не будет.');}
-  if(!cl){row(null,'Кулер не выбран — берётся допущение «воздушная башня».');if(c.id==='r5-7600x'||c.id==='r7-7800x3d'||c.id==='i5-14600k'){row(null,'У '+c.n+' охлаждения в комплекте нет — кулер обязателен.');}}
+  if(!cl){row(null,'Кулер не выбран — берётся допущение «воздушная башня».');if(c.id==='r5-7600x'||c.id==='r7-7800x3d'||c.id==='r7-9800x3d'||c.id==='i5-14600k'){row(null,'У '+c.n+' охлаждения в комплекте нет — кулер обязателен.');}}
   else{
     const sOk=cl.soc.indexOf(cs)>=0;
     if(cs==='LGA1851'&&!sOk){row(null,'Крепёж под LGA1851 у кулеров не сверён — уточните в карточке кулера.');}
@@ -316,6 +375,17 @@ function compatChecks(c){
     else if(mb.sata===0){row(false,'SATA-портов на плате нет — SATA-накопитель не подключить.');}
     else{row(mb.sata>0,'SATA-порты на плате есть ('+mb.sata+' шт.).');}
   }else{row(null,'Накопитель проверяется вместе с материнской платой.');}
+  if(cl&&cf){
+    if(cl.kind==='СЖО'){
+      if(cl.rad&&cf.rad){const rOk=cl.rad<=cf.rad;row(rOk,rOk?('СЖО: радиатор '+cl.rad+' мм влезает в '+cf.n+' (поддерживается до '+cf.rad+' мм).'):('СЖО: радиатор '+cl.rad+' мм не влезет в '+cf.n+' (поддерживается до '+cf.rad+' мм).'));}
+      else if(cl.rad){row(null,'Радиатор СЖО '+cl.rad+' мм: у корпуса '+cf.n+' максимальная длина радиатора не сверена — уточните в карточке корпуса.');}
+      else{row(null,'Длина радиатора СЖО не сверена — уточните в карточке кулера.');}
+    }else{
+      const cOk=+cl.h<=+cf.coolH;
+      row(cOk,cOk?('Кулер: высота '+cl.h+' мм влезает в '+cf.n+' (до '+cf.coolH+' мм).'):('Кулер: высота '+cl.h+' мм выше максимума корпуса '+cf.n+' ('+cf.coolH+' мм) — не закроется боковая крышка.'));
+    }
+  }else if(cl&&!cf){row(null,'Габариты кулера проверяются, когда выбран корпус.');}
+  return log;
 }
 
 function calc(){
@@ -387,6 +457,7 @@ function calc(){
   $('linkgpu').href=catLink(g.id);
   $('linkpsu').href=catLink(chosen?chosen.id:null);
   $('linkpsu').style.visibility=chosen&&chosen.id?'visible':'hidden';
+  updatePrice();
   $('cfg').dataset.ready='1';
 }
 
@@ -398,8 +469,9 @@ function buildLink(pure){
       .filter(k=>k==='cpu'||k==='gpu'||+$(IDS[k]).value>=0)
       .map(k=>k+'='+$(IDS[k]).value);
     u.search='?'+parts.join('&');
+    u.hash='';
     if(!pure)history.replaceState(null,'',u.pathname+u.search);
-    return u.pathname+u.search;
+    return u.href;
   }catch(e){return ''}
 }
 function fallbackCopy(text){
@@ -438,15 +510,14 @@ function buildText(){
   if(+coolEl.value>=0)lines.push('• Кулер: '+COOL[+coolEl.value].n);
   lines.push('Потребление: '+$('rload').textContent+' под нагрузкой, '+$('rpeak').textContent+' пик, '+$('rtotal').textContent+' с запасом 20% на апгрейд.');
   lines.push('Рекомендуемая мощность БП: от '+$('rrec').textContent+'.');
-  lines.push('Ссылка на сборку: '+location.origin+buildLink(true));
+  lines.push('Ссылка на сборку: '+buildLink(true));
   return lines.join('\n');
 }
 $('copy').addEventListener('click',()=>{
   copyText(buildText(),ok=>{showToast(ok?'Сборка скопирована':'Не удалось скопировать')});
 });
 $('savelink').addEventListener('click',()=>{
-  const path=buildLink(true);
-  const full=location.origin+path;
+  const full=buildLink(true);
   copyText(full,ok=>{showToast(ok?'Ссылка на сборку скопирована':'Не удалось скопировать')});
 });
 $('reset2').addEventListener('click',()=>{
@@ -454,6 +525,46 @@ $('reset2').addEventListener('click',()=>{
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   calc();
 });
+$('pick').addEventListener('click',()=>{
+  if(!Object.keys(PRICE).length){showToast('Цены ещё не загрузились');return;}
+  let gi=-1,gw=-1;
+  GPUS.forEach((g,i)=>{if(g.w>gw){gw=g.w;gi=i;}});
+  let ci=-1,cp=Infinity;
+  CPUS.forEach((c,i)=>{const pr=(c.id&&PRICE[c.id]!==undefined)?PRICE[c.id]:null;if(pr!==null&&pr<cp){cp=pr;ci=i;}});
+  if(ci<0){showToast('Цены процессоров не найдены в каталоге');return;}
+  const g=GPUS[gi];
+  let pi=-1,pp=Infinity;
+  PSUS.forEach((p,i)=>{
+    if(p.w<g.rec)return;
+    if(is16pin(g)&&!p.atx3)return;
+    const pr=(p.id&&PRICE[p.id]!==undefined)?PRICE[p.id]:null;
+    if(pr!==null&&pr<pp){pp=pr;pi=i;}
+  });
+  if(pi<0){showToast('Подходящий блок питания не найден');return;}
+  cpu.value=String(ci);gpu.value=String(gi);psu.value=String(pi);
+  calc();
+  showToast('Подобрано: '+g.n+', '+CPUS[ci].n+' и '+PSUS[pi].n);
+});
+$('checkbtn').addEventListener('click',()=>{
+  const log=compatChecks(CPUS[+cpu.value]||CPUS[0]);
+  const list=$('clist');list.textContent='';
+  let ok=0,bad=0,info=0;
+  log.forEach(r=>{
+    if(r.ok===true)ok++;else if(r.ok===false)bad++;else info++;
+    const d=el('div','bcheck '+(r.ok===true?'ok':r.ok===false?'bad':''));
+    d.append(el('span','st',r.ok===true?'✓':r.ok===false?'✗':'—'));
+    d.append(el('span',null,r.msg));
+    list.append(d);
+  });
+  const sum=$('csum');
+  sum.textContent='Проверок: '+log.length+'. Без замечаний: '+ok+(bad?', требуют внимания: '+bad:'')+(info?', нужны уточнения: '+info:'')+'.';
+  sum.style.color=bad?'var(--warn)':'var(--good)';
+  $('cmodal').classList.add('open');
+});
+const closeChecks=function(){$('cmodal').classList.remove('open');};
+$('cclose').addEventListener('click',closeChecks);
+$('cmodal').addEventListener('click',function(e){if(e.target===$('cmodal'))closeChecks();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChecks();});
 function loadFromUrl(){
   try{
     const u=new URL(location.href);

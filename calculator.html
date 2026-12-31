@@ -4,9 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор мощности блока питания — ПК-Инструменты</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230f1420%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2720%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%2025h8M16%2020v5%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="Калькулятор мощности блока питания: расчёт потребления и пика ПК с запасом на разгон, старение и апгрейд, подбор подходящих моделей БП.">
+<meta property="og:title" content="Калькулятор мощности блока питания — ПК-Инструменты">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:description" content="Расчёт потребления и пика ПК с запасом на разгон, старение и апгрейд, подбор подходящих моделей БП.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonfromearth.github.io/pc-tools/calculator.html">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
-[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8}
+:root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--accent-ink:#06231d;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
+[data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8;--accent-ink:#ffffff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
@@ -26,7 +38,7 @@ a{color:var(--accent2)}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
 .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--accent);color:#06231d;font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink)font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .btn.ghost:hover{border-color:var(--accent2)}
@@ -55,13 +67,16 @@ footer b{color:var(--text)}
 fieldset{border:1px solid var(--border);border-radius:12px;padding:14px 16px 16px;margin:0 0 16px}
 legend{color:var(--accent);font-weight:700;font-size:14px;padding:0 6px}
 .row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;margin:10px 0}
+.row{grid-template-columns:190px minmax(0,1fr) auto}
+.row .catlink{justify-self:start;margin-left:0}
+@media (max-width:640px){.row{grid-template-columns:1fr;gap:4px;align-items:start}.row label{font-size:13px}select,input[type=number]{font-size:16px}}
 .row label{color:var(--muted);font-size:14px}
 select,input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
 select:hover,input:hover{border-color:var(--accent2)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
 .seg button:hover{color:var(--text)}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:#06231d;font-weight:700}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)font-weight:700}
 .chk{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);cursor:pointer;transition:border-color .2s}
 .chk:hover{border-color:var(--accent2)}
 .chk input{accent-color:var(--accent);margin:0}
@@ -98,7 +113,7 @@ td b{color:var(--accent)}
 .convout b{color:var(--accent)}
 .sticky{position:sticky;top:74px}
 @media (max-width:900px){.sticky{position:static}}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06231d;font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink)font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 .toast.show{opacity:1}
 @media print{.top,.tbtn,.btn,.presets{display:none}body{background:#fff;color:#000}}
 /* --- Общая шапка с навигацией --- */
@@ -128,6 +143,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
  .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 }
 </style>
+<script src="layout.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -186,23 +202,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 <fieldset>
 <legend>Запас и настройки</legend>
-<div class="row"><label>Разгон (добавка к CPU/GPU)</label><div class="seg" id="segoc">
-<button type="button" data-v="0" class="on">0%</button>
-<button type="button" data-v="0.10">10%</button>
-<button type="button" data-v="0.20">20%</button>
-<button type="button" data-v="0.35">35%</button>
+<div class="row"><label>Разгон (добавка к CPU/GPU)</label><div class="seg" id="segoc" role="group" aria-label="Разгон (добавка к CPU/GPU)">
+<button type="button" data-v="0" class="on" aria-pressed="true">0%</button>
+<button type="button" aria-pressed="false" data-v="0.10">10%</button>
+<button type="button" aria-pressed="false" data-v="0.20">20%</button>
+<button type="button" aria-pressed="false" data-v="0.35">35%</button>
 </div></div>
-<div class="row"><label>Старение БП (потеря мощности)</label><div class="seg" id="segage">
-<button type="button" data-v="0" class="on">новый</button>
-<button type="button" data-v="0.05">~3 года</button>
-<button type="button" data-v="0.10">~5 лет</button>
-<button type="button" data-v="0.15">8+ лет</button>
+<div class="row"><label>Старение БП (потеря мощности)</label><div class="seg" id="segage" role="group" aria-label="Старение БП (потеря мощности)">
+<button type="button" data-v="0" class="on" aria-pressed="true">новый</button>
+<button type="button" aria-pressed="false" data-v="0.05">~3 года</button>
+<button type="button" aria-pressed="false" data-v="0.10">~5 лет</button>
+<button type="button" aria-pressed="false" data-v="0.15">8+ лет</button>
 </div></div>
-<div class="row"><label>Запас на апгрейд</label><div class="seg" id="segres">
-<button type="button" data-v="0.10">10%</button>
-<button type="button" data-v="0.20" class="on">20%</button>
-<button type="button" data-v="0.30">30%</button>
-<button type="button" data-v="0.50">50%</button>
+<div class="row"><label>Запас на апгрейд</label><div class="seg" id="segres" role="group" aria-label="Запас на апгрейд">
+<button type="button" aria-pressed="false" data-v="0.10">10%</button>
+<button type="button" data-v="0.20" class="on" aria-pressed="true">20%</button>
+<button type="button" aria-pressed="false" data-v="0.30">30%</button>
+<button type="button" aria-pressed="false" data-v="0.50">50%</button>
 </div></div>
 <div class="row"><label for="psuff">Форм-фактор БП</label><select id="psuff">
 <option value="atx" selected>ATX — стандартный корпус</option>
@@ -299,6 +315,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="rline"><span>Итог с запасом и старением</span><b id="rtotal" aria-live="polite">— Вт</b></div>
 <div class="rbig"><div class="lab">Рекомендуемая мощность БП</div><div class="val" id="rrec" aria-live="polite">— Вт</div></div>
 <div class="nominals" id="nominals"></div>
+<div class="mini" id="headroom" aria-live="polite" style="margin-top:8px"></div>
 <div class="mini" id="warn" style="margin-top:10px;color:var(--warn)"></div>
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать расчёт</button>
@@ -363,9 +380,10 @@ CPUS.forEach((c,i)=>{const o=el('option',null,c.n+' — '+c.w+' Вт');o.value=i
 GPUS.forEach((g,i)=>{const o=el('option',null,g.n+(g.w?' — '+g.w+' Вт':''));o.value=i;gpu.append(o)});
 gpu.value=5;
 function segGet(box){return +box.querySelector('.on').dataset.v}
-function segSet(box,v){box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v))}
+function segSet(box,v){box.querySelectorAll('button').forEach(b=>{const on=+b.dataset.v===+v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('.seg').forEach(box=>segSet(box,segGet(box)));
 document.querySelectorAll('.seg').forEach(box=>box.addEventListener('click',e=>{
-const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc()}));
+const b=e.target.closest('button');if(!b)return;segSet(box,b.dataset.v);calc()}));
 function calc(){
 const c=CPUS[+cpu.value]||CPUS[0];
 const g=GPUS[+gpu.value]||GPUS[0];
@@ -387,17 +405,25 @@ $('rload').textContent=Math.round(load)+' Вт';
 $('rpeak').textContent=Math.round(peak)+' Вт';
 $('rtotal').textContent=Math.round(total)+' Вт';
 $('rrec').textContent=rec>1600?'1600+ Вт':rec+' Вт';
+const hr=$('headroom');
+if(hr){
+const spare=rec>1600?0:Math.round(rec-total);
+hr.textContent=rec>1600?'Запас на апгрейд не считается: нагрузка выше 1600 Вт.':
+(spare>=250?'Запас сверх выбранного резерва — около '+spare+' Вт: хватит на замену видеокарты на класс выше, апгрейд без нового блока.':
+(spare>=100?'Запас сверх выбранного резерва — около '+spare+' Вт: на заметный апгрейд видеокарты может не хватить, рассмотрите блок на ступень выше.':
+'Блок подобран впритык: сверх выбранного резерва запаса почти нет ('+spare+' Вт) — задайте запас на апгрейд 20–30% или возьмите блок мощнее.'));}
 const box=$('nominals');box.textContent='';
 NOM.forEach(n=>{const ch=el('span','chip'+(n===rec?' hit':''),n+' Вт');box.append(ch)});
 const warn=$('warn');warn.textContent='';
 if(rec>1600)warn.textContent='Нагрузка выше 1600 Вт: рассмотрите два блока или серверный БП.';
 if($('psuff').value==='sfx'||$('psuff').value==='sfxl')if(rec>850)warn.textContent='В форм-факторе SFX модели на '+rec+' Вт редкость — проверьте корпуса и блоки заранее.';
 if(!custom&&g.rec&&rec===g.rec&&g.rec>total)warn.textContent='Мощность поднята до рекомендации производителя видеокарты ('+g.rec+' Вт).';
+const connNow=$('conn').value;
 const cw=$('connwarn');
-if(!custom&&(g.conn==='12v2x6'||g.conn==='12vhpwr')){cw.textContent='Для этой видеокарты нужен разъём 16-pin ('+(g.conn==='12v2x6'?'12V-2x6':'12VHPWR')+') — берите блок стандарта ATX 3.0/3.1 со штатным кабелем 16-pin.';cw.style.display='';}
+if(connNow==='12v2x6'||connNow==='12vhpwr'){cw.textContent='Для этой видеокарты нужен разъём 16-pin ('+(connNow==='12v2x6'?'12V-2x6':'12VHPWR')+') — берите блок стандарта ATX 3.0/3.1 со штатным кабелем 16-pin.';cw.style.display='';}
 else{cw.textContent='';cw.style.display='none';}
 const grid=$('psugrid');grid.textContent='';
-const connNow=(!custom&&g.conn)?g.conn:$('conn').value;const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600&&((connNow==='12v2x6'||connNow==='12vhpwr')?p.atx3:true)).sort((a,b)=>a.w-b.w).slice(0,4);
+const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600&&((connNow==='12v2x6'||connNow==='12vhpwr')?p.atx3:true)).sort((a,b)=>a.w-b.w).slice(0,4);
 if(!fit.length){grid.append(el('p','mini','Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.'))}
 fit.forEach(p=>{const d=el('div','psu');d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
 const a=el('a',null,'Смотреть в каталоге →');a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});
@@ -466,7 +492,7 @@ cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
 return ok}
 
 /* ссылка на расчёт */
-function segApply(box,v){const btn=[...box.querySelectorAll('button')].find(b=>+b.dataset.v===+v);if(btn){box.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');return true}return false}
+function segApply(box,v){const ok=[...box.querySelectorAll('button')].some(b=>+b.dataset.v===+v);if(ok){segSet(box,v);return true}return false}
 function selValid(sel,v){return [...sel.options].some(o=>o.value===v)?v:null}
 function fieldsState(){return{
 c:cpu.value,g:gpu.value,n:$('conn').value,cw:$('customw').value,
@@ -505,6 +531,5 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 else{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')}});
 if(!loadFromUrl())calc();
 </script>
-<script src="layout.js"></script>
 </body>
 </html>

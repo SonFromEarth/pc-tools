@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Пять практических гайдов по выбору комплектующих: монитор, процессор, видеокарта, блок питания и сборка ПК с нуля — без рекламы, с примерами из каталога.">
+<meta property="og:title" content="Гайды — ПК-Инструменты">
+<meta property="og:description" content="Пять практических гайдов по выбору комплектующих: монитор, процессор, видеокарта, блок питания и сборка ПК с нуля — без рекламы, с примерами из каталога.">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonfromearth.github.io/pc-tools/guides.html">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 <title>Гайды — ПК-Инструменты</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230f1420%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2720%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%2025h8M16%2020v5%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
   --bg:#0b0e14; --panel:#121722; --panel2:#1a2130; --line:#26304a;
@@ -181,7 +193,8 @@ footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--dim); 
 #totop{position:fixed; right:16px; bottom:16px; padding:10px 16px; border-radius:999px; border:1px solid var(--line);
   background:var(--chip); color:var(--text); font-size:14px; cursor:pointer; opacity:0; visibility:hidden; transition:.2s; z-index:50}
 #totop.show{opacity:1; visibility:visible}
-h3{scroll-margin-top:64px}
+h3{scroll-margin-top:84px}
+@media(max-width:640px){h3{scroll-margin-top:120px}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media print{#totop,.toc{display:none}}
@@ -215,6 +228,7 @@ html{scroll-behavior:smooth}
 .ref-table th{position:static; white-space:nowrap}
 .cmp-table th,.cmp-table th:first-child,.cmp-table td:first-child{background:var(--panel-solid)}
 </style>
+<script src="layout.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -614,7 +628,6 @@ function onScroll(){ top.classList.toggle('show', window.scrollY>400); }
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 })();
 </script>
-<script src="layout.js"></script>
 
 <script>
 (() => {
