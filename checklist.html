@@ -112,6 +112,17 @@ button.reset:hover{color:var(--text)}
 <label class="item"><input type="checkbox" data-s="4" data-id="4-10"><span>Уложите кабели в стороне от лопастей и решётки радиатора — чтобы поток воздуха шёл свободно и ничего не задевало</span></label>
 <label class="item"><input type="checkbox" data-s="4" data-id="4-11"><span>Включите питание и послушайте машину на ровном шуме без треска и гула — чтобы убедиться, что чистка удалась и всё встало на свои места</span></label>
 </section>
+
+<section class="card" id="quiz-sec"><h2>Проверьте себя</h2><p class="sub">Двенадцать коротких вопросов по сборке и обслуживанию. Отвечаете — идёт следующий вопрос, в конце покажем результат. Викторину можно пройти заново в любой момент.</p>
+<div id="quiz"></div>
+</section>
+<style>
+#quiz p{margin:10px 0}
+#quiz p:first-of-type{color:var(--muted);font-size:14px}
+#quiz button{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px;margin:8px 0;cursor:pointer;font:inherit;font-size:15px}
+#quiz button:hover{border-color:var(--accent)}
+</style>
+<script src="quiz.js"></script>
 </main>
 
 <script>
