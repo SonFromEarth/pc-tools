@@ -20,11 +20,14 @@ body{background:var(--bg);color:var(--text);font:16px/1.65 "PT Sans",Arial,sans-
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:820px;margin:0 auto;padding:0 20px}
-header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0}
-.nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px 0}
-.nav .logo{font-weight:700;font-size:18px;color:var(--text);margin-right:12px}
-.nav a:not(.logo){color:var(--muted)}
-.nav a:not(.logo):hover{color:var(--text)}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-top:12px;padding-bottom:12px}
+.topbar .logo{font-weight:700;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
+.topbar .logo span{color:var(--accent)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 14px}
+.topbar nav a{color:var(--muted);font-size:15px;text-decoration:none}
+.topbar nav a:hover{color:var(--text)}
+.topbar nav a.on{color:var(--accent);font-weight:700}
 main{padding:32px 0 48px}
 h1{font-size:32px;line-height:1.25;margin-bottom:14px}
 h2{font-size:24px;margin:34px 0 12px}
@@ -45,11 +48,13 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;p
 summary{cursor:pointer;font-weight:700}
 footer{border-top:1px solid var(--line);background:var(--panel);margin-top:40px}
 footer .wrap{padding:20px 20px;color:var(--muted);font-size:14px}
+footer .foot-links a{color:var(--accent);margin-right:16px;white-space:nowrap}
+footer .foot-note{padding-top:0}
 @media(max-width:640px){h1{font-size:26px}h2{font-size:21px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap nav"><a class="logo" href="index.html">ПК-Инструменты</a><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="guides.html">Гайды</a><a href="glossary.html">Глоссарий</a><a href="faq.html">FAQ</a></nav></header>
+<header class="topbar"><div class="wrap"><a class="logo" href="index.html">ПК<span>ИНСТРУМЕНТЫ</span></a><nav><a href="index.html">Главная</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="catalog.html">Каталог</a><a href="builds.html">Сборки</a><a href="guides.html" class="on">Гайды</a><a href="glossary.html">Словарь</a><a href="checklist.html">Чек-лист</a><a href="faq.html">FAQ</a></nav></div></header>
 <main class="wrap">
 
 <h1>Сборка ПК под RX 9070 XT в 2026 году</h1>
@@ -97,6 +102,6 @@ footer .wrap{padding:20px 20px;color:var(--muted);font-size:14px}
 <a class="btn ghost" href="guides.html">Другие гайды →</a></div>
 
 </main>
-<footer><div class="wrap">ПК-Инструменты — каталог комплектующих, конфигуратор ПК и калькулятор мощности блока питания. <a href="sitemap.xml">Карта сайта</a></div></footer>
+<footer><div class="wrap foot-links"><a href="index.html">Главная</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="catalog.html">Каталог</a><a href="builds.html">Сборки</a><a href="guides.html">Гайды</a><a href="glossary.html">Словарь</a><a href="checklist.html">Чек-лист</a><a href="faq.html">FAQ</a><a href="sitemap.xml">Карта сайта</a></div><div class="wrap foot-note">ПК-Инструменты — каталог комплектующих, конфигуратор ПК и калькулятор мощности блока питания.</div></footer>
 </body>
 </html>
