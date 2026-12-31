@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовые сборки ПК — ПК-Инструменты</title>
+<meta name="description" content="Четыре готовых конфигурации ПК: офисная, игровая 1080p, игровая 1440p и топовая. Все детали из каталога сайта, цены и суммы посчитаны.">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b26; --panel2:#1c2331; --border:#2a3244;
+  --text:#e6e9f0; --muted:#9aa4b5; --accent:#4cc2ff; --accent2:#3ddc97;
+  --warn:#f0b429;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "PT Sans",Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+
+/* Навигация */
+nav{background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;gap:6px;align-items:center;height:52px;overflow-x:auto;scrollbar-width:none}
+nav .brand{font-weight:bold;color:var(--text);margin-right:10px;white-space:nowrap}
+nav .brand span{color:var(--accent)}
+nav a{color:var(--muted);padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:var(--text);background:var(--panel2);text-decoration:none}
+nav a.active{color:var(--accent);background:var(--panel2)}
+
+/* Hero */
+.hero{padding:40px 0 10px}
+.hero .lead{font-size:18px;color:var(--muted);max-width:640px}
+.hero-grid{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.hero-grid > div{flex:1 1 340px}
+figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}
+figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+
+/* Плашка про цены */
+.note{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--warn);
+  border-radius:10px;padding:12px 16px;margin:22px 0;color:var(--muted);font-size:15px}
+.note b{color:var(--text)}
+
+/* Сборка */
+.build{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:24px;margin:26px 0;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.build.show{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.build{opacity:1;transform:none;transition:none}}
+.badge{display:inline-block;background:rgba(76,194,255,.12);color:var(--accent);
+  border:1px solid rgba(76,194,255,.35);padding:3px 12px;border-radius:999px;
+  font-size:14px;font-weight:bold;margin-bottom:10px}
+.badge.green{background:rgba(61,220,151,.1);color:var(--accent2);border-color:rgba(61,220,151,.35)}
+.build p.short{color:var(--muted)}
+
+/* Таблица */
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--panel2)}
+td.price{white-space:nowrap;color:var(--text)}
+.btn{display:inline-block;background:rgba(76,194,255,.12);border:1px solid rgba(76,194,255,.4);
+  color:var(--accent);padding:5px 12px;border-radius:8px;font-size:14px;white-space:nowrap;
+  transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(76,194,255,.22);border-color:var(--accent);text-decoration:none}
+.total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:14px}
+.total .sum{font-size:24px;font-weight:bold;color:var(--accent2)}
+.why{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border)}
+.why h4{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.why ul{list-style:none}
+.why li{position:relative;padding-left:20px;margin-bottom:6px;color:var(--muted)}
+.why li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+/* FAQ */
+.faq{margin:40px 0}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  margin-bottom:10px;padding:0 16px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:bold}
+.faq details[open]{padding-bottom:12px}
+.faq p{color:var(--muted);margin:0}
+
+footer{border-top:1px solid var(--border);margin-top:40px;padding:20px 0 30px;color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  h1{font-size:27px}
+  .hero{padding-top:28px}
+  .build{padding:18px}
+  .total .sum{font-size:21px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">ПК-<span>Инструменты</span></a>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="build.html">Конфигуратор</a>
+    <a href="guides.html">Гайды</a>
+    <a href="builds.html" class="active">Сборки</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Готовые сборки ПК</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">Четыре конфигурации под разные задачи и бюджет. Все детали — только из каталога сайта, суммы посчитаны по ценам каталога, совместимость проверена.</p>
+        <p class="lead">Нажмите «Открыть в каталоге» у любой детали — откроется её карточка с характеристиками и ссылками.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Схема собранного системного блока">
+          <rect x="8" y="8" width="344" height="224" rx="10" fill="#1c2331" stroke="#2a3244" stroke-width="2"/>
+          <rect x="36" y="30" width="200" height="170" rx="6" fill="#232c3f" stroke="#3a4661" stroke-width="2"/>
+          <rect x="48" y="44" width="70" height="70" rx="5" fill="#2b3750" stroke="#4cc2ff" stroke-width="2"/>
+          <rect x="56" y="52" width="54" height="30" rx="3" fill="#3a4661" stroke="#4cc2ff" stroke-width="1.5"/>
+          <rect x="250" y="120" width="80" height="26" rx="4" fill="#3a4661" stroke="#3ddc97" stroke-width="2"/>
+          <rect x="250" y="60" width="34" height="34" rx="4" fill="#2b3750" stroke="#3ddc97" stroke-width="2"/>
+          <rect x="36" y="216" width="140" height="14" rx="4" fill="#2b3750" stroke="#4a5674" stroke-width="1.5"/>
+          <rect x="150" y="50" width="16" height="120" rx="6" fill="#2b3750" stroke="#f0b429" stroke-width="1.5"/>
+          <rect x="250" y="150" width="80" height="16" rx="3" fill="#2b3750" stroke="#4cc2ff" stroke-width="1.5"/>
+          <g font-size="11" fill="#9aa4b5" font-family="PT Sans, Arial, sans-serif">
+            <text x="256" y="136" fill="#3ddc97">Видеокарта</text>
+            <text x="56" y="98" fill="#4cc2ff">Кулер</text>
+            <text x="126" y="60" fill="#f0b429" transform="rotate(90 126 60)">Память</text>
+            <text x="40" y="212" fill="#4cc2ff">Блок питания</text>
+            <text x="256" y="163" fill="#4cc2ff">SSD</text>
+          </g>
+        </svg>
+        <figcaption>Из чего состоит системный блок</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>Важно о ценах.</b> Суммы посчитаны по ценам каталога сайта на момент последнего обновления — это ориентир, а не оферта. Перед покупкой сверяйте актуальную цену в карточке товара.
+  </div>
+
+  <div id="builds"></div>
+
+  <section class="faq">
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Почему нет сборки за 30 000 ₽?</summary>
+      <p>В каталоге сайта нет процессора со встроенной графикой дешевле Ryzen 5 7600 (22 990 ₽) и платы дешевле 7 990 ₽ — честная минимальная сборка из наших товаров начинается примерно от 49 000 ₽. Называть «сборкой за 30 000» комплект, которого не существует в каталоге, было бы обманом.</p>
+    </details>
+    <details>
+      <summary>Монитор, мышь и клавиатура включены?</summary>
+      <p>Нет, во всех сборках указан только системный блок. Мониторы, мыши и клавиатуры есть в каталоге — их удобно докупить отдельно, подобрав под оставшийся бюджет.</p>
+    </details>
+    <details>
+      <summary>Можно заменить деталь в сборке?</summary>
+      <p>Да. Каждая позиция ведёт в каталог — можно открыть похожий товар и посмотреть его совместимость с остальным. Проверять сокет процессора и платы, тип памяти и максимальную длину видеокарты в корпусе. Полный порядок действий есть в чек-листе сборки.</p>
+    </details>
+  </section>
+
+  <footer>
+    ПК-Инструменты · Сборки составлены из товаров каталога, цены ориентировочные. Есть вопросы — откройте <a href="faq.html">FAQ</a>.
+  </footer>
+</div>
+
+<script>
+const BUILDS = [{"key": "office", "title": "Офис и учёба", "budget": "до 50 000 ₽", "short": "Без видеокарты: графика встроена в процессор. Работы, браузер, фильмы, офисные задачи и лёгкие игры.", "ids": [["r5-7600", "cpu"], ["asus-prime-a620m-k", "mb"], ["ram-04", "ram"], ["ssd-01", "storage"], ["pf550", "psu"], ["case-05", "case"]], "extras": [["Кулер", "Боксовый в комплекте с Ryzen 5 7600", 0]], "why": ["Кулер покупать не нужно: у Ryzen 5 7600 боксовый в комплекте, TDP всего 65 Вт.", "Плата ASUS PRIME A620M-K — mATX с двумя слотами DDR5: для 16 ГБ двумя планками этого достаточно.", "БП 550 Вт с большим запасом: вся система без видеокарты потребляет меньше 150 Вт.", "Корпус mATX — компактный, под плату того же формата."], "rows": [{"cat": "Процессор", "n": "AMD Ryzen 5 7600", "price": 22990, "id": "r5-7600"}, {"cat": "Мат. плата", "n": "ASUS PRIME A620M-K", "price": 7990, "id": "asus-prime-a620m-k"}, {"cat": "Память", "n": "G.Skill Ripjaws S5 DDR5 16GB (2x8) 5600", "price": 5990, "id": "ram-04"}, {"cat": "Накопитель", "n": "Kingston NV2 500 ГБ", "price": 3790, "id": "ssd-01"}, {"cat": "Блок питания", "n": "DeepCool PF550", "price": 4490, "id": "pf550"}, {"cat": "Корпус", "n": "Aerocool Bolt Mini", "price": 3990, "id": "case-05"}, {"cat": "Кулер", "n": "Боксовый в комплекте с Ryzen 5 7600", "price": 0, "id": null}], "total": 49240}, {"key": "fhd", "title": "Игровая 1080p", "budget": "до 70 000 ₽", "short": "Комфортный 1080p на высоких настройках в современных играх. Оптимальная точка входа в игровой ПК.", "ids": [["i5-12400f", "cpu"], ["msi-pro-b760m-p-ddr4", "mb"], ["ram-10", "ram"], ["rx7600", "gpu"], ["ssd-02", "storage"], ["pf550", "psu"], ["cool-03", "cooler"], ["case-05", "case"]], "extras": [], "why": ["Плата на DDR4 экономит заметную сумму против DDR5 — разницы в FPS на 1080p вы практически не увидите.", "RX 7600 холодная и скромная: 165 Вт, один разъём 8-pin, мощный БП не нужен.", "Кулер ID-Cooling SE-214-XT охлаждает 65-ваттный процессор с запасом.", "550 Вт для связки 65 Вт + 165 Вт — с хорошим резервом."], "rows": [{"cat": "Процессор", "n": "Intel Core i5-12400F", "price": 13990, "id": "i5-12400f"}, {"cat": "Мат. плата", "n": "MSI PRO B760M-P DDR4", "price": 9900, "id": "msi-pro-b760m-p-ddr4"}, {"cat": "Память", "n": "G.Skill Ripjaws V DDR4 16GB (2x8) 3200", "price": 3290, "id": "ram-10"}, {"cat": "Видеокарта", "n": "Sapphire Pulse Radeon RX 7600", "price": 26990, "id": "rx7600"}, {"cat": "Накопитель", "n": "Kingston NV3 1 ТБ", "price": 5490, "id": "ssd-02"}, {"cat": "Блок питания", "n": "DeepCool PF550", "price": 4490, "id": "pf550"}, {"cat": "Кулер", "n": "ID-Cooling SE-214-XT", "price": 1590, "id": "cool-03"}, {"cat": "Корпус", "n": "Aerocool Bolt Mini", "price": 3990, "id": "case-05"}], "total": 69730}, {"key": "qhd", "title": "Игровая 1440p", "budget": "до 95 000 ₽", "short": "Честные 1440p на высоких настройках и запас на будущее. Сбалансированная сборка без перекосов.", "ids": [["i5-12400f", "cpu"], ["msi-pro-b760m-p-ddr4", "mb"], ["ram-10", "ram"], ["rx7700xt-asrock", "gpu"], ["ssd-02", "storage"], ["polaris-750", "psu"], ["cool-03", "cooler"], ["case-03", "case"]], "extras": [], "why": ["RX 7700 XT с 12 ГБ памяти тянет 1440p без компромиссов — 8 ГБ здесь уже было бы впритык.", "БП 750 Вт — с запасом сверх рекомендуемых для этой видеокарты ~700 Вт.", "Корпус Zalman S2 продувается с четырёх сторон, охлаждение не станет узким местом.", "16 ГБ DDR4-3200 двумя планками — оптимально для i5-12400F."], "rows": [{"cat": "Процессор", "n": "Intel Core i5-12400F", "price": 13990, "id": "i5-12400f"}, {"cat": "Мат. плата", "n": "MSI PRO B760M-P DDR4", "price": 9900, "id": "msi-pro-b760m-p-ddr4"}, {"cat": "Память", "n": "G.Skill Ripjaws V DDR4 16GB (2x8) 3200", "price": 3290, "id": "ram-10"}, {"cat": "Видеокарта", "n": "ASRock Radeon RX 7700 XT Phantom Gaming", "price": 46990, "id": "rx7700xt-asrock"}, {"cat": "Накопитель", "n": "Kingston NV3 1 ТБ", "price": 5490, "id": "ssd-02"}, {"cat": "Блок питания", "n": "Chieftec Polaris 750W", "price": 7490, "id": "polaris-750"}, {"cat": "Кулер", "n": "ID-Cooling SE-214-XT", "price": 1590, "id": "cool-03"}, {"cat": "Корпус", "n": "Zalman S2", "price": 4990, "id": "case-03"}], "total": 93730}, {"key": "top", "title": "Топовая без компромиссов", "budget": "без ограничений", "short": "Максимум из каталога: 1440p на 165+ Гц и честный 4K, тяжёлые игры и рабочие задачи.", "ids": [["r7-9800x3d", "cpu"], ["gigabyte-b650-aorus-elite", "mb"], ["ram-06", "ram"], ["rtx5080-ventus", "gpu"], ["ssd-08", "storage"], ["pn850m", "psu"], ["cool-06", "cooler"], ["case-07", "case"]], "extras": [], "why": ["Ryzen 7 9800X3D — лучший игровой процессор за счёт 3D V-Cache (96 МБ L3).", "RTX 5080: 360 Вт и 16 ГБ GDDR7 — запас и для 4K, и для будущих игр.", "БП 850 Вт Gold, стандарт ATX 3.1 — ровно по рекомендации NVIDIA для RTX 5080.", "DDR5-6000 — оптимальная частота для Ryzen 9000, две планки по 16 ГБ.", "Кулер Phantom Spirit 120 SE рассчитан на 245 Вт — двухсекционная башня справится с 120-ваттным CPU легко."], "rows": [{"cat": "Процессор", "n": "AMD Ryzen 7 9800X3D", "price": 52990, "id": "r7-9800x3d"}, {"cat": "Мат. плата", "n": "Gigabyte B650 AORUS ELITE AX", "price": 18990, "id": "gigabyte-b650-aorus-elite"}, {"cat": "Память", "n": "G.Skill Flare X5 DDR5 32GB (2x16) 6000", "price": 11990, "id": "ram-06"}, {"cat": "Видеокарта", "n": "MSI GeForce RTX 5080 Ventus", "price": 119990, "id": "rtx5080-ventus"}, {"cat": "Накопитель", "n": "Crucial P3 Plus 2 ТБ", "price": 11990, "id": "ssd-08"}, {"cat": "Блок питания", "n": "DeepCool PN850M", "price": 9490, "id": "pn850m"}, {"cat": "Кулер", "n": "Thermalright Phantom Spirit 120 SE", "price": 3990, "id": "cool-06"}, {"cat": "Корпус", "n": "DeepCool CH510", "price": 7490, "id": "case-07"}], "total": 236920}];
+
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+
+const container = document.getElementById('builds');
+BUILDS.forEach((b, idx) => {
+  const sec = document.createElement('section');
+  sec.className = 'build';
+  sec.id = 's-' + b.key;
+
+  let table = '<div class="table-wrap"><table><thead><tr><th>Компонент</th><th>Модель</th><th>Цена</th><th></th></tr></thead><tbody>';
+  b.rows.forEach(r => {
+    const link = r.id ? '<a class="btn" href="catalog.html?item=' + r.id + '">Открыть в каталоге</a>' : '<span class="muted">в комплекте</span>';
+    table += '<tr><td>' + r.cat + '</td><td>' + r.n + '</td><td class="price">' + fmt(r.price) + '</td><td>' + link + '</td></tr>';
+  });
+  table += '</tbody></table></div>';
+
+  let why = '';
+  if (b.why && b.why.length) {
+    why = '<div class="why"><h4>Почему так</h4><ul>' + b.why.map(w => '<li>' + w + '</li>').join('') + '</ul></div>';
+  }
+
+  sec.innerHTML =
+    '<span class="badge ' + (idx === BUILDS.length - 1 ? 'green' : '') + '">' + b.budget + '</span>' +
+    '<h2>' + b.title + '</h2>' +
+    '<p class="short">' + b.short + '</p>' +
+    table +
+    '<div class="total"><span class="muted">Итог по сборке</span><span class="sum">' + fmt(b.total) + '</span></div>' +
+    why;
+
+  container.appendChild(sec);
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.build').forEach(el => io.observe(el));
+
+/* Самопроверка сумм: выводим в атрибут для теста */
+document.body.setAttribute('data-totals', BUILDS.map(b => b.total).join(','));
+</script>
+</body>
+</html>
