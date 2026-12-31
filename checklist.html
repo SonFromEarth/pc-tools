@@ -64,7 +64,7 @@ button.reset:hover{color:var(--text)}
 </head>
 <body>
 <div id="site-header"></div>
-<main class="wrap"><h1>Чек-лист сборки ПК</h1><p class="sub">Ставьте галочки по ходу работы — прогресс сохраняется в браузере и не пропадёт после закрытия страницы. Слева направо: от подготовки до готового ПК.</p><div class="total-wrap"><span class="total">Готово: <b id="total">0 из 42</b></span><button class="reset" id="reset" type="button">Сбросить всё</button></div><div class="bar big" style="margin-bottom:24px"><i id="bigbar"></i></div><section class="stage" data-sec="0"><div class="stage-h"><h2>1. Подготовка</h2><span class="st" id="st0"></span></div><div class="bar"><i id="bar0"></i></div><label class="item"><input type="checkbox" data-s="0" data-id="0-0"><span>Проверена совместимость: сокет процессора и платы, тип памяти, размеры кулера и видеокарты</span></label>
+<main class="wrap"><h1>Чек-лист сборки ПК</h1><p class="sub">Ставьте галочки по ходу работы — прогресс сохраняется в браузере и не пропадёт после закрытия страницы. Слева направо: от подготовки до готового ПК.</p><div class="total-wrap"><span class="total">Готово: <b id="total">0 из 49</b></span><button class="reset" id="reset" type="button">Сбросить всё</button></div><div class="bar big" style="margin-bottom:24px"><i id="bigbar"></i></div><section class="stage" data-sec="0"><div class="stage-h"><h2>1. Подготовка</h2><span class="st" id="st0"></span></div><div class="bar"><i id="bar0"></i></div><label class="item"><input type="checkbox" data-s="0" data-id="0-0"><span>Проверена совместимость: сокет процессора и платы, тип памяти, размеры кулера и видеокарты</span></label>
 <label class="item"><input type="checkbox" data-s="0" data-id="0-1"><span>Составлен список всех деталей — ничего не докупается по ходу сборки</span></label>
 <label class="item"><input type="checkbox" data-s="0" data-id="0-2"><span>Подготовлено рабочее место: просторный стол, хорошее освещение, лишнее убрано</span></label>
 <label class="item"><input type="checkbox" data-s="0" data-id="0-3"><span>Есть отвёртка с крестовым жалом PH2 (лучше с магнитным наконечником)</span></label>
@@ -84,8 +84,13 @@ button.reset:hover{color:var(--text)}
 </section>
 <section class="stage" data-sec="2"><div class="stage-h"><h2>3. Первый запуск</h2><span class="st" id="st2"></span></div><div class="bar"><i id="bar2"></i></div><label class="item"><input type="checkbox" data-s="2" data-id="2-0"><span>Монитор подключён к видеокарте, а не к материнской плате</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-1"><span>Подключены питание 220 В и клавиатура</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-7"><span>ПК подключён через сетевой фильтр или ИБП и не стоит на полу или ковре</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-2"><span>Включение: вентиляторы крутятся, на экране появилось изображение</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-8"><span>Первый старт на AM5 может идти 1–3 минуты с чёрным экраном — это тренировка памяти DDR5: ждём изображение и не выключаем ПК</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-3"><span>Если экрана нет — ПК выключен и перепроверены память и питание платы</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-9"><span>При чёрном экране проверены индикаторы EZ Debug LED на плате (CPU, DRAM, VGA, BOOT): какой горит, тот узел и подозреваем</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-10"><span>Кабель питания видеокарты (12VHPWR / 12V-2x6) вставлен до щелчка, без зазора и сильного изгиба у разъёма; мощным картам — два отдельных кабеля PCIe</span></label>
+<label class="item"><input type="checkbox" data-s="2" data-id="2-11"><span>Если плата не видит новый процессор — проверены батарейка CMOS и поддержка BIOS Flashback (обновление прошивки без процессора)</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-4"><span>Вход в BIOS: клавиша Del или F2 при старте</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-5"><span>Температура процессора в BIOS в норме: примерно 30–60 °C в простое</span></label>
 <label class="item"><input type="checkbox" data-s="2" data-id="2-6"><span>Вентиляторы крутятся в правильную сторону, поток воздуха через корпус в порядке</span></label>
@@ -94,6 +99,8 @@ button.reset:hover{color:var(--text)}
 <label class="item"><input type="checkbox" data-s="3" data-id="3-1"><span>Сделана загрузочная флешка Windows (Media Creation Tool или Rufus)</span></label>
 <label class="item"><input type="checkbox" data-s="3" data-id="3-2"><span>Windows установлена, системный диск размечен</span></label>
 <label class="item"><input type="checkbox" data-s="3" data-id="3-3"><span>Установлены драйверы: чипсет, видеокарта (NVIDIA или AMD), сеть</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-7"><span>В настройках Windows выставлена частота обновления монитора — иначе экран 144 Гц молча работает на 60 Гц</span></label>
+<label class="item"><input type="checkbox" data-s="3" data-id="3-8"><span>Открыт HWiNFO: все диски и планки видны, температуры в норме — заодно подтверждено, что плёнка с подошвы кулера снята</span></label>
 <label class="item"><input type="checkbox" data-s="3" data-id="3-4"><span>Обновления Windows скачаны и установлены</span></label>
 <label class="item"><input type="checkbox" data-s="3" data-id="3-5"><span>Температуры проверены под нагрузкой: стресс-тест 10–15 минут</span></label>
 <label class="item"><input type="checkbox" data-s="3" data-id="3-6"><span>Установлены игры и программы — ПК готов к работе</span></label>
@@ -139,11 +146,11 @@ function upd(){
     var st=document.getElementById('st'+i);if(st)st.textContent=m+' из '+bs.length;
     var bar=document.getElementById('bar'+i);if(bar)bar.style.width=(bs.length?m/bs.length*100:0)+'%';
   }
-  try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+  try{var st={};boxes.forEach(function(b){if(b.checked)st[b.getAttribute('data-id')]=1});localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
 boxes.forEach(function(b){b.addEventListener('change',upd)});
 document.getElementById('reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()});
-try{var sv=JSON.parse(localStorage.getItem(KEY)||'[]');sv.forEach(function(v,i){if(boxes[i])boxes[i].checked=!!v})}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(sv)){sv.forEach(function(v,i){if(boxes[i])boxes[i].checked=!!v})}else if(sv){boxes.forEach(function(b){if(sv[b.getAttribute('data-id')])b.checked=true})}}catch(e){}
 upd();
 })();
 </script>
