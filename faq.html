@@ -128,6 +128,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .topnav,.sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 }
+
+/* --- Вопросы новичков --- */
+.qbank h3{margin:22px 0 8px;font-size:19px}
+.qbank ol{margin:0;padding-left:26px}
+.qbank li{padding:9px 0;border-bottom:1px dashed var(--border);font-size:15px}
+.qbank li:last-child{border-bottom:none}
+.qbank a.chip{margin-left:6px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.qbank a.chip:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 <script src="layout.js"></script>
 </head>
@@ -170,6 +178,71 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <a class="btn ghost" href="catalog.html">Открыть каталог</a>
 <a class="btn ghost" href="calculator.html">Калькулятор БП</a>
 </div>
+</section>
+
+<section class="section qbank" id="vopros">
+<h2>Вопросы новичков</h2>
+<p class="sub">36 вопросов, которые чаще всего звучат перед первой сборкой, — по шести темам. Возле каждого вопроса отмечена страница сайта, где он разобран подробнее.</p>
+
+<h3>Блок питания</h3>
+<ol start="1">
+<li>Можно ли ставить блок питания впритык по ваттам — что будет, если взять ровно по сумме потребления? <a class="chip" href="calculator.html">калькулятор БП</a></li>
+<li>Что важнее: ватты или сертификат 80 Plus — на что смотреть первым? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Почему блок на 750 Вт «не тянет» карту, хотя по ваттам должно хватать? <a class="chip" href="guides.html">гайды</a></li>
+<li>Один кабель с двумя хвостами или два отдельных — в чём разница для видеокарты? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>Что будет, если блок питания слабее рекомендованного — выключится или сгорит? <a class="chip" href="guides.html">гайды</a></li>
+<li>Как понять, что блок питания пора менять, а не чистить от пыли? <a class="chip" href="guides.html">гайды</a></li>
+</ol>
+
+<h3>Совместимость</h3>
+<ol start="7">
+<li>Встанет ли старая видеокарта в новую материнскую плату — и наоборот? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Как проверить, что процессор, плата и память подходят друг к другу до покупки? <a class="chip" href="build.html">конфигуратор</a></li>
+<li>Что делать, если сокет совпадает, а плата всё равно не видит процессор? <a class="chip" href="guides.html">гайды</a></li>
+<li>Можно ли поставить DDR5 в плату, где написано DDR4 — или это сразу в мусор? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Почему кулер не встаёт на плату, хотя сокет тот же — что я пропустил? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>Как узнать, влезет ли видеокарта в корпус, не собирая всё вживую? <a class="chip" href="build.html">конфигуратор</a></li>
+</ol>
+
+<h3>Память</h3>
+<ol start="13">
+<li>16 ГБ или 32 ГБ — где проходит граница «уже не хватает»? <a class="chip" href="guides.html">гайды</a></li>
+<li>Две планки по 8 ГБ или одна на 16 ГБ — что быстрее и почему? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Почему память работает на 4800 МГц, хотя на коробке написано 6000 — я что-то не включил? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>XMP и EXPO — это разгон? Не лишусь ли я гарантии, если включу профиль? <a class="chip" href="guides.html">гайды</a></li>
+<li>Тайминги CL30 и CL36 — на сколько это реально видно в играх, или только в таблицах? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Можно ли смешивать планки разных производителей, если частота и объём совпадают? <a class="chip" href="build.html">конфигуратор</a></li>
+</ol>
+
+<h3>Охлаждение</h3>
+<ol start="19">
+<li>Как понять, что кулер «башня» влезет в корпус — по какой цифре в характеристиках? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>240 мм или 360 мм СЖО — когда большая реально нужна, а когда это переплата? <a class="chip" href="guides.html">гайды</a></li>
+<li>Почему процессор сбрасывает частоту под нагрузкой — это кулер или термопаста? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Сколько вентиляторов нужно корпусу минимум, чтобы не перегревалось — два, три, пять? <a class="chip" href="build.html">конфигуратор</a></li>
+<li>PWM или DC — что выбрать для вентиляторов, если на плате оба разъёма? <a class="chip" href="glossary.html">словарь</a></li>
+<li>Куда дует вентилятор на выдув — как не перепутать направление при установке? <a class="chip" href="checklist.html">чек-лист</a></li>
+</ol>
+
+<h3>Сборка</h3>
+<ol start="25">
+<li>В каком порядке ставить детали, чтобы не разбирать половину — процессор, кулер, память, плата, карта? <a class="chip" href="guides.html">гайды</a></li>
+<li>Что обязательно проверить в BIOS сразу после первой сборки, до установки Windows? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>Почему ПК не включается после сборки — с чего начать проверку, не вынимая всё обратно? <a class="chip" href="guides.html">гайды</a></li>
+<li>Нужно ли снимать плёнку с подошвы кулера — и что будет, если забыть? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>Как проложить кабели, чтобы не мешали продуву — есть ли порядок, а не просто «красиво»? <a class="chip" href="build.html">конфигуратор</a></li>
+<li>Что делать, если после сборки остался лишний винт — откуда он мог быть? <a class="chip" href="checklist.html">чек-лист</a></li>
+</ol>
+
+<h3>Покупка</h3>
+<ol start="31">
+<li>На чём можно сэкономить в первой сборке, а на чём — нельзя ни в коем случае? <a class="chip" href="guides.html">гайды</a></li>
+<li>Как понять, что «комплект» в магазине — это выгодно, а не просто коробка со скидкой? <a class="chip" href="build.html">конфигуратор</a></li>
+<li>Стоит ли брать блок питания «на вырост» — на 1000 Вт для карты на 300 Вт? <a class="chip" href="calculator.html">калькулятор БП</a></li>
+<li>Б/у видеокарта с гарантией магазина — что проверить до оплаты, кроме внешнего вида? <a class="chip" href="checklist.html">чек-лист</a></li>
+<li>Что должно быть в коробке с видеокартой, а чего там обычно не хватает? <a class="chip" href="guides.html">гайды</a></li>
+<li>Когда выгоднее собирать — сразу всё разом или частями по мере скидок, и что менять первым? <a class="chip" href="build.html">конфигуратор</a></li>
+</ol>
 </section>
 </div>
 
