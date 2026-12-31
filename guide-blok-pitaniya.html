@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как выбрать блок питания — ПК-Инструменты</title>
+<meta name="description" content="Гайд: как выбрать блок питания для ПК — сколько ватт нужно сборке, какая сертификация 80 Plus важна, что такое ATX 3.1 и 12V-2x6, и какие ошибки совершают чаще всего.">
+<!-- ============================================================
+  ШАБЛОН СТАТЬИ ДЛЯ РАЗДЕЛА «ГАЙДЫ» — ПК-Инструменты
+  Как пользоваться (кратко):
+  1) Скопируйте этот файл, назовите по теме, например guide-bp.html.
+  2) Замените места вида [ ... ] на свой текст.
+  3) Блоки .card — это цветные вставки: tldr (коротко), warnc
+     (важно/осторожно), goodc (совет), badc (частая ошибка).
+  4) В «Что дальше» ставьте ссылки на другие гайды и на каталог.
+  5) Дату «Обновлено» меняйте при каждой правке статьи.
+  6) Цены в статьях не фиксируйте: пишите «актуальная цена —
+     в каталоге», чтобы цены на сайте и в гайдах не разъезжались.
+  ============================================================ -->
+<style>
+:root{
+  --bg:#0f1116; --bg2:#161a22; --card:#1b2029; --line:#2a3040;
+  --text:#e8eaf0; --muted:#9aa3b2; --accent:#4da3ff; --accent2:#37c58f;
+  --warn:#f0b429; --danger:#e5734f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.65 "PT Sans",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* шапка */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px}
+.topbar .brand{font-weight:700;letter-spacing:.4px;color:var(--text);margin-right:12px}
+.topbar nav a{color:var(--muted);padding:4px 8px;border-radius:6px}
+.topbar nav a:hover{color:var(--text);background:var(--card);text-decoration:none}
+.topbar nav a[aria-current]{color:var(--accent)}
+/* хлебные крошки */
+.crumbs{color:var(--muted);font-size:14px;margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+.crumbs span{color:var(--muted)}
+/* статья */
+main.wrap{padding-top:8px;padding-bottom:40px}
+.kicker{color:var(--accent2);font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+h2{font-size:22px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin-bottom:6px}
+.lead{font-size:17.5px;color:var(--text)}
+/* карточки-блоки */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;margin:18px 0}
+.card h2{margin-top:4px;font-size:20px}
+.card.tldr{border-left:3px solid var(--accent2)}
+.card.warnc{border-left:3px solid var(--warn)}
+.card.goodc{border-left:3px solid var(--accent2)}
+.card.badc{border-left:3px solid var(--danger)}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);
+  color:var(--muted);border-radius:20px;padding:2px 10px;font-size:13px;margin:0 6px 6px 0}
+/* таблица */
+.tscroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--muted);font-weight:700}
+/* оглавление */
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:22px}
+/* чек-лист */
+.check{list-style:none;padding-left:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;
+  border-radius:2px;border:2px solid var(--accent2)}
+/* CTA */
+.cta{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+  border-radius:12px;padding:18px;margin:26px 0}
+.cta .btn{display:inline-block;background:var(--accent);color:#0b1220;font-weight:700;
+  padding:10px 18px;border-radius:8px;margin:4px 8px 4px 0}
+.cta .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.cta .btn:hover{text-decoration:none;filter:brightness(1.1)}
+/* фокус клавиатуры */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* подвал */
+footer{background:var(--bg2);border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{padding:16px 20px;color:var(--muted);font-size:14px;display:flex;gap:6px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+@media (max-width:600px){h1{font-size:24px}h2{font-size:19px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">ПК-Инструменты</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="build.html">Конфигуратор</a>
+      <a aria-current="page">Гайды</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumbs"><a href="index.html">Главная</a> › <span>Как выбрать блок питания</span></p>
+
+  <span class="kicker">Гайды</span>
+  <h1>Как выбрать блок питания</h1>
+  <p class="meta">Обновлено: 31.12.2026 · 8–10 минут чтения</p>
+
+  <p class="lead">Блок питания — единственная деталь, которую берут «на годы», а выбирают
+  по остаточному принципу. Разбираемся, сколько ватт на самом деле нужно вашей сборке,
+  зачем нужна сертификация 80 Plus и почему экономия на БП обходится дороже всего.</p>
+
+  <div class="toc">
+    <b>Содержание</b>
+    <ol>
+      <li><a href="#tldr">Коротко: главное</a></li>
+      <li><a href="#s1">Сколько ватт нужно</a></li>
+      <li><a href="#s2">Сертификация и качество</a></li>
+      <li><a href="#s3">Кабели, форм-фактор и ATX 3.1</a></li>
+      <li><a href="#mistakes">Частые ошибки</a></li>
+      <li><a href="#next">Что дальше</a></li>
+    </ol>
+  </div>
+
+  <div class="card tldr">
+    <h2 id="tldr">Коротко: главное</h2>
+    <ul class="check">
+      <li>Считайте мощность честно и берите запас 20–30&nbsp;%: сборке с игровой
+        видеокартой обычно хватает качественного 650–750&nbsp;Вт. Точную цифру даст
+        <a href="calculator.html">калькулятор БП</a>.</li>
+      <li>Надёжный бренд с 80&nbsp;Plus Bronze лучше ноунейма с Gold:
+        качество компонентов важнее цифры на наклейке.</li>
+      <li>Для современных видеокарт ищите стандарт ATX&nbsp;3.1 и разъём
+        12V-2x6 — и подключайте их родным кабелем, а не переходником.</li>
+      <li>Актуальные цены на проверенные блоки — смотрите в
+        <a href="catalog.html">каталоге</a>.</li>
+    </ul>
+  </div>
+
+  <h2 id="s1">Сколько ватт нужно</h2>
+  <p>Главный миф о блоках питания — «чем больше ватт, тем лучше». На деле избыточный БП
+  не даёт ничего, кроме переплаты: система возьмёт столько, сколько ей нужно, а работает
+  блок эффективнее всего на 50–70&nbsp;% своей мощности. Правильный расчёт выглядит так:</p>
+  <ul>
+    <li>возьмите максимальное энергопотребление процессора и видеокарты (TDP и TGP);</li>
+    <li>добавьте 50–100&nbsp;Вт на материнскую плату, память, накопители и вентиляторы;</li>
+    <li>умножьте сумму на 1,2–1,3 — это и есть запас под пиковые нагрузки.</li>
+  </ul>
+  <p>Ориентиры на практике: офисный ПК без дискретной видеокарты — 300–450&nbsp;Вт,
+  игровая сборка среднего уровня — 650–750&nbsp;Вт, топовая конфигурация с разогнанным
+  процессором и флагманской видеокартой — 850–1000&nbsp;Вт.</p>
+
+  <div class="card goodc">
+    <p><b>Совет:</b> не считайте вручную — внесите процессор и видеокарту в наш
+    <a href="calculator.html">калькулятор БП</a>, он сам учтёт остальное железо и покажет
+    рекомендованную мощность с запасом.</p>
+  </div>
+
+  <div class="card warnc">
+    <p><b>Важно:</b> не берите блок «впритык» к расчётной цифре. Конденсаторы со временем
+    теряют ёмкость, а видеокарта умеет потреблять скачками выше паспортных значений.
+    Блок, работающий на пределе, шумит, греется и уходит в защиту — обычно в самый
+    неподходящий момент.</p>
+  </div>
+
+  <h2 id="s2">Сертификация и качество</h2>
+  <p>Сертификация 80&nbsp;Plus показывает КПД — то, сколько энергии из розетки доходит
+  до железа, а не превращается в тепло. Но это ещё и косвенный знак качества: чтобы
+  получить сертификат, блок должен собрать плату из нормальных компонентов.
+  Ориентируйтесь так:</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th>Категория</th><th>Сертификация</th><th>Кому подходит</th></tr>
+    <tr>
+      <td>Бюджетная</td>
+      <td>80 Plus Bronze</td>
+      <td>Офисный ПК и недорогая игровая сборка без разгона. Проверенный бренд —
+        обязательное условие.</td>
+    </tr>
+    <tr>
+      <td>Средняя</td>
+      <td>80 Plus Bronze — Gold</td>
+      <td>Игровая сборка с мощной видеокартой. Gold тише и холоднее, Bronze дешевле —
+        оба варианта рабочие.</td>
+    </tr>
+    <tr>
+      <td>Топовая</td>
+      <td>80 Plus Gold и выше</td>
+      <td>Флагманские видеокарты, разгон, сборки с высокой нагрузкой 24/7. Здесь важно
+        и качество компонентов, и гарантия на 10 лет.</td>
+    </tr>
+  </table>
+  </div>
+
+  <p>Отдельное правило: ни при каких ваттах не берите ноунейм-блоки с маркетинговыми
+  названиями вроде «Gaming Power 900W Turbo». Дешёвый блок экономит на всём, кроме
+  наклейки: в нём стоят слабые конденсаторы и защиты, которые могут не сработать
+  в момент пика. Замена сгоревшего БП — досадная мелочь; сгоревшая вместе с ним
+  материнская плата — уже дорогой ремонт.</p>
+
+  <h2 id="s3">Кабели, форм-фактор и ATX 3.1</h2>
+  <p>Стандарт ATX&nbsp;3.1 описывает, как блок переживает резкие пики энергопотребления
+  современных видеокарт — они коротко требуют в полтора-два раза больше паспортного.
+  Блок со старым стандартом на таком пике может уйти в защиту, «выключив» всю систему.
+  Для видеокарт с разъёмом 12V-2x6 (бывший 12VHPWR) — это все NVIDIA RTX 40-й серии
+  и новее — берите блок с ATX&nbsp;3.1 и подключайте карту <b>родным кабелем</b>,
+  который идёт в комплекте, а не через переходники.</p>
+  <p>По кабелям полезна модульность: у частично модульного блока несъёмные только
+  главные кабели, а всё лишнее (SATA, периферия) подключается по необходимости —
+  в корпусе не болтается пучок мёртвых проводов. Полностью модульные удобнее всего,
+  но заметно дороже.</p>
+  <p>Форм-фактор для обычной сборки — стандартный ATX: он встаёт в большинство корпусов.
+  Более компактные форматы (SFX, TFX) нужны только для маленьких системных блоков —
+  убедитесь, что ваш корпус допускает такой размер, прежде чем платить за компактность.</p>
+
+  <h2 id="mistakes">Частые ошибки</h2>
+  <div class="card badc">
+    <ul>
+      <li><b>«Возьму 1000 Вт на вырост»:</b> мощности не накапливаются — блок либо
+        выдаёт столько, сколько просит система, либо нет. Переплата за ватты, которые
+        никогда не понадобятся, плюс копеечная экономия на КПД не оправдывают её.</li>
+      <li><b>«Ватты — главный показатель»:</b> дешёвый ноунейм на 750 Вт хуже
+        надёжного бренда на 550. Смотрите на бренд, сертификацию и гарантию.</li>
+      <li><b>Экономия на блоке:</b> БП — деталь, через которую проходит вся энергия
+        сборки. Дешёвый блок с низким КПД и без защит — самый дорогой способ сэкономить
+        2–3 тысячи рублей.</li>
+      <li><b>Подключение видеокарты двумя переходниками:</b> для разъёма 12V-2x6 родной
+        кабель от ATX 3.1 блока надёжнее цепочки переходников, на которых контакты
+        греются сильнее всего.</li>
+    </ul>
+  </div>
+
+  <h2 id="next">Что дальше</h2>
+  <p>Мощность блока напрямую зависит от видеокарты — если она у вас ещё не выбрана,
+  начните с <a href="guide-videokarta.html">гайда «Как выбрать видеокарту»</a>.
+  А проверить, как блок встанет в целую сборку, удобно в нашем
+  <a href="build.html">конфигураторе</a>.</p>
+
+  <div class="cta">
+    <p><b>Посчитайте нужную мощность и сравните цены в один заход</b></p>
+    <a class="btn" href="calculator.html">Открыть калькулятор БП</a>
+    <a class="btn ghost" href="catalog.html">Открыть каталог</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Главная</a><span>·</span>
+    <a href="catalog.html">Каталог</a><span>·</span>
+    <a href="build.html">Конфигуратор</a><span>·</span>
+    <span>Гайды</span>
+  </div>
+</footer>
+
+</body>
+</html>
