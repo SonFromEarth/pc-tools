@@ -5,9 +5,10 @@
    1) рисует тёмную шапку с логотипом, кнопкой «Каталог»,
       бургером (выезжающее меню) и переключателем темы;
    2) подсвечивает текущий раздел в меню;
-   3) запоминает выбор темы (светлая/тёмная) в localStorage —
-       тот же механизм, что был в layout.js, но с защитой
-       от ошибок, если браузер блокирует хранилище.
+   3) запоминает выбор темы (светлая/тёмная) в localStorage под
+      ключом "pci-theme" и красит атрибут data-theme на <html> —
+      тот же механизм страниц, что в layout.js, с защитой от
+      ошибок, если браузер блокирует хранилище.
    Подключение: <script src="nav.js"></script> перед </body>.
    Скрипт самодостаточный: стили вшиты внутрь, ничего
    дополнительно подключать не нужно.
@@ -30,7 +31,10 @@
     { href: 'guides.html',                   title: 'Гайды' },
     { href: 'checklist.html',                title: 'Чек-лист' },
     { href: 'glossary.html',                 title: 'Словарь' },
-    { href: 'faq.html',                      title: 'FAQ' }
+    { href: 'faq.html',                      title: 'FAQ' },
+    { href: 'compare.html',                  title: 'Сравнение' },
+    { href: 'search.html',                   title: 'Поиск' },
+    { href: 'tv-smartphones.html',           title: 'ТВ и смартфоны' }
   ];
 
   /* ---------- Безопасные помощники ---------- */
@@ -78,14 +82,14 @@
     'opacity:0;pointer-events:none;transition:opacity .2s ease;}',
     '.pcnav-overlay.pcnav-open{opacity:1;pointer-events:auto;}',
     /* светлая тема шапки и меню */
-    'html.pcnav-light .pcnav-header{background:#f2f3f5;color:#1d2026;box-shadow:0 2px 8px rgba(0,0,0,.15);}',
-    'html.pcnav-light .pcnav-burger span{background:#1d2026;}',
-    'html.pcnav-light .pcnav-theme{color:#1d2026;}',
-    'html.pcnav-light .pcnav-burger:hover,html.pcnav-light .pcnav-theme:hover{background:#e2e4e9;}',
-    'html.pcnav-light .pcnav-drawer{background:#fafbfc;color:#1d2026;}',
-    'html.pcnav-light .pcnav-drawer a{color:#3d4450;}',
-    'html.pcnav-light .pcnav-drawer a:hover{background:#eceef2;color:#111;}',
-    'html.pcnav-light .pcnav-drawer a.pcnav-active{background:#2f6fed;color:#fff;}'
+    'html[data-theme="light"] .pcnav-header{background:#f2f3f5;color:#1d2026;box-shadow:0 2px 8px rgba(0,0,0,.15);}',
+    'html[data-theme="light"] .pcnav-burger span{background:#1d2026;}',
+    'html[data-theme="light"] .pcnav-theme{color:#1d2026;}',
+    'html[data-theme="light"] .pcnav-burger:hover,html[data-theme="light"] .pcnav-theme:hover{background:#e2e4e9;}',
+    'html[data-theme="light"] .pcnav-drawer{background:#fafbfc;color:#1d2026;}',
+    'html[data-theme="light"] .pcnav-drawer a{color:#3d4450;}',
+    'html[data-theme="light"] .pcnav-drawer a:hover{background:#eceef2;color:#111;}',
+    'html[data-theme="light"] .pcnav-drawer a.pcnav-active{background:#2f6fed;color:#fff;}'
   ].join('');
 
   var styleEl = document.createElement('style');
@@ -94,19 +98,33 @@
   document.head.appendChild(styleEl);
 
   /* ---------- Тема ---------- */
-  function applyTheme(light) {
-    document.documentElement.classList.toggle('pcnav-light', !!light);
-    safeStore('pcToolsTheme', light ? 'light' : 'dark');
+  function setThemeButton(light) {
     var btn = document.getElementById('pcnav-theme-btn');
-    if (btn) {
-      btn.textContent = light ? '\u263C' : '\u263E';
-      btn.title = light ? 'Тёмная тема' : 'Светлая тема';
-      btn.setAttribute('aria-label', btn.title);
-    }
+    if (!btn) return;
+    btn.textContent = light ? '\u263C' : '\u263E';
+    btn.title = light ? 'Тёмная тема' : 'Светлая тема';
+    btn.setAttribute('aria-label', btn.title);
   }
 
-  var saved = safeStore('pcToolsTheme');
-  if (saved === 'light') applyTheme(true);
+  function applyTheme(light) {
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    safeStore('pci-theme', light ? 'light' : 'dark');
+    setThemeButton(light);
+  }
+
+  /* При старте: если на <html> уже стоит data-theme (например, его раньше
+     поставил layout.js) — берём это значение и ничего не перезаписываем;
+     иначе читаем сохранённый выбор из ключа "pci-theme". */
+  var startLight = false;
+  if (document.documentElement.hasAttribute('data-theme')) {
+    startLight = document.documentElement.getAttribute('data-theme') === 'light';
+  } else {
+    var saved = safeStore('pci-theme');
+    if (saved === 'light') {
+      startLight = true;
+      applyTheme(true);
+    }
+  }
 
   /* ---------- Разметка ---------- */
   var header = document.createElement('header');
@@ -122,14 +140,15 @@
   var logo = document.createElement('a');
   logo.className = 'pcnav-logo';
   logo.href = 'index.html';
-  logo.innerHTML = 'ПК-<span class="pcnav-logo-acc">Инструменты</span>';
+  logo.innerHTML = 'ПК-<span class=\"pcnav-logo-acc\">Инструменты</span>';
 
   var themeBtn = document.createElement('button');
   themeBtn.className = 'pcnav-theme';
   themeBtn.id = 'pcnav-theme-btn';
   themeBtn.addEventListener('click', function () {
-    applyTheme(!document.documentElement.classList.contains('pcnav-light'));
+    applyTheme(document.documentElement.getAttribute('data-theme') !== 'light');
   });
+  setThemeButton(startLight);
 
   var catalogLink = document.createElement('a');
   catalogLink.className = 'pcnav-catalog';
