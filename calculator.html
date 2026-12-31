@@ -11,11 +11,8 @@
 <meta property="og:description" content="Расчёт потребления и пика ПК с запасом на разгон, старение и апгрейд, подбор подходящих моделей БП.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sonfromearth.github.io/pc-tools/calculator.html">
-<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--accent-ink:#06231d;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
 [data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8;--accent-ink:#ffffff}
@@ -38,7 +35,7 @@ a{color:var(--accent2)}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
 .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink)font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;font-size:15px;text-decoration:none;transition:filter .2s,transform .2s}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .btn.ghost:hover{border-color:var(--accent2)}
@@ -76,7 +73,7 @@ select:hover,input:hover{border-color:var(--accent2)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
 .seg button:hover{color:var(--text)}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)font-weight:700}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .chk{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted);cursor:pointer;transition:border-color .2s}
 .chk:hover{border-color:var(--accent2)}
 .chk input{accent-color:var(--accent);margin:0}
@@ -113,7 +110,7 @@ td b{color:var(--accent)}
 .convout b{color:var(--accent)}
 .sticky{position:sticky;top:74px}
 @media (max-width:900px){.sticky{position:static}}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink)font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:12px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 .toast.show{opacity:1}
 @media print{.top,.tbtn,.btn,.presets{display:none}body{background:#fff;color:#000}}
 /* --- Общая шапка с навигацией --- */
@@ -337,7 +334,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 <footer><div class="container">
 <b>ПК-Инструменты</b> · офлайн-first · данные не покидают браузер<br>
-Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html" target="_blank" rel="noopener">Открыть каталог</a> · <a href="guides.html" target="_blank" rel="noopener">Гайды</a> · <a href="index.html" target="_blank" rel="noopener">Главная</a> · <a href="faq.html" target="_blank" rel="noopener">FAQ</a>
+Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html">Открыть каталог</a> · <a href="guides.html">Гайды</a> · <a href="index.html">Главная</a> · <a href="faq.html">FAQ</a>
 </div></footer>
 <div class="toast" id="toast">Расчёт скопирован</div>
 
