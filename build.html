@@ -228,6 +228,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="mini" id="warn" style="margin-top:10px;color:var(--warn)"></div>
 <div class="mini" id="connwarn" style="margin-top:6px;color:var(--warn)"></div>
 <div class="mini" style="margin-top:12px;color:var(--muted)" id="psuhint"></div>
+<h2 style="font-size:18px;margin:18px 0 4px">Узкое место</h2>
+<div class="rline"><span>Балл процессора</span><b id="bscpu" aria-live="polite">—</b></div>
+<div class="rline"><span>Балл видеокарты</span><b id="bsgpu" aria-live="polite">—</b></div>
+<div class="bchecks" id="bneck" aria-live="polite"></div>
+<div class="mini" id="bverdict" style="margin-top:8px;color:var(--muted)"></div>
 </aside>
 </div>
 </main>
@@ -255,6 +260,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   </div>
 </div>
 <script src="config-data.js"></script>
+<script src="upgrade-calc.js"></script>
 <script>
 const CPUS=[{"n":"AMD Ryzen 5 7600","w":65,"id":"r5-7600"},{"n":"AMD Ryzen 7 7800X3D","w":120,"id":"r7-7800x3d"},{"n":"Intel Core i5-12400F","w":65,"id":"i5-12400f"},{"n":"Intel Core i7-13700K","w":125,"id":"i7-13700k","tpl":253},{"n":"AMD Ryzen 5 7600X","w":105,"id":"r5-7600x"},{"n":"AMD Ryzen 5 9600X","w":65,"id":"r5-9600x"},{"n":"AMD Ryzen 7 9700X","w":65,"id":"r7-9700x"},{"n":"AMD Ryzen 7 9800X3D","w":120,"id":"r7-9800x3d"},{"n":"AMD Ryzen 9 9950X","w":170,"id":"r9-9950x"},{"n":"Intel Core i5-14600K","w":125,"id":"i5-14600k","tpl":181},{"n":"Intel Core i9-14900K","w":125,"id":"i9-14900k","tpl":253},{"n":"Intel Core Ultra 7 265K","w":125,"id":"ultra7-265k","tpl":250}];
 const GPUS=[{"n":"Без отдельной видеокарты (встроенная графика)","w":0,"rec":0,"conn":null,"id":null},{"n":"Palit GeForce RTX 4060 Dual","w":115,"rec":550,"conn":"8pin","id":"rtx4060-dual","len":249.9},{"n":"MSI GeForce RTX 4070 Super Ventus","w":220,"rec":650,"conn":"12vhpwr","id":"rtx4070s","len":242},{"n":"Sapphire Pulse Radeon RX 7600","w":165,"rec":550,"conn":"8pin","id":"rx7600","len":240},{"n":"ASUS TUF GeForce RTX 4090","w":450,"rec":850,"conn":"12vhpwr","id":"rtx4090","len":348},{"n":"ASUS Dual GeForce RTX 5060","w":145,"rec":550,"conn":"8pin","id":"rtx5060-dual","len":228},{"n":"Palit GeForce RTX 4060 Ti Dual","w":160,"rec":550,"conn":"8pin","id":"rtx4060ti-dual","len":249.9},{"n":"Gigabyte GeForce RTX 5070 Windforce OC","w":250,"rec":650,"conn":"12v2x6","id":"rtx5070-windforce","len":282},{"n":"ASRock Radeon RX 7700 XT Phantom Gaming","w":245,"rec":750,"conn":"8pin","id":"rx7700xt-asrock","len":328},{"n":"XFX Radeon RX 7800 XT Speedster SWFT","w":263,"rec":750,"conn":"8pin","id":"rx7800xt-xfx","len":283},{"n":"MSI GeForce RTX 5080 Ventus","w":360,"rec":850,"conn":"12v2x6","id":"rtx5080-ventus","len":303},{"n":"Sapphire PURE Radeon RX 9070 XT","w":304,"rec":750,"conn":"8pin","id":"rx9070xt-pure","len":320}];
@@ -541,9 +547,54 @@ function calc(){
   $('linkpsu').href=catLink(chosen?chosen.id:null);
   $('linkpsu').style.visibility=chosen&&chosen.id?'visible':'hidden';
   updatePrice();
+  renderBottleneck(c,g,chosen,rec,dim,dk);
   $('cfg').dataset.ready='1';
 }
 
+function renderBottleneck(c,g,chosen,rec,dim,dk){
+  const sc=$('bscpu'),sg=$('bsgpu'),box=$('bneck'),ver=$('bverdict');
+  if(typeof analyzeBuild!=='function'||typeof componentScore!=='function'){sc.textContent='—';sg.textContent='—';box.textContent='';ver.textContent='';return;}
+  const rsel=(+ramEl.value>=0)?RAM[+ramEl.value]:null;
+  let ramGb=16;
+  if(rsel){
+    if(rsel.gb)ramGb=+rsel.gb;
+    else{const m=(rsel.n||'').match(/(\d+)\s*GB/i);if(m)ramGb=+m[1];}
+  }
+  let ramSpd=null;
+  if(rsel){
+    if(rsel.spd)ramSpd=+rsel.spd;
+    else{const nums=(rsel.n||'').match(/\d{4,5}/g);if(nums&&nums.length)ramSpd=+nums[nums.length-1];}
+  }
+  const res=analyzeBuild({
+    cpuTdp:c.w||0,
+    gpuTdp:g.w||0,
+    ramGb:ramGb,
+    ramChannels:(dim>=2)?2:1,
+    ramSpeed:ramSpd,
+    storageType:dk||'nvme',
+    psuW:chosen?chosen.w:(rec||0),
+    refreshHz:null
+  });
+  sc.textContent=Math.round(componentScore(c.w||0,CONFIG.CPU_REF_W))+' / 100';
+  sg.textContent=Math.round(componentScore(g.w||0,CONFIG.GPU_REF_W))+' / 100';
+  box.textContent='';
+  const row=(ok,txt)=>{
+    const d=el('div','bcheck '+(ok===true?'ok':ok===false?'bad':''));
+    d.append(el('span','st',ok===true?'✓':ok===false?'✗':'—'));
+    d.append(el('span',null,txt));
+    box.append(d);
+  };
+  if(res.bottleneck==='cpu')row(false,'Узкое место: процессор.');
+  else if(res.bottleneck==='gpu')row(false,g.w?'Узкое место: видеокарта.':'Узкое место: встроенная графика — в сборке нет отдельной видеокарты.');
+  else row(true,'Пара процессор/видеокарта сбалансирована.');
+  let warns=res.warnings.slice();
+  if(!chosen){
+    warns=warns.filter(t=>t.indexOf('Блок питания')!==0);
+    row(null,'Блок питания не выбран — мощность проверяется по ориентиру от '+(rec>1600?'1600+':rec)+' Вт.');
+  }
+  warns.forEach(t=>row(false,t));
+  ver.textContent=res.verdict;
+}
 function buildLink(pure){
   try{
     const u=new URL(location.href);
