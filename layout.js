@@ -11,7 +11,10 @@
     { href: 'build.html', label: 'Конфигуратор' },
     { href: 'calculator.html', label: 'Калькулятор БП' },
     { href: 'catalog.html', label: 'Каталог' },
+    { href: 'builds.html', label: 'Сборки' },
     { href: 'guides.html', label: 'Гайды' },
+    { href: 'glossary.html', label: 'Словарь' },
+    { href: 'checklist.html', label: 'Чек-лист' },
     { href: 'faq.html', label: 'FAQ' },
   ];
 
