@@ -237,6 +237,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </div>
 </main>
 
+
+<div class="container" style="margin-top:18px">
+<section class="panel" id="compare-panel">
+<p class="mini" style="margin:0 0 10px;color:var(--muted)">Сохранённые сборки хранятся только в вашем браузере, данные никуда не отправляются. Сохраните две сборки — и сравните их таблицей: различия подсвечиваются.</p>
+<div id="compare-root"></div>
+</section>
+</div>
+
 <footer><div class="container">
 <b>ПК-Инструменты</b> · офлайн-first · данные не покидают браузер<br>
 Мощность — ориентир для выбора, а не гарантия. <a href="index.html">Главная</a> · <a href="catalog.html">Каталог</a> · <a href="calculator.html">Калькулятор</a> · <a href="guides.html">Гайды</a> · <a href="faq.html">FAQ</a>
@@ -762,6 +770,97 @@ calc();
   $('oclose').addEventListener('click',closeOrder);
   omodal.addEventListener('click',function(e){if(e.target===omodal)closeOrder();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOrder();});
+})();
+</script>
+<script src="compare-builds.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  /* Защита от двойного запуска: адаптер и монтаж панели выполняются один раз. */
+  if (window.__PCCompareAdapter__) return;
+  window.__PCCompareAdapter__ = true;
+
+  /* Адаптер: отдаёт текущую сборку конфигуратора compare-builds.js
+     в формате { name, items: [{ category, name, specs }] }.
+     Процессор и видеокарта выбраны по умолчанию, остальные позиции
+     включаются в сборку, только если пользователь их выбрал. */
+  function getCurrentBuild() {
+    try {
+      var idx = function (id) { return parseInt(document.getElementById(id).value, 10); };
+      var c = CPUS[idx('cpu')] || CPUS[0];
+      var g = GPUS[idx('gpu')] || GPUS[0];
+      var p = idx('psu') >= 0 ? PSUS[idx('psu')] : null;
+      var mb = idx('mb') >= 0 ? MB[idx('mb')] : null;
+      var rm = idx('ram') >= 0 ? RAM[idx('ram')] : null;
+      var dr = idx('drive') >= 0 ? STOR[idx('drive')] : null;
+      var ch = idx('chass') >= 0 ? CASES[idx('chass')] : null;
+      var cl = idx('cooler') >= 0 ? COOL[idx('cooler')] : null;
+
+      var items = [];
+
+      var cpuSpecs = { 'Потребление': c.w + ' Вт' };
+      if (c.tpl) cpuSpecs['Тепловой пакет'] = c.tpl + ' Вт';
+      items.push({ category: 'Процессор', name: c.n, specs: cpuSpecs });
+
+      /* Позиция 0 в GPUS — «встроенная графика» (id === null): в сравнение не включаем. */
+      if (g && g.id) {
+        var gpuSpecs = { 'Потребление': g.w + ' Вт' };
+        if (g.conn) gpuSpecs['Разъём питания'] = g.conn === '12v2x6' ? '12V-2x6 (16-pin)' : (g.conn === '12vhpwr' ? '12VHPWR (16-pin)' : '8-pin');
+        if (g.len) gpuSpecs['Длина'] = g.len + ' мм';
+        items.push({ category: 'Видеокарта', name: g.n, specs: gpuSpecs });
+      }
+
+      if (p) {
+        items.push({ category: 'Блок питания', name: p.n, specs: { 'Мощность': p.w + ' Вт', 'Стандарт': p.t || '—' } });
+      }
+
+      if (mb) {
+        items.push({ category: 'Материнская плата', name: mb.n, specs: { 'Форм-фактор': mb.form || '—' } });
+      }
+
+      if (rm) {
+        var ramSpecs = {};
+        if (rm.gb) ramSpecs['Объём'] = rm.gb + ' ГБ';
+        if (rm.spd) ramSpecs['Частота'] = rm.spd;
+        items.push({ category: 'Оперативная память', name: rm.n, specs: ramSpecs });
+      }
+
+      if (dr) {
+        items.push({ category: 'Накопитель', name: dr.n, specs: {} });
+      }
+
+      if (ch) {
+        var chSpecs = {};
+        if (ch.form) chSpecs['Форм-фактор'] = ch.form;
+        if (ch.gpu) chSpecs['Макс. длина видеокарты'] = ch.gpu + ' мм';
+        items.push({ category: 'Корпус', name: ch.n, specs: chSpecs });
+      }
+
+      if (cl) {
+        items.push({ category: 'Кулер', name: cl.n, specs: { 'Рассеиваемая мощность': cl.tdp + ' Вт' } });
+      }
+
+      return {
+        name: 'Сборка от ' + new Date().toLocaleString('ru-RU'),
+        items: items
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  window.PCBuilder = window.PCBuilder || {};
+  window.PCBuilder.getCurrentBuild = getCurrentBuild;
+
+  /* Панель сравнения ставится после полной загрузки DOM: compare-builds.js
+     подключён с defer и успевает выполниться до этого события. */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.PCBuildCompare) return;
+    var mount = document.getElementById('compare-root');
+    if (mount && typeof PCBuildCompare.mountCompareUI === 'function') {
+      PCBuildCompare.mountCompareUI(mount, { readBuild: getCurrentBuild });
+    }
+  });
 })();
 </script>
 </body>
