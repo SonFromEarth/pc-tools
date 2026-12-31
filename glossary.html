@@ -39,22 +39,7 @@ footer.site{background:#101828;color:#9aa7b8;padding:22px 0;font-size:.92rem;}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="logo" href="index.html">ПК-Инструменты</a>
-    <nav class="main">
-        <a href="index.html">Главная</a>
-        <a href="catalog.html">Каталог</a>
-        <a href="build.html">Конфигуратор</a>
-        <a href="guides.html">Гайды</a>
-        <a href="glossary.html" aria-current="page">Словарь</a>
-        <a href="builds.html">Сборки</a>
-        <a href="calculator.html">Калькулятор</a>
-        <a href="checklist.html">Чек-лист</a>
-        <a href="faq.html">FAQ</a>
-    </nav>
-  </div>
-</header>
+<div id="site-header"></div>
 <main>
   <div class="wrap">
     <h1>Словарь новичка</h1>
@@ -117,7 +102,7 @@ footer.site{background:#101828;color:#9aa7b8;padding:22px 0;font-size:.92rem;}
       </article>
       <article class="term" data-cat="mb gpu">
         <h3>Слот расширения</h3>
-        <p class="def">Разъём на плате, в который ставится карта — видеокарта, звуковая, сетевая. Длина и версия слота влияют на то, что в него войдёт: карта не влезет в слот ниже нужного поколения, а физически — если её перекроют разъёмы или корзина дисков.</p>
+        <p class="def">Разъём на плате, в который ставится карта — видеокарта, звуковая, сетевая. Версия слота на работу карты не влияет: PCIe совместим в обе стороны, карта любого поколения заработает в любом слоте — просто на скорости самого слота. Физически карта может не поместиться, только если её перекроют разъёмы или корзина дисков.</p>
         <div class="tip"><span>Совет:</span> Перед покупкой длинной карты проверьте не слот, а пространство вокруг него: место в корпусе кончается раньше, чем разъёмы на плате.</div>
       </article>
       <article class="term" data-cat="mb ram ssd">
@@ -390,5 +375,6 @@ footer.site{background:#101828;color:#9aa7b8;padding:22px 0;font-size:.92rem;}
   upd();
 })();
 </script>
+<script src="layout.js"></script>
 </body>
 </html>
