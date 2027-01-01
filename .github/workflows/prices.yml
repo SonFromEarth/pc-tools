@@ -1,7 +1,6 @@
 name: Обновление цен
 on:
   schedule:
-    - cron: '0 6 * * *'   # 09:00 мск / 10:00 астраханское время
   workflow_dispatch: {}    # кнопка «Run workflow» — запустить вручную
 permissions:
   contents: write
