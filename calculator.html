@@ -387,7 +387,7 @@ const PSUS=[
 const NOM=[450,550,650,750,850,1000,1200,1300,1600];
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-const cpu=$('cpu'),gpu=$('gpu');
+const cpu=$('cpu'),gpu=$('gpu');cpu.textContent='';gpu.textContent='';
 CPUS.forEach((c,i)=>{const intel=c.n.indexOf('Intel')===0;const o=el('option',null,c.n+' — '+c.tdp+' Вт TDP / '+c.w+' Вт '+(intel?'лимит мощности':'PPT'));o.value=i;cpu.append(o)});
 GPUS.forEach((g,i)=>{const o=el('option',null,g.n+(g.w?' — '+g.w+' Вт':''));o.value=i;gpu.append(o)});
 gpu.value=5;
@@ -496,9 +496,9 @@ $('nvme').value=1;$('sata').value=1;$('hdd').value=1;$('fans').value=3;$('coolin
 segSet($('segoc'),0);segSet($('segage'),0);segSet($('segres'),0.10);$('rgb').checked=false;
 const ps=[...document.querySelectorAll('#periph input')].map(x=>x.checked);
 document.querySelectorAll('#periph input').forEach(x=>x.checked=false);calc();
-const load=Math.round(65*0.75+0*0.85+40+10+7+4+8+3*1.8+10);
-const peak=Math.round(65+40+10+7+4+8+15+3*1.8+10);
-const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rtotal').textContent==='181 Вт'&&$('rrec').textContent==='450 Вт';
+const load=Math.round(88*0.75+0*0.85+40+10+7+4+8+3*1.8+10);
+const peak=Math.round(88+40+10+7+4+8+15+3*1.8+10);
+const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rtotal').textContent==='206 Вт'&&$('rrec').textContent==='450 Вт';
 [...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=ps[i]);
 cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
 return ok}
