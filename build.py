@@ -183,6 +183,9 @@ def to_js(obj):
 
 def write_config_js(data):
     items = data["items"]
+    # Три поля карточек (components, protections, glossary) в config-data.js не попадают:
+    # конфигуратору они не нужны, единый источник (catalog.json) хранит их полностью.
+    items = [{k: v for k, v in i.items() if k not in ("components", "protections", "glossary")} for i in items]
     cats = find(items, "cpu"), find(items, "gpu"), find(items, "psu"), \
            find(items, "mb"), find(items, "ram"), find(items, "storage"), \
            find(items, "case"), find(items, "cooler")
