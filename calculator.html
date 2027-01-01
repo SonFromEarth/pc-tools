@@ -353,10 +353,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <script src="savings.js"></script>
 <script>
 const CPUS=[
-{n:'AMD Ryzen 5 7600',w:88},{n:'AMD Ryzen 5 7600X',w:142},{n:'AMD Ryzen 7 7800X3D',w:162},
-{n:'AMD Ryzen 5 9600X',w:88},{n:'AMD Ryzen 7 9700X',w:88},{n:'AMD Ryzen 7 9800X3D',w:162},
-{n:'AMD Ryzen 9 9950X',w:230},{n:'Intel Core i5-12400F',w:117},{n:'Intel Core i5-14600K',w:181},
-{n:'Intel Core i7-13700K',w:253},{n:'Intel Core i9-14900K',w:253},{n:'Intel Core Ultra 7 265K',w:250}];
+{n:'AMD Ryzen 5 7600',w:88,tdp:65},{n:'AMD Ryzen 5 7600X',w:142,tdp:105},{n:'AMD Ryzen 7 7800X3D',w:162,tdp:120},
+{n:'AMD Ryzen 5 9600X',w:88,tdp:65},{n:'AMD Ryzen 7 9700X',w:88,tdp:65},{n:'AMD Ryzen 7 9800X3D',w:162,tdp:120},
+{n:'AMD Ryzen 9 9950X',w:230,tdp:170},{n:'Intel Core i5-12400F',w:117,tdp:65},{n:'Intel Core i5-14600K',w:181,tdp:125},
+{n:'Intel Core i7-13700K',w:253,tdp:125},{n:'Intel Core i9-14900K',w:253,tdp:125},{n:'Intel Core Ultra 7 265K',w:250,tdp:125}];
 const GPUS=[
 {n:'Нет (встроенная графика)',w:0,rec:0,conn:'8pin'},
 {n:'Palit GeForce RTX 4060 Dual',w:115,rec:550,conn:'8pin'},
@@ -386,7 +386,7 @@ const NOM=[450,550,650,750,850,1000,1200,1300,1600];
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 const cpu=$('cpu'),gpu=$('gpu');
-CPUS.forEach((c,i)=>{const o=el('option',null,c.n+' — '+c.w+' Вт');o.value=i;cpu.append(o)});
+CPUS.forEach((c,i)=>{const o=el('option',null,c.n+' — '+c.tdp+' Вт TDP / '+c.w+' Вт PPT');o.value=i;cpu.append(o)});
 GPUS.forEach((g,i)=>{const o=el('option',null,g.n+(g.w?' — '+g.w+' Вт':''));o.value=i;gpu.append(o)});
 gpu.value=5;
 function segGet(box){return +box.querySelector('.on').dataset.v}
