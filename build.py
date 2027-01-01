@@ -13,6 +13,16 @@
 Перед правками html/js файлов создаёт их резервные копии (*.bak).
 Повторные запуски безопасны: данные просто перезаписываются из catalog.json.
 
+Изменения v4:
+  - ЕДИНОЕ ПРАВИЛО ЦЕН: prices.json -> build.py -> catalog.json (запись назад,
+    компактный формат, бэкап *.bak) -> встроенные данные html. catalog.json,
+    встроенная копия в catalog.html и данные config-data.js всегда согласованы;
+  - ключ записи prices.json — только постоянный id товара из catalog.json;
+    названия моделей как ключи не поддерживаются; применяются только записи
+    со stale=False и price>0;
+  - catalog.json перезаписывается только при реальных изменениях цен;
+  - ошибка итоговой проверки останавливает сборку с кодом выхода 1.
+
 Изменения v3:
   - перед сборкой автоматически запускается validate_catalog.py;
     при ошибках в каталоге (код выхода 1 или 2) сборка останавливается;
@@ -277,6 +287,78 @@ def patch_build_fallback(path, data):
         print("  ! маркер fallback не найден в build.html")
 
 
+# ---------- единое правило цен ----------
+
+def apply_prices(data):
+    """Единое правило цен: prices.json -> build.py -> catalog.json.
+
+    Ключ записи — постоянный id товара из catalog.json. Названия моделей как
+    ключи не поддерживаются (они не постоянные идентификаторы). Применяются
+    только записи со stale=False и price — число больше 0.
+    После применения данные записываются обратно в catalog.json (компактный
+    формат, как в исходном файле), поэтому catalog.json, встроенная копия
+    в catalog.html и config-data.js всегда согласованы.
+    """
+    try:
+        price_data = json.load(open("prices.json", encoding="utf-8"))
+    except Exception as e:
+        print(f"  ! prices.json не читается ({e}) — цены не применяются")
+        return 0
+    records = price_data.get("prices") if isinstance(price_data, dict) else None
+    if not isinstance(records, dict):
+        print("  ! prices.json: нет словаря prices — цены не применяются")
+        return 0
+    by_id = {item["id"]: item for item in data["items"]}
+    total = stale = applied = unknown = suspect = 0
+    for key, record in records.items():
+        total += 1
+        try:
+            if not isinstance(record, dict):
+                print(f"  ~ prices.json[{key}]: запись не объект ({type(record).__name__}) — запись пропущена")
+                continue
+            if record.get("suspect") is True:
+                suspect += 1
+                print(f"  ~ prices.json[{key}]: suspect=true — цена сомнительна, запись пропущена")
+                continue
+            if record.get("stale") is not False:
+                stale += 1
+                continue
+            price = record.get("price")
+            if not isinstance(price, (int, float)) or isinstance(price, bool) or price <= 0:
+                print(f"  ~ prices.json[{key}]: price не число больше 0 ({price!r}) — запись пропущена")
+                continue
+            if key not in by_id:
+                unknown += 1
+                print(f"  ~ prices.json[{key}]: нет id в каталоге — запись пропущена")
+                continue
+            if by_id[key].get("price") != price:
+                by_id[key]["price"] = price
+                applied += 1
+        except Exception as e:
+            print(f"  ~ prices.json[{key}]: некорректная запись ({e.__class__.__name__}: {e}) — запись пропущена")
+    print(f"  цены: применено {applied} из {total} (stale пропущено: {stale}, suspect пропущено: {suspect}, не найдено: {unknown})")
+    if applied:
+        write_back(data)
+    return applied
+
+
+def write_back(data):
+    """Записывает merged-данные обратно в catalog.json (только при изменениях).
+
+    Формат совпадает с исходным: компактный JSON без отступов и без перевода
+    строки в конце. Данные не «чищатся» — все поля исходного файла сохраняются.
+    """
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    current = open(SRC, encoding="utf-8").read()
+    if current == payload or current == payload + "\n":
+        print(f"  ok: {SRC} уже согласован с prices.json")
+        return
+    backup(SRC)
+    with open(SRC, "w", encoding="utf-8") as f:
+        f.write(payload)
+    print(f"  ok: {SRC} перезаписан ценами из prices.json (бэкап: {SRC}.bak, если его не было)")
+
+
 # ---------- проверки ----------
 
 def validate(data):
@@ -362,17 +444,8 @@ def main():
         if not item.get("build"):
             raise ValueError(f"{item['id']}: отсутствует объект build")
 
-    by_id = {item["id"]: item for item in data["items"]}
-
     if os.path.exists("prices.json"):
-        price_data = json.load(open("prices.json", encoding="utf-8"))
-        for item_id, record in price_data.get("prices", {}).items():
-            # Применяем только записи, явно подтверждённые ботом
-            if record.get("stale") is not False:
-                continue
-            price = record.get("price")
-            if item_id in by_id and isinstance(price, (int, float)) and price > 0:
-                by_id[item_id]["price"] = price
+        apply_prices(data)
 
     updated = data.get("updated")
 
@@ -396,8 +469,10 @@ def main():
     patch_date(FILES["catalog"], updated)
 
     print("4) проверки")
-    if validate(data):
-        print("ГОТОВО: данные согласованы, конфликтов id нет.")
+    if not validate(data):
+        print("СБОРКА ОСТАНОВЛЕНА: итоговая проверка не пройдена.")
+        sys.exit(1)
+    print("ГОТОВО: данные согласованы, конфликтов id нет.")
 
 
 if __name__ == "__main__":

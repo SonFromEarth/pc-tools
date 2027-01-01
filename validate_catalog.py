@@ -5,7 +5,8 @@
 # Проверяет реальную структуру каталога (все данные — в specs, не в корне объекта):
 #   1. Общая структура: categories, updated (ДД.ММ.ГГГГ), items.
 #   2. Каждая позиция: id (формат + уникальность), name/category/brand/desc,
-#      category есть в categories, price > 0 и в разумных пределах, specs непустой,
+#      category есть в categories, price — число > 0 (отсутствие или null —
+#      предупреждение, не ошибка), specs непустой,
 #      pros/cons/sources/links — списки без пустых строк, links — пары [название, url].
 #   3. CPU: TDP, Сокет, Потребление (PPT/PL2); PPT >= TDP.
 #   4. Материнки: Сокет, Форм-фактор, Память, Слотов памяти, Разъёмов M.2,
@@ -13,7 +14,15 @@
 #   5. GPU: Память, Шина, TGP, Разъёмы питания; build.rec/conn/len.
 #   6. PSU: Мощность (100..2000 Вт), build с t и atx3 (0/1).
 #   7. Кросс-проверки: Сокет плат и Сокеты кулеров должны существовать среди CPU.
-#   8. Если рядом лежит prices.json — id из него должны быть в каталоге.
+#   8. Если рядом лежит prices.json — ключи записей в секции prices должны быть
+#      только id каталога (названия моделей как ключи не поддерживаются);
+#      записи вне каталога хранятся в секции outside_catalog и не проверяются
+#      на id. Лёгкая проверка записей: price — число > 0, stale — булево,
+#      ts — непустая строка; card/wb_id/suspect — необязательные.
+#
+# Единое правило цен (этап 3): цены в catalog.json обновляет только build.py
+# из prices.json. Отсутствующая цена (price=null или нет поля) — не ошибка:
+# каталог показывает «Цена неизвестна» и не должен падать.
 #
 # Запуск из корня репозитория:  python validate_catalog.py
 # Коды выхода: 0 — ошибок нет, 1 — есть ошибки, 2 — каталог не читается.
@@ -72,7 +81,9 @@ def check_common(item, cats):
         err(f"{iid}: category={cat!r} нет в categories")
 
     price = item.get("price")
-    if not is_num(price) or price <= 0:
+    if price is None:
+        warn(f"{iid}: цена не указана (price отсутствует или null) — каталог покажет «Цена неизвестна»")
+    elif not is_num(price) or price <= 0:
         err(f"{iid}: price должен быть числом больше 0, сейчас {price!r}")
     elif not (300 <= price <= 3000000):
         warn(f"{iid}: цена {price} вне обычного диапазона 300..3000000")
@@ -257,9 +268,26 @@ def main():
         try:
             prices = json.load(open(PRICES, encoding="utf-8"))
             records = prices.get("prices", {})
-            miss = [k for k in records if k not in seen]
+            # ключ записи — только постоянный id товара из catalog.json
+            outside = prices.get("outside_catalog", {})
+            out_keys = set(outside) if isinstance(outside, dict) else set()
+            miss = []
+            for k, rec in records.items():
+                if k not in seen:
+                    miss.append(k)
+                if isinstance(rec, dict):
+                    p = rec.get("price")
+                    if not is_num(p) or p <= 0:
+                        warn(f"prices.json[{k}]: price не положительное число ({p!r}) — запись применена не будет")
+                    if not isinstance(rec.get("stale"), bool):
+                        warn(f"prices.json[{k}]: нет поля stale или оно не булево — запись применена не будет")
+                    if not isinstance(rec.get("ts"), str) or not rec.get("ts"):
+                        warn(f"prices.json[{k}]: нет непустой строки ts (время проверки цены)")
+            dup = out_keys & set(records)
+            if dup:
+                warn(f"prices.json: записи в outside_catalog дублируют prices: {', '.join(sorted(dup))}")
             if miss:
-                warn(f"prices.json: id нет в каталоге: {', '.join(sorted(miss))}")
+                warn(f"prices.json: ключи не совпадают с id каталога: {', '.join(sorted(miss))}")
         except Exception as e:
             warn(f"prices.json не читается как JSON: {e}")
 
