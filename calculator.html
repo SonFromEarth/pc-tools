@@ -310,7 +310,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать расчёт</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
-<button class="btn ghost" type="button" id="savelink">Скопировать ссылку</button>
+<button class="btn ghost" type="button" id="savelink" title="Копирует ссылку на расчёт и короткий текст для мессенджера">Скопировать ссылку</button>
 </div>
 <p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию.
 Ссылка сохраняет выбранные комплектующие и настройки расчёта.</p>
@@ -321,6 +321,31 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </details>
 </aside>
 </div>
+
+<section class="section" id="faq-calc">
+<h2>Частые вопросы о блоке питания</h2>
+<p class="sub">Коротко — то, что чаще всего спрашивают после расчёта. Подробнее — в <a href="faq.html">разделе вопросов и ответов</a>.</p>
+<details>
+<summary>Можно ли ставить блок питания впритык по ваттам?</summary>
+<p>Можно, но это худший режим для блока. На пиках — запуск тяжёлой игры, рендер — видеокарта и процессор на доли секунды берут больше паспорта, и блок без запаса уходит в защиту: ПК просто выключается. Запас не для «лишних ватт», а для этих пиков и тишины — вентилятору не приходится крутиться на пределе.</p>
+</details>
+<details>
+<summary>Что важнее: ватты или сертификат 80 Plus?</summary>
+<p>Сначала ватты, потом сертификат. 80 Plus говорит, сколько энергии уходит в тепло, а не в работу, — это про КПД, а не про безопасность. Порядок выбора такой: мощность под вашу сборку, затем защиты (OCP/OVP), затем сертификат. Gold — разумная середина по цене и теплу для большинства.</p>
+</details>
+<details>
+<summary>Почему блок «не тянет» карту, хотя по ваттам должно хватать?</summary>
+<p>Почти всегда дело не в ваттах, а в пиках и разъёмах. У карты кратковременные скачки потребления, и старый блок без поддержки ATX 3.x принимает их за перегрузку — защита выключает ПК. Вторая причина — один кабель с двумя хвостами вместо двух отдельных, третья — линия 12 В, которая отдаёт заметно меньше общей цифры на коробке.</p>
+</details>
+<details>
+<summary>Один кабель с двумя хвостами или два отдельных — в чём разница для видеокарты?</summary>
+<p>Два отдельных кабеля — это два независимых пути тока от блока к карте. Один кабель с двумя хвостами делит один путь на две вилки, и мощная карта на пике может не получить своё. Если у карты два разъёма — тяните два отдельных кабеля, а не один с двумя хвостами.</p>
+</details>
+<details>
+<summary>Стоит ли брать блок мощнее «на вырост»?</summary>
+<p>Не «на вырост», а «на пики и тишину». Лишние ватты не расходуются: комплектующие берут столько, сколько им нужно, зато вентилятор крутится медленнее и остаётся запас на будущую карту. Разумный запас — примерно треть сверху от реального потребления. Если менять карту в ближайшие год-два не планируете, блок сильно мощнее рекомендации не нужен.</p>
+</details>
+</section>
 
 <section class="section">
 <h2>Подходящие модели БП из каталога</h2>
@@ -348,7 +373,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 <footer><div class="container">
 <b>ПК-Инструменты</b> · офлайн-first · данные не покидают браузер<br>
-Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html">Открыть каталог</a> · <a href="guides.html">Гайды</a> · <a href="index.html">Главная</a> · <a href="faq.html">FAQ</a>
+Расчёт — ориентир для выбора, а не гарантия. <a href="catalog.html">Открыть каталог</a> · <a href="guides.html">Гайды</a> · <a href="index.html">Главная</a> · <a href="faq.html">FAQ</a><br>
+Источники данных: <a href="https://www.intel.com/content/www/us/en/ark.html" target="_blank" rel="noopener noreferrer">спецификации Intel (ARK)</a> · <a href="https://www.amd.com/en/products/processors/desktops/ryzen.html" target="_blank" rel="noopener noreferrer">AMD Ryzen</a> · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/" target="_blank" rel="noopener noreferrer">NVIDIA GeForce</a> — лимиты мощности процессоров и рекомендации по питанию видеокарт.
 </div></footer>
 <div class="toast" id="toast">Расчёт скопирован</div>
 
@@ -369,7 +395,7 @@ const GPUS=[
 {n:'Gigabyte GeForce RTX 5070 Windforce',w:250,rec:650,conn:'12v2x6'},
 {n:'ASRock Radeon RX 7700 XT Phantom Gaming',w:245,rec:750,conn:'8pin'},
 {n:'XFX Radeon RX 7800 XT SWFT 210',w:263,rec:750,conn:'8pin'},
-{n:'Sapphire PURE Radeon RX 9070 XT',w:304,rec:750,conn:'12v2x6'},
+{n:'Sapphire PURE Radeon RX 9070 XT',w:304,rec:750,conn:'8pin'},
 {n:'MSI GeForce RTX 5080 Ventus',w:360,rec:850,conn:'12v2x6'},
 {n:'ASUS TUF GeForce RTX 4090',w:450,rec:850,conn:'12vhpwr'},
 {n:'Своя видеокарта (ввести Вт)',w:0,rec:0,custom:true,conn:'8pin'}];
@@ -396,11 +422,13 @@ function segSet(box,v){box.querySelectorAll('button').forEach(b=>{const on=+b.da
 document.querySelectorAll('.seg').forEach(box=>segSet(box,segGet(box)));
 document.querySelectorAll('.seg').forEach(box=>box.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;segSet(box,b.dataset.v);calc()}));
+function syncConn(g){const s=$('conn');if(!g.custom&&g.conn)s.value=g.conn;s.disabled=!g.custom;s.title=g.custom?'Выберите разъём питания видеокарты вручную':'Разъём подставляется автоматически по выбранной видеокарте'}
 function calc(){
 const c=CPUS[+cpu.value]||CPUS[0];
 const g=GPUS[+gpu.value]||GPUS[0];
 const custom=!!g.custom;
 $('rowcustom').style.display=custom?'':'none';
+syncConn(g);
 const gw=custom?Math.max(0,+$('customw').value||0):g.w;
 const oc=segGet($('segoc')),age=segGet($('segage')),res=segGet($('segres'));
 const board=+$('board').value,mt=+$('mtype').value,dim=+$('dimms').value||0;
@@ -440,14 +468,14 @@ if(!fit.length){grid.append(el('p','mini','Подходящих моделей �
 fit.forEach(p=>{const d=el('div','psu');d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
 const a=el('a',null,'Смотреть в каталоге →');a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});
 }
-gpu.addEventListener('change',()=>{const g=GPUS[+gpu.value];if(!g.custom&&g.conn)$('conn').value=g.conn;calc()});
+gpu.addEventListener('change',calc);
 $('customw').addEventListener('input',calc);
 ['cpu','board','mtype','dimms','nvme','sata','hdd','fans','cooling','conn','psuff'].forEach(id=>$(id).addEventListener('change',calc));
 document.querySelectorAll('#periph input,#rgb').forEach(x=>x.addEventListener('change',calc));
 const PRESETS={
-office:{cpu:7,gpu:0,board:25,mtype:3,dimms:1,nvme:0,sata:1,hdd:0,fans:2,cooling:10,oc:0,age:0,res:0.10,rgb:false,conn:'8pin',customw:200},
-mid:{cpu:0,gpu:1,board:40,mtype:5,dimms:2,nvme:1,sata:0,hdd:1,fans:3,cooling:10,oc:0,age:0,res:0.20,rgb:false,conn:'8pin',customw:200},
-top:{cpu:5,gpu:10,board:60,mtype:5,dimms:2,nvme:2,sata:0,hdd:0,fans:6,cooling:25,oc:0.10,age:0,res:0.20,rgb:true,conn:'12v2x6',customw:200}};
+office:{cpu:7,gpu:0,board:25,mtype:3,dimms:1,nvme:0,sata:1,hdd:0,fans:2,cooling:10,oc:0,age:0,res:0.10,rgb:false,conn:'8pin',customw:200,psuff:'atx',periph:'110000000'},
+mid:{cpu:0,gpu:1,board:40,mtype:5,dimms:2,nvme:1,sata:0,hdd:1,fans:3,cooling:10,oc:0,age:0,res:0.20,rgb:false,conn:'8pin',customw:200,psuff:'atx',periph:'110000000'},
+top:{cpu:5,gpu:10,board:60,mtype:5,dimms:2,nvme:2,sata:0,hdd:0,fans:6,cooling:25,oc:0.10,age:0,res:0.20,rgb:true,conn:'12v2x6',customw:200,psuff:'atx',periph:'110000000'}};
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
 const k=b.dataset.preset;
 if(k==='reset'||!PRESETS[k]){$('reset2').click();return}
@@ -455,8 +483,10 @@ const p=PRESETS[k];
 $('cpu').value=p.cpu;$('gpu').value=p.gpu;$('board').value=p.board;$('mtype').value=p.mtype;
 $('dimms').value=p.dimms;$('nvme').value=p.nvme;$('sata').value=p.sata;$('hdd').value=p.hdd;
 $('fans').value=p.fans;$('cooling').value=p.cooling;$('conn').value=p.conn;$('customw').value=p.customw;
-segSet($('segoc'),p.oc);segSet($('segage'),p.age);segSet($('segres'),p.res);
-$('rgb').checked=p.rgb;calc();
+$('psuff').value=p.psuff;segSet($('segoc'),p.oc);segSet($('segage'),p.age);segSet($('segres'),p.res);
+$('rgb').checked=p.rgb;
+[...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=String(p.periph).charAt(i)==='1');
+calc();
 }));
 $('reset2').addEventListener('click',()=>{
 $('cpu').value=0;$('gpu').value=5;$('conn').value=GPUS[5].conn;$('customw').value=200;
@@ -490,17 +520,20 @@ else out.textContent='Заполните мощность или ток — по
 
 /* самопроверка расчёта (тестовый хук: вызывается только из проверок, не из живой страницы) */
 function _selftest(){
-const bak={cpu:cpu.value,gpu:gpu.value};
+const periph=[...document.querySelectorAll('#periph input')];
+const bak={cpu:cpu.value,gpu:gpu.value,cw:$('customw').value,b:$('board').value,mt:$('mtype').value,d:$('dimms').value,nv:$('nvme').value,sa:$('sata').value,hd:$('hdd').value,f:$('fans').value,cl:$('cooling').value,ff:$('psuff').value,oc:segGet($('segoc')),ag:segGet($('segage')),rs:segGet($('segres')),rgb:$('rgb').checked,ps:periph.map(x=>x.checked)};
 cpu.value=0;gpu.value=0;$('customw').value=200;$('board').value=40;$('mtype').value=5;$('dimms').value=2;
-$('nvme').value=1;$('sata').value=1;$('hdd').value=1;$('fans').value=3;$('cooling').value=10;
+$('nvme').value=1;$('sata').value=1;$('hdd').value=1;$('fans').value=3;$('cooling').value=10;$('psuff').value='atx';
 segSet($('segoc'),0);segSet($('segage'),0);segSet($('segres'),0.10);$('rgb').checked=false;
-const ps=[...document.querySelectorAll('#periph input')].map(x=>x.checked);
-document.querySelectorAll('#periph input').forEach(x=>x.checked=false);calc();
+periph.forEach(x=>x.checked=false);calc();
 const load=Math.round(88*0.75+0*0.85+40+10+7+4+8+3*1.8+10);
 const peak=Math.round(88+40+10+7+4+8+15+3*1.8+10);
 const ok=$('rload').textContent===load+' Вт'&&$('rpeak').textContent===peak+' Вт'&&$('rtotal').textContent==='206 Вт'&&$('rrec').textContent==='450 Вт';
-[...document.querySelectorAll('#periph input')].forEach((x,i)=>x.checked=ps[i]);
-cpu.value=bak.cpu;gpu.value=bak.gpu;calc();
+cpu.value=bak.cpu;gpu.value=bak.gpu;$('customw').value=bak.cw;$('board').value=bak.b;$('mtype').value=bak.mt;$('dimms').value=bak.d;
+$('nvme').value=bak.nv;$('sata').value=bak.sa;$('hdd').value=bak.hd;$('fans').value=bak.f;$('cooling').value=bak.cl;$('psuff').value=bak.ff;
+segSet($('segoc'),bak.oc);segSet($('segage'),bak.ag);segSet($('segres'),bak.rs);$('rgb').checked=bak.rgb;
+periph.forEach((x,i)=>x.checked=bak.ps[i]);
+calc();
 return ok}
 
 /* ссылка на расчёт */
@@ -531,7 +564,7 @@ if('f'in g&&num(g.f,0,12)!==null)$('fans').value=num(g.f,0,12);
 if('oc'in g)segApply($('segoc'),g.oc);
 if('ag'in g)segApply($('segage'),g.ag);
 if('rs'in g)segApply($('segres'),g.rs);
-if('rgb'in g&&+g.rgb===1)$('rgb').checked=true;
+if('rgb'in g)$('rgb').checked=+g.rgb===1;
 if('p'in g){const boxes=document.querySelectorAll('#periph input');const str=String(g.p).replace(/[^01]/g,'');if(str.length<=boxes.length)boxes.forEach((x,i)=>x.checked=str[i]==='1')}
 calc()}
 function loadFromUrl(){const q=new URLSearchParams(location.search);if(!q.has('c')&&!q.has('g'))return false;const g={};for(const[k,v]of q)g[k]=v;applyState(g);return true}
@@ -539,8 +572,9 @@ function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=
 function showToast(msg){const t=$('toast');const old=t.textContent;if(msg)t.textContent=msg;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent=old},1800)}
 $('savelink').addEventListener('click',()=>{
 const url=buildLink();
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')});
-else{fallbackCopy(url)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')}});
+const txt='Проверил свой ПК в «ПК-Инструменты»: расчётная мощность — '+$('rpeak').textContent+', рекомендация — '+$('rrec').textContent+'\n'+url;
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>showToast('Ссылка на расчёт скопирована'),()=>{fallbackCopy(txt)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')});
+else{fallbackCopy(txt)?showToast('Ссылка на расчёт скопирована'):showToast('Не удалось скопировать')}});
 if(!loadFromUrl())calc();
 </script>
 <script>
