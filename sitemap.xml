@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sonfromearth.github.io/pc-tools/index.html</loc>
+    <loc>https://sonfromearth.github.io/pc-tools/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
   </url>
@@ -26,6 +26,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://sonfromearth.github.io/pc-tools/faq.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://sonfromearth.github.io/pc-tools/checklist.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
@@ -36,17 +41,32 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sonfromearth.github.io/pc-tools/faq.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sonfromearth.github.io/pc-tools/guides.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sonfromearth.github.io/pc-tools/guides/</loc>
+    <loc>https://sonfromearth.github.io/pc-tools/guide-blok-pitaniya.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sonfromearth.github.io/pc-tools/guide-obsluzhivanie-pk.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sonfromearth.github.io/pc-tools/guide-pervoe-vklyuchenie.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sonfromearth.github.io/pc-tools/guide-videokarta.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sonfromearth.github.io/pc-tools/sborka-pk-pod-rx-9070-xt.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.5</priority>
   </url>
