@@ -13,6 +13,11 @@
 Перед правками html/js файлов создаёт их резервные копии (*.bak).
 Повторные запуски безопасны: данные просто перезаписываются из catalog.json.
 
+Изменения v3:
+  - перед сборкой автоматически запускается validate_catalog.py;
+    при ошибках в каталоге (код выхода 1 или 2) сборка останавливается;
+    если файла валидатора нет — сборка идёт дальше с предупреждением.
+
 Изменения v2:
   - gen_cpus: w = PPT (specs «Потребление (PPT/PL2)»), tdp — отдельно, tpl — как раньше;
   - gen_mb: поле vrm из specs «VRM-уровень»;
@@ -23,6 +28,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 SRC = "catalog.json"
@@ -314,9 +320,31 @@ def validate(data):
     return ok
 
 
+def run_validator():
+    """Запускает validate_catalog.py из корня репозитория.
+
+    Коды выхода валидатора: 0 — ошибок нет, 1 — есть ошибки в каталоге,
+    2 — каталог не читается. При любом ненулевом коде сборка останавливается:
+    генерировать config-data.js и патчить страницы из битого каталога нельзя.
+    """
+    if not os.path.exists("validate_catalog.py"):
+        print("0) валидация: validate_catalog.py не найден — проверки каталога ПРОПУЩЕНЫ")
+        return
+    print("0) валидация каталога")
+    r = subprocess.run([sys.executable, "validate_catalog.py"])
+    if r.returncode == 0:
+        return
+    if r.returncode == 2:
+        sys.exit("СБОРКА ПРЕРВАНА: catalog.json не читается как JSON. "
+                 "Исправьте файл и запустите python build.py снова.")
+    sys.exit("СБОРКА ПРЕРВАНА: каталог не прошёл валидацию (ошибки выше). "
+             "Исправьте их и запустите python build.py снова.")
+
+
 def main():
     if not os.path.exists(SRC):
         sys.exit(f"Не найден {SRC} — запустите из корня репозитория.")
+    run_validator()
     data = json.load(open(SRC, encoding="utf-8"))
 
     for item in find(data["items"], "gpu"):
