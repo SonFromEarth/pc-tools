@@ -270,7 +270,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <script src="config-data.js"></script>
 <script src="upgrade-calc.js"></script>
 <script>
-const CPUS=[{"n":"AMD Ryzen 5 7600","w":65,"id":"r5-7600"},{"n":"AMD Ryzen 7 7800X3D","w":120,"id":"r7-7800x3d"},{"n":"Intel Core i5-12400F","w":65,"id":"i5-12400f"},{"n":"Intel Core i7-13700K","w":125,"id":"i7-13700k","tpl":253},{"n":"AMD Ryzen 5 7600X","w":105,"id":"r5-7600x"},{"n":"AMD Ryzen 5 9600X","w":65,"id":"r5-9600x"},{"n":"AMD Ryzen 7 9700X","w":65,"id":"r7-9700x"},{"n":"AMD Ryzen 7 9800X3D","w":120,"id":"r7-9800x3d"},{"n":"AMD Ryzen 9 9950X","w":170,"id":"r9-9950x"},{"n":"Intel Core i5-14600K","w":125,"id":"i5-14600k","tpl":181},{"n":"Intel Core i9-14900K","w":125,"id":"i9-14900k","tpl":253},{"n":"Intel Core Ultra 7 265K","w":125,"id":"ultra7-265k","tpl":250}];
+const CPUS=[{"n":"AMD Ryzen 5 7600","w":88,"tdp":65,"id":"r5-7600"},{"n":"AMD Ryzen 7 7800X3D","w":162,"tdp":120,"id":"r7-7800x3d"},{"n":"Intel Core i5-12400F","w":117,"tdp":65,"id":"i5-12400f"},{"n":"Intel Core i7-13700K","w":253,"tdp":125,"id":"i7-13700k","tpl":253},{"n":"AMD Ryzen 5 7600X","w":142,"tdp":105,"id":"r5-7600x"},{"n":"AMD Ryzen 5 9600X","w":88,"tdp":65,"id":"r5-9600x"},{"n":"AMD Ryzen 7 9700X","w":88,"tdp":65,"id":"r7-9700x"},{"n":"AMD Ryzen 7 9800X3D","w":162,"tdp":120,"id":"r7-9800x3d"},{"n":"AMD Ryzen 9 9950X","w":230,"tdp":170,"id":"r9-9950x"},{"n":"Intel Core i5-14600K","w":181,"tdp":125,"id":"i5-14600k","tpl":181},{"n":"Intel Core i9-14900K","w":253,"tdp":125,"id":"i9-14900k","tpl":253},{"n":"Intel Core Ultra 7 265K","w":250,"tdp":125,"id":"ultra7-265k","tpl":250}];
 const GPUS=[{"n":"Без отдельной видеокарты (встроенная графика)","w":0,"rec":0,"conn":null,"id":null},{"n":"Palit GeForce RTX 4060 Dual","w":115,"rec":550,"conn":"8pin","id":"rtx4060-dual","len":249.9},{"n":"MSI GeForce RTX 4070 Super Ventus","w":220,"rec":650,"conn":"12vhpwr","id":"rtx4070s","len":242},{"n":"Sapphire Pulse Radeon RX 7600","w":165,"rec":550,"conn":"8pin","id":"rx7600","len":240},{"n":"ASUS TUF GeForce RTX 4090","w":450,"rec":850,"conn":"12vhpwr","id":"rtx4090","len":348},{"n":"ASUS Dual GeForce RTX 5060","w":145,"rec":550,"conn":"8pin","id":"rtx5060-dual","len":228},{"n":"Palit GeForce RTX 4060 Ti Dual","w":160,"rec":550,"conn":"8pin","id":"rtx4060ti-dual","len":249.9},{"n":"Gigabyte GeForce RTX 5070 Windforce OC","w":250,"rec":650,"conn":"12v2x6","id":"rtx5070-windforce","len":282},{"n":"ASRock Radeon RX 7700 XT Phantom Gaming","w":245,"rec":750,"conn":"8pin","id":"rx7700xt-asrock","len":328},{"n":"XFX Radeon RX 7800 XT Speedster SWFT","w":263,"rec":750,"conn":"8pin","id":"rx7800xt-xfx","len":283},{"n":"MSI GeForce RTX 5080 Ventus","w":360,"rec":850,"conn":"12v2x6","id":"rtx5080-ventus","len":303},{"n":"Sapphire PURE Radeon RX 9070 XT","w":304,"rec":750,"conn":"8pin","id":"rx9070xt-pure","len":320}];
 const PSUS=[{"n":"be quiet! System Power 10 750W","w":750,"t":"80 PLUS Bronze, частичная модульность","atx3":0,"id":"sp10-750"},{"n":"Corsair RM750e","w":750,"t":"80 PLUS Gold, ATX 3.1, модульный","atx3":1,"id":"rm750e"},{"n":"DeepCool PM750D","w":750,"t":"80 PLUS Gold, ATX 2.4, немодульный","atx3":0,"id":"pm750d"},{"n":"be quiet! Pure Power 12 650W","w":650,"t":"80 PLUS Gold, ATX 3.1, 12V-2x6","atx3":1,"id":"pure-power-12-650"},{"n":"DeepCool PN850M","w":850,"t":"80 PLUS Gold, ATX 3.1, 12V-2x6","atx3":1,"id":"pn850m"},{"n":"Chieftec Polaris 750W","w":750,"t":"80 PLUS Gold, ATX 2.4, модульный","atx3":0,"id":"polaris-750"},{"n":"Thermaltake Toughpower GF1 850W","w":850,"t":"80 PLUS Gold, ATX 3.0, модульный","atx3":1,"id":"gf1-850"},{"n":"Corsair CX650","w":650,"t":"80 PLUS Bronze, немодульный","atx3":0,"id":"cx650"},{"n":"DeepCool PF550","w":550,"t":"80 PLUS White, немодульный","atx3":0,"id":"pf550"},{"n":"Corsair RM1000e","w":1000,"t":"80 PLUS Gold, ATX 3.1, 12V-2x6","atx3":1,"id":"rm1000e"}];
 const NOM=[450,550,650,750,850,1000,1200,1300,1600];
@@ -283,7 +283,7 @@ function fillSel(box,items,fmt){
 }
 const psuFirst=el('option',null,'Не выбран (показать подходящие)');
 psuFirst.value='-1';
-fillSel(cpu,CPUS,(c)=>c.n+' — '+c.w+' Вт');
+fillSel(cpu,CPUS,(c)=>c.n+' — '+(c.tdp||c.w)+' Вт TDP / '+c.w+' Вт PPT');
 fillSel(gpu,GPUS,(g,i)=>g.w?g.n+' — '+g.w+' Вт':g.n);
 psu.append(psuFirst);
 PSUS.forEach((p,i)=>{const o=el('option',null,p.n+' — '+p.w+' Вт');o.value=i;psu.append(o)});
@@ -641,7 +641,7 @@ function buildText(){
   const g=GPUS[+gpu.value]||GPUS[0];
   const p=(+psu.value>=0)?PSUS[+psu.value]:null;
   const lines=['Сборка (конфигуратор ПК-Инструменты):',
-    '• Процессор: '+c.n+' ('+c.w+' Вт)',
+    '• Процессор: '+c.n+' ('+c.w+' Вт PPT / '+(c.tdp||c.w)+' Вт TDP)',
     '• Видеокарта: '+g.n+(g.w?' ('+g.w+' Вт, разъём '+(g.conn==='12v2x6'?'12V-2x6':g.conn==='12vhpwr'?'12VHPWR':'8-pin')+')':' (встроенная графика)')];
   if(p)lines.push('• Блок питания: '+p.n+' ('+p.w+' Вт)');
   else lines.push('• Блок питания: не выбран — ориентир от '+$('rrec').textContent);
@@ -798,8 +798,7 @@ calc();
 
       var items = [];
 
-      var cpuSpecs = { 'Потребление': c.w + ' Вт' };
-      if (c.tpl) cpuSpecs['Тепловой пакет'] = c.tpl + ' Вт';
+      var cpuSpecs = { 'Потребление (PPT/PL2)': c.w + ' Вт', 'TDP': (c.tdp||c.w) + ' Вт' };
       items.push({ category: 'Процессор', name: c.n, specs: cpuSpecs });
 
       /* Позиция 0 в GPUS — «встроенная графика» (id === null): в сравнение не включаем. */
