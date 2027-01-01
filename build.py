@@ -12,6 +12,11 @@
 Запуск из корня репозитория:  python build.py
 Перед правками html/js файлов создаёт их резервные копии (*.bak).
 Повторные запуски безопасны: данные просто перезаписываются из catalog.json.
+
+Изменения v2:
+  - gen_cpus: w = PPT (specs «Потребление (PPT/PL2)»), tdp — отдельно, tpl — как раньше;
+  - gen_mb: поле vrm из specs «VRM-уровень»;
+  - validate: проверка наличия PPT у процессоров, PPT >= TDP, наличие VRM-уровня у плат.
 """
 
 import json
@@ -64,8 +69,11 @@ def gen_cpus(cpus):
     out = []
     for i in cpus:
         w, tpl = parse_tdp(i["specs"].get("TDP"))
-        e = {"n": i["name"], "w": w, "id": i["id"]}
-        if tpl:
+        ppt = num(i["specs"].get("Потребление (PPT/PL2)"))
+        if ppt is None:
+            ppt = tpl if tpl is not None else w
+        e = {"n": i["name"], "w": ppt, "id": i["id"], "tdp": w}
+        if tpl is not None:
             e["tpl"] = tpl
         out.append(e)
     return out
@@ -104,6 +112,7 @@ def gen_mb(mbs):
                     "form": s.get("Форм-фактор"), "ddr": s.get("Память"),
                     "slots": num(s.get("Слотов памяти")), "m2": num(s.get("Разъёмов M.2")),
                     "sata": num(s.get("SATA-порты", s.get("SATA-портов"))), "bio": i.get("bio"),
+                    "vrm": num(s.get("VRM-уровень")),
                     "price": i.get("price")})
     return out
 
@@ -284,8 +293,21 @@ def validate(data):
         if miss:
             print(f"  ! id из {arr} нет в catalog.json:", sorted(miss))
             ok = False
-    for cat, exp in (("mb", len(gen_mb(find(items, "mb")))),):
-        pass
+    # PPT/TDP у процессоров и VRM-уровень у плат (v2)
+    for c in find(items, "cpu"):
+        tdp, _ = parse_tdp(c["specs"].get("TDP"))
+        ppt = num(c["specs"].get("Потребление (PPT/PL2)"))
+        if ppt is None:
+            print(f"  ! {c['id']}: нет specs['Потребление (PPT/PL2)']")
+            ok = False
+        elif tdp is not None and ppt < tdp:
+            print(f"  ! {c['id']}: PPT ({ppt}) меньше TDP ({tdp})")
+            ok = False
+    for m_ in find(items, "mb"):
+        v = num(m_["specs"].get("VRM-уровень"))
+        if v is None or not (1 <= v <= 5):
+            print(f"  ! {m_['id']}: нет или неверный specs['VRM-уровень'] (ожидалось 1..5)")
+            ok = False
     counts = {c: len(find(items, c)) for c in
               ("gpu", "cpu", "psu", "mb", "ram", "storage", "case", "cooler")}
     print("  позиции:", ", ".join(f"{k}={v}" for k, v in counts.items()))
