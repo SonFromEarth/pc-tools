@@ -139,11 +139,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="container">
 <section class="hero in" style="padding:40px 0 20px">
 <h1 style="font-size:clamp(26px,4vw,36px);margin:0 0 8px">Калькулятор <em>мощности блока питания</em></h1>
-<p style="font-size:15px">Все расчёты выполняются локально в браузере. Учётная запись не требуется, данные никуда не отправляются.</p>
+<p style="font-size:15px">Выберите процессор и видеокарту — калькулятор подскажет рекомендуемую мощность БП с запасом и покажет подходящие модели.</p>
+<p style="font-size:13px;color:var(--muted)">Бесплатно · Без регистрации · Расчёт в браузере</p>
+<p class="mini" style="text-align:center;margin:0 0 6px">Или загрузите пример сборки:</p>
 <div class="presets">
 <button class="btn ghost" type="button" data-preset="office">Офисный ПК</button>
-<button class="btn ghost" type="button" data-preset="mid">Игровой средний</button>
-<button class="btn ghost" type="button" data-preset="top">Флагман</button>
+<button class="btn ghost" type="button" data-preset="mid">Игровой ПК</button>
+<button class="btn ghost" type="button" data-preset="top">Мощный игровой ПК</button>
 <button class="btn ghost" type="button" data-preset="reset">Сбросить</button>
 </div>
 </section>
@@ -289,17 +291,17 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <p class="mini" style="margin:8px 0 0">Монитор, колонки и зарядка берут ток напрямую из розетки, поэтому на мощность блока питания не влияют. Портативные HDD 2,5" без адаптера питаются по USB — как и остальные USB-устройства в калькуляторе.</p>
 </section>
 <section class="section">
-<h2>Почему нужен запас 20–30%</h2>
-<p class="sub" style="max-width:780px;margin:0 0 12px">Калькулятор считает, сколько ватт потребляет ваша сборка под нагрузкой, и подсказывает блок питания с запасом. Запас в 20–30 процентов нужен не «на всякий случай»: блок, работающий впритык, греется, шумит и быстрее стареет. В пике — в игре или рендере — потребление подскакивает выше среднего, и у блока без запаса просто нет воздуха.</p>
+<h2>Почему у рекомендации уже есть запас</h2>
+<p class="sub" style="max-width:780px;margin:0 0 12px">Калькулятор считает, сколько ватт потребляет ваша сборка под нагрузкой, и уже добавляет к этой цифре выбранный запас на разгон, старение и апгрейд. Итог округляется вверх до стандартного номинала — блок, работающий впритык, греется, шумит и быстрее стареет, поэтому в рекомендацию заложен воздух.</p>
 <p class="sub" style="max-width:780px;margin:0 0 12px">Если мощности не хватит, компьютер не «съест сколько дадут». Он будет выключаться под нагрузкой, зависать в самый неподходящий момент, а в худшем случае — тянуть за собой остальные комплектующие. Блок питания — не то место, где экономят сто рублей на ватт.</p>
-<p class="sub" style="max-width:780px;margin:0 0 12px">Число, которое вы получите в калькуляторе, — это не «берите ровно столько». Это нижняя граница: берите блок, у которого номинал выше неё на те самые 20–30 процентов, и смотрите модели из каталога, которые калькулятор подберёт под вашу сборку.</p>
+<p class="sub" style="max-width:780px;margin:0 0 12px">Рекомендуемая мощность уже учитывает выбранный запас и округление вверх до стандартного номинала. Дополнительно добавлять 20–30% не нужно. Перед покупкой проверьте качество блока, разъёмы и требования вашей видеокарты — для этого калькулятор подбирает модели из каталога под вашу сборку.</p>
 </section>
 </main>
 
 <aside class="panel sticky">
 <h2 style="font-size:18px;margin:0 0 4px">Итог расчёта</h2>
-<div class="rline"><span>Потребление под нагрузкой</span><b id="rload" aria-live="polite">— Вт</b></div>
-<div class="rline"><span>Пик (пуск HDD + разгон)</span><b id="rpeak" aria-live="polite">— Вт</b></div>
+<div class="rline"><span>Ориентировочная нагрузка</span><b id="rload" aria-live="polite">— Вт</b></div>
+<div class="rline"><span>Расчётная максимальная нагрузка</span><b id="rpeak" aria-live="polite">— Вт</b></div>
 <div class="rline"><span>Итог с запасом и старением</span><b id="rtotal" aria-live="polite">— Вт</b></div>
 <div class="rbig"><div class="lab">Рекомендуемая мощность БП</div><div class="val" id="rrec" aria-live="polite">— Вт</div></div>
 <div class="nominals" id="nominals"></div>
@@ -308,14 +310,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="btnrow" style="justify-content:flex-start;margin-top:14px">
 <button class="btn" type="button" id="copy">Скопировать расчёт</button>
 <button class="btn ghost" type="button" id="reset2">Сбросить</button>
-<button class="btn ghost" type="button" id="savelink">Сохранить ссылку на расчёт</button>
+<button class="btn ghost" type="button" id="savelink">Скопировать ссылку</button>
 </div>
 <p class="mini" style="margin:12px 0 0">Кнопка «Сбросить» возвращает настройки к значению по умолчанию.
-Кнопка «Сохранить ссылку на расчёт» кладёт в буфер ссылку с вашими параметрами: откройте её на любом устройстве — калькулятор восстановит выбор сам.</p>
+Ссылка сохраняет выбранные комплектующие и настройки расчёта.</p>
 
 <details style="margin-top:12px">
 <summary>Как считается рекомендация</summary>
-<p class="mini">Берётся сумма потребления компонентов под нагрузкой, добавляется пик при старте системы (пуск жёстких дисков, кратковременный разгон) и запас на миллисекундные скачки видеокарты и старение конденсаторов блока. Для процессоров AMD в расчёт идёт реальный лимит мощности PPT, а не TDP: у Ryzen 5 7600 это 88 Вт при TDP 65 Вт, у 7800X3D — 162 Вт, у 9950X — 230 Вт. Для Intel — предел Maximum Turbo Power (PL2): у Core i5-14600K это 181 Вт при базовых 125 Вт. Считать по TDP — значит занижать пик примерно на треть. Итог округляется вверх до ближайшего стандартного номинала, но не ниже рекомендации производителя видеокарты; для бюджетных блоков без полной схемы DC-DC стоит брать ступень выше.</p>
+<p class="mini">Берётся сумма потребления компонентов под нагрузкой, добавляется пик при старте системы (пуск жёстких дисков, кратковременный разгон) и запас на старение конденсаторов блока. Короткие скачки нагрузки видеокарты учитываются через запас мощности — реальная устойчивость к ним зависит от конкретной модели БП. Для процессоров AMD в расчёт идёт реальный лимит мощности PPT, а не TDP: у Ryzen 5 7600 это 88 Вт при TDP 65 Вт, у 7800X3D — 162 Вт, у 9950X — 230 Вт. Для Intel — предел Maximum Turbo Power (PL2): у Core i5-14600K это 181 Вт при базовых 125 Вт. Считать по TDP — значит занижать пик примерно на треть. Итог округляется вверх до ближайшего стандартного номинала, но не ниже рекомендации производителя видеокарты; для бюджетных блоков без полной схемы DC-DC стоит брать ступень выше.</p>
 </details>
 </aside>
 </div>
@@ -386,7 +388,7 @@ const NOM=[450,550,650,750,850,1000,1200,1300,1600];
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 const cpu=$('cpu'),gpu=$('gpu');
-CPUS.forEach((c,i)=>{const o=el('option',null,c.n+' — '+c.tdp+' Вт TDP / '+c.w+' Вт PPT');o.value=i;cpu.append(o)});
+CPUS.forEach((c,i)=>{const intel=c.n.indexOf('Intel')===0;const o=el('option',null,c.n+' — '+c.tdp+' Вт TDP / '+c.w+' Вт '+(intel?'лимит мощности':'PPT'));o.value=i;cpu.append(o)});
 GPUS.forEach((g,i)=>{const o=el('option',null,g.n+(g.w?' — '+g.w+' Вт':''));o.value=i;gpu.append(o)});
 gpu.value=5;
 function segGet(box){return +box.querySelector('.on').dataset.v}
@@ -419,7 +421,7 @@ const hr=$('headroom');
 if(hr){
 const spare=rec>1600?0:Math.round(rec-total);
 hr.textContent=rec>1600?'Запас на апгрейд не считается: нагрузка выше 1600 Вт.':
-(spare>=250?'Запас сверх выбранного резерва — около '+spare+' Вт: хватит на замену видеокарты на класс выше, апгрейд без нового блока.':
+(spare>=250?'Сверх выбранного резерва остаётся около '+spare+' Вт. Это может пригодиться при апгрейде, но требования новой видеокарты нужно проверить отдельно.':
 (spare>=100?'Запас сверх выбранного резерва — около '+spare+' Вт: на заметный апгрейд видеокарты может не хватить, рассмотрите блок на ступень выше.':
 'Блок подобран впритык: сверх выбранного резерва запаса почти нет ('+spare+' Вт) — задайте запас на апгрейд 20–30% или возьмите блок мощнее.'));}
 const box=$('nominals');box.textContent='';
