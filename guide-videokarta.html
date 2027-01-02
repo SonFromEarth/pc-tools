@@ -11,6 +11,7 @@
   --text:#e8eaf0; --muted:#9aa3b2; --accent:#4da3ff; --accent2:#37c58f;
   --warn:#f0b429; --danger:#e5734f;
 }
+html[data-theme="light"]{--bg:#f4f7fb;--bg2:#eaf0f7;--card:#fff;--line:#d9e2ee;--text:#17222f;--muted:#5a6b82;--accent:#1f6fe0;--accent2:#1f8a55;--warn:#9b6a00;--danger:#b3402d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -84,20 +85,35 @@ footer a{color:var(--muted)}
 footer a:hover{color:var(--text)}
 @media (max-width:600px){h1{font-size:24px}h2{font-size:19px}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.skip-link{position:absolute;left:-9999px;top:8px;padding:10px 14px;border-radius:10px;background:var(--panel-solid,#171f2e);color:var(--text,#e8eef7);border:1px solid var(--accent,#2ee6c8);z-index:100;text-decoration:none}
+.skip-link:focus{left:8px}
 </style>
+<link rel="canonical" href="https://sonfromearth.github.io/pc-tools/guide-videokarta.html">
+<meta property="og:url" content="https://sonfromearth.github.io/pc-tools/guide-videokarta.html">
+<meta property="og:title" content="Как выбрать видеокарту — ПК-Инструменты">
+<meta property="og:description" content="Простой гайд: как выбрать видеокарту под своё разрешение, посчитать блок питания и не ошибиться с совместимостью. Для тех, кто собирает ПК впервые.">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230f1420%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2720%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%2025h8M16%2020v5%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 </head>
 <body>
+<div id="site-header"></div>
+<noscript><div style="padding:10px 16px;font-size:14px;border-bottom:1px solid var(--border,#2a3040)">Навигация: <a href="index.html">Главная</a> · <a href="catalog.html">Каталог</a> · <a href="build.html">Конфигуратор</a> · <a href="calculator.html">Калькулятор БП</a> · <a href="guides.html">Гайды</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Словарь</a> · <a href="checklist.html">Чек-лист</a></div></noscript>
 
 <header><div class="wrap header-in"><a class="logo" href="index.html">ПК<span>ИНСТРУМЕНТЫ</span></a>
 <nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="builds.html">Сборки</a><a href="guides.html" class="on">Гайды</a><a href="checklist.html">Чек-лист</a><a href="glossary.html">Словарь</a><a href="faq.html">FAQ</a></nav></div></header>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
   <p class="crumbs"><a href="index.html">Главная</a> › <span>Как выбрать видеокарту</span></p>
 
   <span class="kicker">Гайды</span>
   <h1>Как выбрать видеокарту</h1>
-  <p class="meta">Обновлено: 31.12.2026 · 8–10 минут чтения</p>
+  <p class="meta">Обновлено: 02.01.2027 · 10–12 минут чтения</p>
 
   <p class="lead">Видеокарта — самая дорогая деталь типовой игровой сборки, и
   именно она чаще всего определяет, что вы вообще сможете купить: под мощную
@@ -115,12 +131,13 @@ footer a:hover{color:var(--text)}
       <li><a href="#compat">Шаг 4. Совместимость: корпус, плата, процессор</a></li>
       <li><a href="#mistakes">Частые ошибки</a></li>
       <li><a href="#who">Кому что подойдёт</a></li>
+      <li><a href="#faq">Вопросы и ответы</a></li>
       <li><a href="#next">Что дальше</a></li>
     </ol>
   </div>
 
   <div class="card tldr">
-    <h2 id="tldr">Коротко: главное</h2>
+<h2 id="tldr">Коротко: главное</h2>
     <ul class="check">
       <li>Сначала решите, в каком разрешении играете (или планируете):
         от этого зависит класс карты, а не наоборот.</li>
@@ -174,6 +191,21 @@ footer a:hover{color:var(--text)}
   <p>Обратите внимание: в каталоге объём памяти указан для каждой карты, и
   его удобно сравнивать прямо в таблице — без переходов по сайтам.</p>
 
+  <h3>Что значит каждая строка в характеристиках карты</h3>
+  <div class="tscroll">
+  <table>
+    <tr><th>Строка</th><th>Что это</th><th>На что влияет</th></tr>
+    <tr><td>Память</td><td>Объём и тип видеопамяти, например «8 ГБ GDDR6»</td><td>Скорость на вашем разрешении и в свежих играх</td></tr>
+    <tr><td>Шина</td><td>Разрядность шины памяти, например «128 бит»</td><td>Пропускная способность — вместе с типом памяти</td></tr>
+    <tr><td>TGP</td><td>Энергопотребление карты в ваттах</td><td>Мощность блока питания и нужные кабели</td></tr>
+    <tr><td>Разъёмы питания</td><td>Например, «1×8-pin» или 12V-2x6</td><td>Какой кабель тянуть и есть ли он у блока</td></tr>
+    <tr><td>Длина</td><td>Габарит карты в миллиметрах</td><td>Влезет ли в корпус — сравните с «максимальной длиной видеокарты» в характеристиках корпуса</td></tr>
+    <tr><td>Рекомендуемый БП</td><td>Минимальная мощность блока под эту карту</td><td>Бюджет блока питания — цифра уже с запасом под сборку</td></tr>
+  </table>
+  </div>
+  <p>Эти строки удобно сравнивать прямо в <a href="catalog.html">каталоге</a>:
+  по объёму памяти, потреблению и длине видно, какая карта встанет в вашу сборку,
+  ещё до покупки.</p>
   <div class="card warnc">
     <p><b>Важно:</b> не покупайте карту под блок питания, которого у вас нет
     и который вы не планируете менять. Сначала посчитайте потребление всей
@@ -192,10 +224,9 @@ footer a:hover{color:var(--text)}
     <li>Блок лучше брать с запасом примерно 20–30% от потребления сборки:
       с запасом он тише, холоднее и прослужит дольше.</li>
     <li>Подробный разбор мощности, разъёмов и стандартов — в гайде
-      «Как выбрать блок питания» (готовится).</li>
+      «<a href="guide-blok-pitaniya.html">Как выбрать блок питания</a>» из этого же раздела.</li>
   </ul>
-  <!-- ПОДСКАЗКА: когда файл калькулятора встанет на сайт, добавьте сюда
-  кнопку: <a class="btn" href="ИМЯ_ФАЙЛА.html">Посчитать мощность БП</a> -->
+  <a class="btn" href="calculator.html">Посчитать мощность БП</a>
 
   <h2 id="compat">Шаг 4. Совместимость: корпус, плата, процессор</h2>
   <p>Три вещи, которые проверяют редко и зря:</p>
@@ -254,13 +285,33 @@ footer a:hover{color:var(--text)}
     в играх.</p>
   </div>
 
+  <h2 id="faq">Вопросы и ответы</h2>
+  <div class="card">
+    <p><b>Как понять, влезет ли карта в корпус, не собирая всё вживую?</b> Одна цифра из
+      характеристик корпуса — «максимальная длина видеокарты». Сравните её с длиной карты,
+      не забудьте про толщину: карта на 2,5–3 слота может перекрыть разъёмы. 
+      <a href="faq.html#q12">Подробнее в FAQ</a></p>
+    <p><b>16 ГБ или 32 ГБ — где проходит граница «уже не хватает»?</b> Граница не в объёме,
+      а в том, что вы делаете: игра плюс браузер со вкладками и запись — и 16 ГБ кончаются.
+      32 ГБ — комфортный стандарт прямо сейчас, а не «на вырост». <a href="faq.html#q13">Подробнее в FAQ</a></p>
+    <p><b>Встанет ли старая карта в новую плату?</b> Почти всегда да: PCIe совместим
+      «снизу вверх», в играх разница между поколениями почти не видна. Проверяйте
+      только физический слот x16. <a href="faq.html#q7">Подробнее в FAQ</a></p>
+    <p><b>Нужно ли менять блок питания при добавлении видеокарты?</b> Не всегда, но без
+      запаса по мощности добавление карты — это выключение под нагрузкой, а не ускорение.
+      Считайте потребление до покупки. <a href="faq.html#q40">Подробнее в FAQ</a></p>
+    <p><b>Что должно быть в коробке с картой?</b> Сама карта, переходник питания (если
+      карта на 12V-2x6, а блок старый) — диска с драйвером ждать не стоит: драйвер
+      качается с сайта производителя. <a href="faq.html#q35">Подробнее в FAQ</a></p>
+  </div>
   <h2 id="next">Что дальше</h2>
   <p>Выбрали класс — переходите в <a href="catalog.html">каталог</a> и
   отберите 2–3 карты по памяти и цене, а затем соберите их вместе с
   процессором и блоком питания в <a href="build.html">конфигураторе</a>:
   он проверит совместимость и посчитает итоговую мощность.</p>
-  <p>Следующий гайд серии — «Как выбрать блок питания»: разберём мощность,
-  разъёмы и стандарт ATX 3.1 простым языком. Он выйдет в этом же разделе.</p>
+  <p>Парный гайд серии — «<a href="guide-blok-pitaniya.html">Как выбрать
+  блок питания</a>»: мощность, разъёмы и стандарт ATX 3.1 простым языком — уже
+  в этом же разделе.</p>
 
   <div class="cta">
     <p><b>Готовы выбрать карту?</b></p>
@@ -284,5 +335,6 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 
+<script src="layout.js"></script>
 </body>
 </html>

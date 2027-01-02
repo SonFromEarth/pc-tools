@@ -141,7 +141,7 @@ function computeScore(answers) {
 (function selfCheck() {
   var allCorrect = QUIZ.map(function (item) { return item.correct; });
   var allWrong = QUIZ.map(function (item) { return (item.correct + 1) % 4; });
-  var partial = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
+  var partial = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
   var withGaps = [0, undefined, 2, undefined, 0, undefined, 2, undefined, 0, undefined, 2, undefined];
 
   console.assert(computeScore([]).correct === 0, "пустой массив ответов — ноль верных");

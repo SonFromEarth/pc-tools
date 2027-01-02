@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sonfromearth.github.io/pc-tools/calculator.html">
 <meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0f1420;--panel:rgba(23,31,46,.72);--panel2:rgba(33,43,64,.8);--panel-solid:#171f2e;--text:#e8eef7;--muted:#9fb0c8;--accent:#2ee6c8;--accent2:#7aa2ff;--accent-ink:#06231d;--border:rgba(255,255,255,.09);--header:rgba(15,20,32,.55);--good:#7bd88f;--warn:#f2c66d}
 [data-theme="light"]{--bg:#f4f7fb;--panel:rgba(255,255,255,.68);--panel2:rgba(234,240,247,.74);--panel-solid:#ffffff;--text:#17222f;--muted:#5a6b82;--border:rgba(20,35,55,.12);--header:rgba(255,255,255,.6);--good:#2e8b57;--warn:#a8741a;--accent:#0b7a6a;--accent2:#3a6bd8;--accent-ink:#ffffff}
@@ -131,9 +131,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .sheet,.top,.sticky-head{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))}
 }
+.skip-link{position:absolute;left:-9999px;top:8px;padding:10px 14px;border-radius:10px;background:var(--panel-solid,#171f2e);color:var(--text,#e8eef7);border:1px solid var(--accent,#2ee6c8);z-index:100;text-decoration:none}
+.skip-link:focus{left:8px}
 </style>
+<link rel="canonical" href="https://sonfromearth.github.io/pc-tools/calculator.html">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 </head>
-<body>
+<body><a class="skip-link" href="#main">Перейти к содержимому</a>
 <div id="site-header"></div>
 
 <div class="container">
@@ -151,7 +157,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </section>
 
 <div class="cgrid">
-<main>
+<main id="main">
 <form class="panel" id="cfg" autocomplete="off" onsubmit="return false">
 <fieldset>
 <legend>Железо</legend>
@@ -463,7 +469,8 @@ const cw=$('connwarn');
 if(connNow==='12v2x6'||connNow==='12vhpwr'){cw.textContent='Для этой видеокарты нужен разъём 16-pin ('+(connNow==='12v2x6'?'12V-2x6':'12VHPWR')+') — берите блок стандарта ATX 3.0/3.1 со штатным кабелем 16-pin.';cw.style.display='';}
 else{cw.textContent='';cw.style.display='none';}
 const grid=$('psugrid');grid.textContent='';
-const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600&&((connNow==='12v2x6'||connNow==='12vhpwr')?p.atx3:true)).sort((a,b)=>a.w-b.w).slice(0,4);
+const ffNow=$('psuff').value;
+const fit=PSUS.filter(p=>p.w>=rec&&rec<=1600&&((connNow==='12v2x6'||connNow==='12vhpwr')?p.atx3:true)&&(!p.ff||p.ff===ffNow)).sort((a,b)=>a.w-b.w).slice(0,4);
 if(!fit.length){grid.append(el('p','mini','Подходящих моделей в каталоге не нашлось — ищите блок с запасом мощности на сайте производителя.'))}
 fit.forEach(p=>{const d=el('div','psu');d.append(el('b',null,p.n));d.append(el('div','w','≈ '+p.w+' Вт'));d.append(el('div','s',p.t));
 const a=el('a',null,'Смотреть в каталоге →');a.href='catalog.html?psu='+rec+((connNow==='12v2x6'||connNow==='12vhpwr')?'&std=1':'');d.append(a);grid.append(d)});

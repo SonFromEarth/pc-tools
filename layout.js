@@ -211,8 +211,22 @@
     else applyTheme(readSavedTheme());
   });
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function autoLoadQuiz() {
+    if (!document.getElementById('quiz')) return;
+    const loaded = Array.from(document.scripts).some((script) => /(?:^|\/)quiz\.js(?:[?#].*)?$/.test(script.getAttribute('src') || ''));
+    if (loaded) return;
+    const script = document.createElement('script');
+    script.src = 'quiz.js';
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+
+  function init() {
     injectBaseStyles();
     renderHeader();
-  });
+    autoLoadQuiz();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();

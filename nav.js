@@ -32,9 +32,6 @@
     { href: 'checklist.html',                title: 'Чек-лист' },
     { href: 'glossary.html',                 title: 'Словарь' },
     { href: 'faq.html',                      title: 'FAQ' },
-    { href: 'compare.html',                  title: 'Сравнение' },
-    { href: 'search.html',                   title: 'Поиск' },
-    { href: 'tv-smartphones.html',           title: 'ТВ и смартфоны' }
   ];
 
   /* ---------- Безопасные помощники ---------- */

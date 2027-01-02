@@ -28,7 +28,8 @@
     readBuild: null,
     selected: {},   // name -> true
     current: null,  // нормализованная текущая сборка (не сохраняется)
-    tableWrap: null
+    tableWrap: null,
+    hideSame: false
   };
 
   /* ---------- хранилище ---------- */
@@ -248,12 +249,17 @@
     var totals = cols.map(function () { return 0; });
 
     cats.forEach(function (cat) {
+      var cells2 = cols.map(function (b) {
+        var cell = '';
+        b.items.forEach(function (it) { if (it.category === cat && !cell) cell = it; });
+        return cell;
+      });
+      if (state.hideSame && cols.length > 1 && cells2.every(function (c, i) {
+          return i === 0 || (c && cells2[0] && c.name === cells2[0].name && c.price === cells2[0].price) || (!c && !cells2[0]);
+        })) return;
       html += '<tr><td>' + esc(cat) + '</td>';
       cols.forEach(function (b, i) {
-        var cell = '';
-        b.items.forEach(function (it) {
-          if (it.category === cat && !cell) cell = it;
-        });
+        var cell = cells2[i];
         if (cell) {
           if (cell.price !== null) totals[i] += cell.price;
           else anyMissing = true;
@@ -336,6 +342,19 @@
       renderTable(names);
     });
     bar.appendChild(go);
+
+    var hideChk = document.createElement('label');
+    hideChk.className = 'cmp-hide';
+    var hideInput = document.createElement('input');
+    hideInput.type = 'checkbox';
+    hideInput.checked = state.hideSame;
+    hideInput.addEventListener('change', function () {
+      state.hideSame = hideInput.checked;
+      if (state.tableWrap) renderTable(selectedNames());
+    });
+    hideChk.appendChild(hideInput);
+    hideChk.appendChild(document.createTextNode('скрыть одинаковые'));
+    bar.appendChild(hideChk);
 
     var clear = document.createElement('button');
     clear.type = 'button';

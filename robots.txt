@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+Disallow: /pc-tools/nav-demo.html
+Disallow: /pc-tools/guide-template.html
+
 Sitemap: https://sonfromearth.github.io/pc-tools/sitemap.xml

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПК не включается: пошаговая диагностика — ПК-Инструменты</title>
+<meta name="description" content="Не включается после сборки или чистки? Пошаговая диагностика от полной тишины до пустого экрана: восемь шагов от кабеля до одной планки памяти, без вынимания всего разом.">
+<link rel="canonical" href="https://sonfromearth.github.io/pc-tools/ne-vklyuchaetsya.html">
+<meta property="og:url" content="https://sonfromearth.github.io/pc-tools/ne-vklyuchaetsya.html">
+<meta property="og:title" content="ПК не включается: пошаговая диагностика — ПК-Инструменты">
+<meta property="og:description" content="Не включается после сборки или чистки? Пошаговая диагностика от полной тишины до пустого экрана: восемь шагов от кабеля до одной планки памяти, без вынимания всего разом.">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#11141b;--bg2:#171b24;--card:#1e2432;--card2:#242b3c;--line:#2d3548;--text:#e8ecf4;--muted:#9aa6bc;--accent:#4f9dff;--accent2:#35d668;--warn:#ff8b4f;--radius:14px}
+html[data-theme="light"]{--bg:#f4f7fb;--bg2:#eaf0f7;--card:#fff;--card2:#eef3f9;--line:#d9e2ee;--text:#17222f;--muted:#5a6b82;--accent:#1f6fe0;--accent2:#1f9d55;--warn:#b65c00}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(17,20,27,.94);border-bottom:1px solid var(--line);z-index:10}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:var(--text)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--text);background:var(--card)}
+nav a.on{color:var(--text);background:var(--card2)}
+main{padding:32px 0 48px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin-bottom:10px}
+h2{font-size:clamp(20px,3vw,26px);margin:34px 0 12px}
+h3{font-size:18px;margin:22px 0 8px;color:var(--text)}
+p{margin:0 0 12px}
+.sub{color:var(--muted);margin-bottom:8px}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin:18px 0}
+.toc ol{margin:8px 0 0 20px}
+.toc a{color:var(--text)}
+ul.list,ol.list{margin:8px 0 14px 20px}
+ul.list li,ol.list li{margin:6px 0}
+ul.stop{list-style:none;margin:10px 0}
+ul.stop li{background:rgba(255,139,79,.08);border-left:3px solid var(--warn);border-radius:8px;padding:10px 14px;margin:8px 0}
+.tips{list-style:none;margin:10px 0}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.note{border-left:3px solid var(--accent);background:rgba(79,157,255,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warnbox{border-left:3px solid var(--warn);background:rgba(255,139,79,.08);border-radius:8px;padding:12px 16px;margin:14px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.cta a{background:var(--accent);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600}
+.cta a.alt{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 15px/1.4 "PT Sans",Arial,sans-serif;cursor:pointer}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.kicker{color:var(--accent2);font-size:14px;font-weight:700}
+.lead{color:var(--muted);font-size:17px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0;text-align:center}
+footer a{color:var(--muted)}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent2);flex:none}
+.total-wrap{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}
+.total{background:var(--card2);border-radius:10px;padding:8px 14px;font-size:15px}
+button.reset{background:var(--card2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+button.reset:hover{color:var(--text)}
+.bar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .25s}
+.bar.big{height:12px}
+.stage{margin:26px 0}
+.stage-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage-h .st{color:var(--muted);font-size:14px}
+@media(max-width:640px){.header-in{justify-content:center}nav{justify-content:center}}
+.skip-link{position:absolute;left:-9999px;top:8px;padding:10px 14px;border-radius:10px;background:var(--panel-solid,#171f2e);color:var(--text,#e8eef7);border:1px solid var(--accent,#2ee6c8);z-index:100;text-decoration:none}
+.skip-link:focus{left:8px}
+
+.card.tldr{border-left:3px solid var(--accent2)}
+.tscroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th{background:var(--bg2);color:var(--muted);font-weight:700}
+td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;
+  border-radius:2px;border:2px solid var(--accent2)}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230f1420%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2720%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%2025h8M16%2020v5%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+</head>
+<body>
+<div id="site-header"></div>
+<script src="layout.js"></script>
+<noscript>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="wrap" style="padding:16px">
+<div class="wrap">
+<h1>ПК не включается: быстрый порядок проверки</h1>
+<p>Пошаговая диагностика требует включённого JavaScript. Без него — пройдите порядок вручную:</p>
+<ol style="line-height:1.6">
+<li><b>Кабель и выключатель.</b> Кабель до конца в розетке и в блоке, тумблер на блоке — «включено».</li>
+<li><b>Питание процессора.</b> 8-pin кабель в левом верхнем углу платы вставлен до щелчка.</li>
+<li><b>Кнопка корпуса.</b> Провод Power SW стоит на своих пинах платы.</li>
+<li><b>Видеокарта и монитор.</b> Кабель питания карты до конца; монитор подключён к видеокарте, а не к плате.</li>
+<li><b>Память.</b> Планка сидит до щелчка; при сомнениях оставьте одну планку в слоте второго канала.</li>
+<li><b>Тишина осталась.</b> Не разбирайте всё разом: вернитесь к порядку проверки в гайде про первое включение и в FAQ.</li>
+</ol>
+<p>Подробные ответы: <a href="faq.html#q27">«Почему ПК не включается после сборки»</a>, главная карточка <a href="faq.html#t5">«Что делать, если ПК не включается»</a>.</p>
+<p>Собрали и прошли первый запуск — <a href="checklist.html">чек-лист сборки</a> поможет не пропустить остальные пункты.</p>
+</div>
+</div>
+</noscript>
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="index.html">Главная</a> › <span>Диагностика</span></p>
+  <span class="kicker">Инструмент</span>
+  <h1>ПК не включается: пошаговая диагностика</h1>
+  <p class="lead">Отвечайте «да» или «нет» — и двигайтесь от самого частого к более редкому.
+  Ничего вынимать не нужно до последнего шага. Каждый шаг — одна проверка и одна поправка.</p>
+
+  <div class="card" id="diag">
+    <p style="margin:0 0 10px"><span id="diag-progress" style="color:var(--muted);font-size:14px"></span></p>
+    <div id="diag-step" aria-live="polite"></div>
+    <p style="margin:16px 0 0"><button class="btn ghost" type="button" id="diag-restart">Начать заново</button></p>
+  </div>
+
+  <div class="note">
+    <p><b>Подробные ответы:</b> <a href="faq.html#q27">«Почему ПК не включается после сборки»</a> ·
+    главная карточка <a href="faq.html#t5">«Что делать, если ПК не включается»</a>.</p>
+  </div>
+
+  <h2 id="next">Что дальше</h2>
+  <p>Компьютер завёлся — закрепите результат: <a href="guide-pervoe-vklyuchenie.html">гайд про первое включение и BIOS</a>
+  подскажет, что проверить сразу, а <a href="checklist.html">чек-лист сборки</a> — что не забыть на будущее.</p>
+  <div class="cta">
+    <a class="btn" href="guide-pervoe-vklyuchenie.html">Гайд: первое включение</a>
+    <a class="btn ghost" href="checklist.html">Чек-лист сборки</a>
+  </div>
+</main>
+<script>
+(function(){
+  var S=[
+   {q:'Нажимаете кнопку — что происходит?',
+    options:[['Ничего: полная тишина, индикаторы не горят, вентиляторы не крутят',1],
+             ['Вентиляторы крутят, но на экране пусто',4]]},
+   {q:'Кабель питания воткнут до конца — и в розетку, и в блок? Тумблер на блоке стоит в положении «включено»?',
+    no:'Кабели «почти воткнутые» — частая причина полной тишины. Вставьте до конца и включите снова. Не помогло — идём дальше.'},
+   {q:'Питание процессора: 8-pin кабель в верхнем углу платы вставлен до щелчка?',
+    no:'«Почти воткнутый» кабель питания процессора выглядит воткнутым, но не работает. Нажмите до щелчка и включите снова. Не помогло — идём дальше.'},
+   {q:'Провод от корпуса к пинам Power SW стоит на своих пинах платы?',
+    no:'Без Power SW на своих пинах кнопка корпуса ничего не запускает. Сверьтесь с надписью на плате и вставьте провод обратно. Не помогло — идём дальше.'},
+   {q:'Монитор включён, а его кабель идёт к видеокарте, а не к материнской плате?',
+    no:'Если у процессора нет встроенной графики, картинка всегда с видеокарты. Переключите кабель монитора к видеокарте и включите снова. Не помогло — идём дальше.'},
+   {q:'Если у видеокарты есть дополнительный разъём питания — кабель(и) воткнуты до конца?',
+    no:'Кабель питания видеокарты, воткнутый «почти до конца», даёт ровно такой симптом: вентиляторы крутят, экрана нет. Вставьте до щелчка и включите снова. Не помогло — идём дальше.'},
+   {q:'ПК перестал включаться после чистки или переноса?',
+    options:[['Да, после чистки или переноса',8],['Нет, это первая сборка',7]]},
+   {q:'Последний шаг без разборки: оставьте одну планку памяти в слоте второго канала и включите снова. Заработало?',
+    options:[['Да, заработало',9],['Нет, тишина или пустой экран',10]]},
+   {result:{t:'Похоже, что-то отошло при чистке или переносе',b:'Проверьте: кабель в розетке и в блоке до конца, тумблер «включено», память и разъёмы на местах. Если не помогло — не разбирайте заново в спешке, а пройдите разъёмы по одному.',
+      links:[['Как это проверяют по шагам — в FAQ','faq.html#q53'],['Гайд про первое включение','guide-pervoe-vklyuchenie.html']]}},
+   {result:{t:'Виновник скорее всего найден — память',b:'Верните остальные планки по одной, проверяя после каждой: так вы поймёте, какая планка или какой слот подводит. Одна планка во втором канале — рабочая конфигурация для первого запуска.',
+      links:[['Как это проверяют по шагам — в FAQ','faq.html#q27'],['Гайд про первое включение и BIOS','guide-pervoe-vklyuchenie.html']]}},
+   {result:{t:'Простые проверки кончились — дальше по порядку, а не всё разом',b:'Пройдите полный порядок проверки из FAQ: питание процессора 8-pin, питание видеокарты, одна планка во втором канале, провод Power SW. Чек-лист сборки подскажет, что ещё могло быть пропущено.',
+      links:[['Порядок проверки из FAQ','faq.html#q27'],['Главная карточка «Что делать, если ПК не включается»','faq.html#t5'],['Что делать, если после чистки не включается','faq.html#q53'],['Чек-лист сборки — 50 пунктов','checklist.html']]}}
+  ];
+  var TOTAL=8;
+  var idx=0;
+  var box=document.getElementById('diag-step'), prog=document.getElementById('diag-progress');
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function result(r){
+    prog.textContent='Готово';
+    var h='<h2 style="margin-top:0">'+esc(r.t)+'</h2><p>'+esc(r.b)+'</p><ul style="line-height:1.7">';
+    for(var i=0;i<r.links.length;i++){h+='<li><a href="'+r.links[i][1]+'">'+esc(r.links[i][0])+'</a></li>';}
+    h+='</ul>';
+    box.innerHTML=h;
+  }
+  function show(n){
+    idx=n;
+    var st=S[n];
+    if(st.result){result(st.result);return;}
+    prog.textContent='Шаг '+(n+1)+' из '+TOTAL;
+    var h='<p style="font-size:17px;line-height:1.55"><b>'+esc(st.q)+'</b></p>';
+    if(st.options){
+      h+='<p style="margin:14px 0 8px">';
+      for(var i=0;i<st.options.length;i++){
+        h+='<button class="btn" type="button" data-go="'+st.options[i][1]+'" style="margin:0 8px 8px 0">'+esc(st.options[i][0])+'</button>';
+      }
+      h+='</p>';
+    } else if(st.no){
+      h+='<p style="margin:14px 0 8px"><button class="btn" type="button" data-go="'+(n+1)+'">Да, проверено — идём дальше</button> <button class="btn ghost" type="button" data-go="1" data-note="1">Нет — а что делать?</button></p>';
+    }
+    box.innerHTML=h;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target;
+    if(b.tagName!=='BUTTON'||!b.getAttribute('data-go'))return;
+    if(b.getAttribute('data-note')){
+      var old=box.querySelector('.diag-advice');
+      if(old)old.remove();
+      var more=box.querySelector('.diag-more');
+      if(more)more.remove();
+      var p=document.createElement('p');
+      p.className='diag-advice';
+      p.style.cssText='color:var(--muted);font-size:14.5px;margin:10px 0 0';
+      p.textContent=S[idx].no;
+      b.parentElement.appendChild(p);
+      var wrap=document.createElement('p');
+      wrap.className='diag-more';
+      wrap.style.margin='10px 0 0';
+      wrap.innerHTML='<button class="btn" type="button" data-go="'+(idx+1)+'">Исправил — идём дальше</button>';
+      b.parentElement.appendChild(wrap);
+      return;
+    }
+    show(parseInt(b.getAttribute('data-go'),10));
+  });
+  document.getElementById('diag-restart').addEventListener('click',function(){show(0);});
+  show(0);
+})();
+</script>
+</body>
+</html>

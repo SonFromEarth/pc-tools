@@ -23,6 +23,7 @@
   --text:#e8eaf0; --muted:#9aa3b2; --accent:#4da3ff; --accent2:#37c58f;
   --warn:#f0b429; --danger:#e5734f;
 }
+html[data-theme="light"]{--bg:#f4f7fb;--bg2:#eaf0f7;--card:#fff;--line:#d9e2ee;--text:#17222f;--muted:#5a6b82;--accent:#1f6fe0;--accent2:#1f8a55;--warn:#9b6a00;--danger:#b3402d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -96,21 +97,36 @@ footer a{color:var(--muted)}
 footer a:hover{color:var(--text)}
 @media (max-width:600px){h1{font-size:24px}h2{font-size:19px}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.skip-link{position:absolute;left:-9999px;top:8px;padding:10px 14px;border-radius:10px;background:var(--panel-solid,#171f2e);color:var(--text,#e8eef7);border:1px solid var(--accent,#2ee6c8);z-index:100;text-decoration:none}
+.skip-link:focus{left:8px}
 </style>
+<link rel="canonical" href="https://sonfromearth.github.io/pc-tools/guide-blok-pitaniya.html">
+<meta property="og:url" content="https://sonfromearth.github.io/pc-tools/guide-blok-pitaniya.html">
+<meta property="og:title" content="Как выбрать блок питания — ПК-Инструменты">
+<meta property="og:description" content="Гайд: как выбрать блок питания для ПК — сколько ватт нужно сборке, какая сертификация 80 Plus важна, что такое ATX 3.1 и 12V-2x6, и какие ошибки совершают чаще всего.">
+<meta property="og:site_name" content="ПК-Инструменты">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sonfromearth.github.io/pc-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230f1420%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2720%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M12%2025h8M16%2020v5%27%20stroke%3D%27%232ee6c8%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 </head>
 
 <body>
+<div id="site-header"></div>
+<noscript><div style="padding:10px 16px;font-size:14px;border-bottom:1px solid var(--border,#2a3040)">Навигация: <a href="index.html">Главная</a> · <a href="catalog.html">Каталог</a> · <a href="build.html">Конфигуратор</a> · <a href="calculator.html">Калькулятор БП</a> · <a href="guides.html">Гайды</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Словарь</a> · <a href="checklist.html">Чек-лист</a></div></noscript>
 
 <header><div class="wrap header-in"><a class="logo" href="index.html">ПК<span>ИНСТРУМЕНТЫ</span></a>
 <nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="build.html">Конфигуратор</a><a href="calculator.html">Калькулятор БП</a><a href="builds.html">Сборки</a><a href="guides.html" class="on">Гайды</a><a href="checklist.html">Чек-лист</a><a href="glossary.html">Словарь</a><a href="faq.html">FAQ</a></nav></div></header>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
   <p class="crumbs"><a href="index.html">Главная</a> › <span>Как выбрать блок питания</span></p>
 
   <span class="kicker">Гайды</span>
   <h1>Как выбрать блок питания</h1>
-  <p class="meta">Обновлено: 31.12.2026 · 8–10 минут чтения</p>
+  <p class="meta">Обновлено: 02.01.2027 · 9–11 минут чтения</p>
 
   <p class="lead">Блок питания — единственная деталь, которую берут «на годы», а выбирают
   по остаточному принципу. Разбираемся, сколько ватт на самом деле нужно вашей сборке,
@@ -124,12 +140,13 @@ footer a:hover{color:var(--text)}
       <li><a href="#s2">Сертификация и качество</a></li>
       <li><a href="#s3">Кабели, форм-фактор и ATX 3.1</a></li>
       <li><a href="#mistakes">Частые ошибки</a></li>
+      <li><a href="#faq">Вопросы и ответы</a></li>
       <li><a href="#next">Что дальше</a></li>
     </ol>
   </div>
 
   <div class="card tldr">
-    <h2 id="tldr">Коротко: главное</h2>
+<h2 id="tldr">Коротко: главное</h2>
     <ul class="check">
       <li>Считайте мощность честно и берите запас 20–30&nbsp;%: сборке с игровой
         видеокартой обычно хватает качественного 650–750&nbsp;Вт. Точную цифру даст
@@ -152,6 +169,9 @@ footer a:hover{color:var(--text)}
     <li>добавьте 50–100&nbsp;Вт на материнскую плату, память, накопители и вентиляторы;</li>
     <li>умножьте сумму на 1,2–1,3 — это и есть запас под пиковые нагрузки.</li>
   </ul>
+  <p>Пример: видеокарта 320 Вт, процессор до 150 Вт, ещё около 100 Вт на плату, память
+  и накопители. Сумма — примерно 570 Вт; с запасом в четверть это около 700 Вт —
+  и ближайший разумный блок здесь 750 Вт.</p>
   <p>Ориентиры на практике: офисный ПК без дискретной видеокарты — 300–450&nbsp;Вт,
   игровая сборка среднего уровня — 650–750&nbsp;Вт, топовая конфигурация с разогнанным
   процессором и флагманской видеокартой — 850–1000&nbsp;Вт.</p>
@@ -199,6 +219,21 @@ footer a:hover{color:var(--text)}
   </table>
   </div>
 
+  <p>Что цифры значат в реальности: в российской сети 230 В минимальный КПД при половинной
+  нагрузке — около 85 % у White, 88 % у Bronze, 90 % у Silver, 92 % у Gold и 94 % у Platinum.
+  Выше сертификат — меньше тепла, тише вентилятор и меньше счёт за электричество. Но сертификат
+  не про конденсаторы: Gold с дешёвыми ёмкостями всё равно живёт меньше.</p>
+  <h3>Разъёмы блока — что должно быть в сборке</h3>
+  <div class="tscroll">
+  <table>
+    <tr><th>Разъём</th><th>Что питает</th><th>Кому нужен</th></tr>
+    <tr><td>24-pin (ATX)</td><td>Материнская плата</td><td>Всегда — без него плата не стартует</td></tr>
+    <tr><td>8-pin (4+4, EPS)</td><td>Процессор</td><td>Всегда — в верхний угол платы, до щелчка</td></tr>
+    <tr><td>6+2-pin (PCIe)</td><td>Видеокарта</td><td>Картам с классическими разъёмами питания</td></tr>
+    <tr><td>12V-2x6 (16-pin)</td><td>Карты верхнего сегмента</td><td>Только родным кабелем блока ATX 3.x</td></tr>
+    <tr><td>SATA</td><td>Накопители</td><td>Дискам 2,5&#8243; и SSD того же формата</td></tr>
+  </table>
+  </div>
   <p>Отдельное правило: ни при каких ваттах не берите ноунейм-блоки с маркетинговыми
   названиями вроде «Gaming Power 900W Turbo». Дешёвый блок экономит на всём, кроме
   наклейки: в нём стоят слабые конденсаторы и защиты, которые могут не сработать
@@ -237,6 +272,24 @@ footer a:hover{color:var(--text)}
     </ul>
   </div>
 
+  <h2 id="faq">Вопросы и ответы</h2>
+  <div class="card">
+    <p><b>Можно ли ставить блок впритык по ваттам?</b> Можно, но это худший режим: на пиках блок
+      уходит в защиту и ПК выключается. К сумме потребления прибавляйте примерно треть, а не ноль.
+      <a href="faq.html#q1">Подробнее в FAQ</a></p>
+    <p><b>Что важнее — ватты или сертификат 80 Plus?</b> Сначала ватты, потом сертификат: блок
+      на 750 Вт с Bronze защитит сборку, а блок на 1000 Вт без защит — нет. Порядок такой:
+      мощность, затем защиты, затем сертификат. <a href="faq.html#q2">Подробнее в FAQ</a></p>
+    <p><b>Стоит ли брать блок «на вырост» на 1000 Вт?</b> Комплектующие берут столько, сколько
+      им нужно — лишние ватты не расходуются. Разумный запас — примерно треть сверху от реального
+      потребления, а не «самый большой, что был». <a href="faq.html#q33">Подробнее в FAQ</a></p>
+    <p><b>Один кабель с двумя хвостами или два отдельных?</b> Два отдельных — это два независимых
+      пути тока. Один кабель с двумя хвостами делит один путь на две вилки: мощная карта на пике
+      может не получить своё. <a href="faq.html#q4">Подробнее в FAQ</a></p>
+    <p><b>Как понять, что блок пора менять, а не чистить?</b> Выключения под нагрузкой, писк или
+      треск вместо ровного гула, запах горелого — это не пыль. И не открывайте сам блок: внутри
+      заряд держится долго. <a href="faq.html#q6">Подробнее в FAQ</a></p>
+  </div>
   <h2 id="next">Что дальше</h2>
   <p>Мощность блока напрямую зависит от видеокарты — если она у вас ещё не выбрана,
   начните с <a href="guide-videokarta.html">гайда «Как выбрать видеокарту»</a>.
@@ -265,5 +318,6 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 
+<script src="layout.js"></script>
 </body>
 </html>
